@@ -2,7 +2,6 @@ using System.Reflection;
 using HarmonyLib;
 using JanusSpire2.JanusSpire2Code.Characters;
 using JanusSpire2.JanusSpire2Code.Workshop;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
 using STS2RitsuLib.Patching.Models;
@@ -17,13 +16,13 @@ public sealed class JanusWorkshopVoteSelectionPatch : IPatchMethod
     public static ModPatchTarget[] GetTargets() =>
     [
         new(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.SelectCharacter),
-            [typeof(NCharacterSelectButton), typeof(CharacterModel)])
+            [typeof(NCharacterSelectButton)])
     ];
 
     [HarmonyPostfix]
-    public static void Postfix(NCharacterSelectScreen __instance, NCharacterSelectButton charSelectButton, CharacterModel characterModel) =>
+    public static void Postfix(NCharacterSelectScreen __instance, NCharacterSelectButton charSelectButton) =>
         JanusWorkshopVoteUi.GetButton(__instance)?.SetCharacterSelected(
-            characterModel is JanusCharacter && !charSelectButton.IsLocked && !charSelectButton.IsRandom);
+            charSelectButton.Character is JanusCharacter && !charSelectButton.IsLocked && !charSelectButton.IsRandom);
 }
 
 public sealed class JanusWorkshopVoteScreenPatch : IPatchMethod

@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $modId = 'JanusSpire2'
 $stableVersion = '0.111.0'
-$currentVersion = '0.113.1'
+$currentVersion = '0.114.0'
 $implProject = "$modId.Impl.csproj"
 $manifestPath = Join-Path $root 'mod_manifest.json'
 $manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -126,7 +126,7 @@ try {
     if ($configuration -ne 'Debug') {
         Invoke-Tool dotnet ($stableBuildArgs + @('-c', $configuration))
         Invoke-Tool dotnet @('build', (Join-Path $root $implProject), '-c', 'Debug', '-v:q', '-p:NuGetAudit=false',
-            "-p:Sts2DataDir=$currentData", '-p:RitsuLibVersion=0.6.12')
+            "-p:Sts2DataDir=$currentData", '-p:RitsuLibVersion=0.6.16')
     }
     Invoke-Tool dotnet @('build', (Join-Path $PSScriptRoot 'Launcher/JanusSpire2.Launcher.csproj'), '-c', $configuration, '-v:q',
         "-p:Sts2DataDir=$stableData", "-p:Version=$version", '-o', $launcherBuild)
@@ -144,7 +144,7 @@ try {
     Copy-Item -LiteralPath $launcherDll, $manifestPath -Destination $staging
     $basePack = Join-Path $stableOut "$modId.pck"
     Export-Pack $snapshot $stableData '0.6.10' $basePack "g$stableVersion"
-    Export-Pack $root $currentData '0.6.12' (Join-Path $currentOut "$modId.patch.pck") "g$currentVersion" $basePack
+    Export-Pack $root $currentData '0.6.16' (Join-Path $currentOut "$modId.patch.pck") "g$currentVersion" $basePack
 
     $bundle = Join-Path $work $modId
     $previous = Join-Path $work ("previous-" + [guid]::NewGuid().ToString('N'))

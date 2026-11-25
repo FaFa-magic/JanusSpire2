@@ -96,9 +96,9 @@ public partial class NDiaryCardPileScreen : Control, ICapstoneScreen
         _closeHotkeys = new[] { MegaInput.cancel.ToString(), MegaInput.pauseAndBack.ToString(), MegaInput.back.ToString() }
             .Concat(_context.Definition.Hotkeys ?? []).Distinct().ToArray();
         foreach (string hotkey in _closeHotkeys)
-            NHotkeyManager.Instance?.PushHotkeyReleasedBinding(hotkey, Close);
-        NHotkeyManager.Instance?.PushHotkeyReleasedBinding(MegaInput.viewDeckAndTabLeft, PageLeft);
-        NHotkeyManager.Instance?.PushHotkeyReleasedBinding(MegaInput.viewExhaustPileAndTabRight, PageRight);
+            NHotkeyManager.Instance?.PushHotkeyReleasedBinding(hotkey, this, Close);
+        NHotkeyManager.Instance?.PushHotkeyReleasedBinding(MegaInput.viewDeckAndTabLeft, this, PageLeft);
+        NHotkeyManager.Instance?.PushHotkeyReleasedBinding(MegaInput.viewExhaustPileAndTabRight, this, PageRight);
         RefreshCards();
     }
 
@@ -436,9 +436,9 @@ public partial class NDiaryCardPileScreen : Control, ICapstoneScreen
         foreach (CardModel card in _cards)
             card.Upgraded -= QueueRefresh;
         foreach (string hotkey in _closeHotkeys)
-            NHotkeyManager.Instance?.RemoveHotkeyReleasedBinding(hotkey, Close);
-        NHotkeyManager.Instance?.RemoveHotkeyReleasedBinding(MegaInput.viewDeckAndTabLeft, PageLeft);
-        NHotkeyManager.Instance?.RemoveHotkeyReleasedBinding(MegaInput.viewExhaustPileAndTabRight, PageRight);
+            NHotkeyManager.Instance?.RemoveHotkeyReleasedBinding(hotkey, this, Close);
+        NHotkeyManager.Instance?.RemoveHotkeyReleasedBinding(MegaInput.viewDeckAndTabLeft, this, PageLeft);
+        NHotkeyManager.Instance?.RemoveHotkeyReleasedBinding(MegaInput.viewExhaustPileAndTabRight, this, PageRight);
     }
 
     private static int RarityOrder(CardRarity rarity) => rarity switch

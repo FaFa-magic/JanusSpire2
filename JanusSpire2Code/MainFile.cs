@@ -136,6 +136,7 @@ public static class MainFile
 		patcher.RegisterPatch<CentennialPuzzleDelayedFlushPatch>();
 		patcher.RegisterPatch<CentennialPuzzleDrawCapturePatch>();
 		patcher.RegisterPatch<BlackCatSealCreatureClickPatch>();
+		patcher.RegisterPatch<InvoluntarilyDamagePreviewPatch>();
 		patcher.RegisterPatch<JanusSkinEnumerationPatch>();
 		patcher.RegisterPatch<JanusSkinCardLibrarySelectionPatch>();
 		patcher.RegisterPatch<JanusSharedProgressionLookupPatch>();

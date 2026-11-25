@@ -94,12 +94,14 @@ public sealed class BlackCatSealPower : JanusPowerModel, IHealthBarForecastSourc
         decimal damage = Hook.ModifyDamage(
             combatState.RunState, combatState, Owner, Owner, Amount * 2m, props,
             null, null, ModifyDamageHookType.All, CardPreviewMode.None, out _);
-        decimal unblocked = Math.Max(0m, damage - Owner.Block);
-        decimal hpLoss = Hook.ModifyHpLost(
-            combatState.RunState, combatState, Owner, unblocked, props,
-            Owner, null, HpLossHookPhase.All, out _);
+        // Bloom is power damage, so it has no card source. Use the same dry-run
+        // pipeline as vanilla card previews, including block and redirections.
+        int hpLoss = CreatureCmd.GetDamageResultsPreview(
+                combatState.RunState, combatState, Owner, damage, props, Owner, null!)
+            .Where(result => ReferenceEquals(result.Receiver, Owner))
+            .Sum(result => result.UnblockedDamage);
 
-        int forecast = (int)Math.Clamp(hpLoss, 0m, Owner.CurrentHp);
+        int forecast = Math.Clamp(hpLoss, 0, Owner.CurrentHp);
         return HealthBarForecasts.Single(
             forecast, ForecastTextColor, HealthBarForecastGrowthDirection.FromRight,
             order: 0, overlayMaterial: null, overlaySelfModulate: ForecastBarColor);
