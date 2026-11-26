@@ -159,6 +159,11 @@ public static class MainFile
 		patcher.RegisterPatch<JanusDreadSaveRotationPatch>();
 		patcher.RegisterPatch<JanusDreadPreferredCharacterPatch>();
 		patcher.RegisterPatch<JanusSpecialModeRemoteSelectionPatch>();
+		patcher.RegisterPatch<JanusDailySkinSetupPatch>();
+		patcher.RegisterPatch<JanusDailySkinPanelPatch>();
+		patcher.RegisterPatch<JanusDailySkinAscensionPatch>();
+		patcher.RegisterPatch<JanusDailySaveSkinPatch>();
+		patcher.RegisterPatch<JanusSkinModifierCharactersPatch>();
 		patcher.RegisterPatch<JanusCombatSpineIdleBootstrapPatch>();
 		patcher.RegisterPatch<JanusIdleCardActivityPatch>();
 		patcher.RegisterPatch<JanusIdlePotionActivityPatch>();

@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Entities.Merchant;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves.Runs;
 
 namespace JanusSpire2.JanusSpire2Code.Relics;
@@ -15,6 +16,9 @@ public sealed class Voucher : JanusRelicModel
     private bool _skipPurchaseThatObtainedThisRelic;
 
     public override RelicRarity Rarity => RelicRarity.Rare;
+
+    protected override bool IsAllowedInternal(IRunState runState) =>
+        runState.GameMode != GameMode.Blitz && base.IsAllowedInternal(runState);
 
     public override bool IsUsedUp => PurchasesUsed >= MaxPurchases;
 

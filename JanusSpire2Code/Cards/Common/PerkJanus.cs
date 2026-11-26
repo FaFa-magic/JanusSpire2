@@ -1,5 +1,7 @@
 ﻿using JanusSpire2.JanusSpire2Code.Keywords;
 using MegaCrit.Sts2.Core.Commands;
+using JanusSpire2.JanusSpire2Code.Characters;
+using STS2RitsuLib.Interop.AutoRegistration;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -7,8 +9,11 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace JanusSpire2.JanusSpire2Code.Cards.Common;
 
-public sealed class Perk() : JanusCardModel(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+[RegisterCard(typeof(JanusCardPool), StableEntryStem = "Perk")]
+public sealed class PerkJanus() : JanusCardModel(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
+    protected override string PortraitAssetName => "Perk";
+
     public override IEnumerable<CardKeyword> CanonicalKeywords => [JanusKeywords.Perk, JanusKeywords.Record];
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [

@@ -14,8 +14,10 @@ public abstract class JanusCardModel : ModCardTemplate
     {
     }
     
+    protected virtual string PortraitAssetName => GetType().Name;
+
     public override CardAssetProfile AssetProfile => new(
-        PortraitPath: $"res://JanusSpire2/images/cards/{GetType().Name}.png",
+        PortraitPath: $"res://JanusSpire2/images/cards/{PortraitAssetName}.png",
         BannerTexturePath: "res://JanusSpire2/images/card_frames/janus_Banner.png",
         AncientBannerPath: "res://JanusSpire2/images/card_frames/janus_Banner.png",
         AncientBorderPath: "res://JanusSpire2/images/card_frames/janus_ancient.png",

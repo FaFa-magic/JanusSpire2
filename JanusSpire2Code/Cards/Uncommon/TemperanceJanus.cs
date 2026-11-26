@@ -7,11 +7,16 @@ using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
+using JanusSpire2.JanusSpire2Code.Characters;
+using STS2RitsuLib.Interop.AutoRegistration;
 
 namespace JanusSpire2.JanusSpire2Code.Cards.Uncommon;
 
-public sealed class Temperance() : JanusCardModel(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+[RegisterCard(typeof(JanusCardPool), StableEntryStem = "Temperance")]
+public sealed class TemperanceJanus() : JanusCardModel(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
+    protected override string PortraitAssetName => "Temperance";
+
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new CardsVar(3)
     ];
