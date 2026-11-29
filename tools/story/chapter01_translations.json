@@ -1,0 +1,176 @@
+{
+  "title": {
+    "eng": "Chapter 1 · Beyond the Sound of the Sea",
+    "kor": "제1장 · 파도 소리가 닿지 않는 곳"
+  },
+  "lines": {
+    "ch01_001": {
+      "eng": "On our way back to port, the sea suddenly fell still. The compass needle began to drift. Though it was broad daylight, an endless dusk spread across the horizon.",
+      "kor": "모항으로 돌아가던 중, 바다가 갑자기 고요해졌다. 나침반 바늘이 천천히 돌아가고, 대낮인데도 수평선 너머로 끝없는 황혼이 번져 왔다."
+    },
+    "ch01_002": {
+      "eng": "Commander... the sea over there looks as though it's folding over. Those aren't waves... Even the clouds are reflected where they shouldn't be.",
+      "kor": "지휘관님…… 저쪽 바다가 접히는 것 같아요. 파도가 아니라…… 구름도 이상한 곳에 비치고 있어요."
+    },
+    "ch01_003": {
+      "eng": "Stop advancing. Send our coordinates to port, and stay close to me.",
+      "kor": "일단 멈추자. 모항에 좌표를 보내고, 내 곁에서 떨어지지 마."
+    },
+    "ch01_004": {
+      "eng": "Y-yes! ...There's no reply. The radio was working just a moment ago, but now all I can hear is static...",
+      "kor": "네, 네! ……응답이 없어요. 방금까지 들리던 무전이, 지금은 잡음뿐이라서……"
+    },
+    "ch01_005": {
+      "eng": "It resembled a Mirror Sea anomaly, but we couldn't be sure. Before we could withdraw, sea and sky turned inside out. Janus's outstretched hand was the last thing I could make out.",
+      "kor": "거울 해역의 이상 현상과 닮았지만, 확신할 수는 없었다. 물러서기도 전에 바다와 하늘이 동시에 뒤집혔다. 제너스가 뻗은 손만이 마지막까지 또렷하게 보였다."
+    },
+    "ch01_006": {
+      "eng": "Commander! Please, take my hand!",
+      "kor": "지휘관님! 제 손을 잡아 주세요!"
+    },
+    "ch01_007": {
+      "eng": "The sound of the waves vanished. When I opened my eyes, a hand still gripped mine. Cold stone pressed against my back. Unfamiliar moss grew between the damp flagstones beneath us.",
+      "kor": "파도 소리가 사라졌다. 다시 눈을 떴을 때도 누군가 내 손을 꼭 잡고 있었다. 등 뒤에는 차가운 돌벽이, 발밑의 젖은 돌 틈에는 낯선 이끼가 있었다."
+    },
+    "ch01_008": {
+      "eng": "Commander...? Oh, thank goodness... You're awake. Does anything hurt? Please don't force yourself to stand...",
+      "kor": "지휘관님……? 다, 다행이에요…… 깨어나셨군요. 어디 아프신 데는 없나요? 무리해서 일어나지 마세요……"
+    },
+    "ch01_009": {
+      "eng": "I'm all right. What about you, Janus? Are you hurt?",
+      "kor": "나는 괜찮아. 제너스는? 다친 데는 없어?"
+    },
+    "ch01_010": {
+      "eng": "I'm all right too. It's just... I can't smell the sea here, and I can't find our ship anywhere.",
+      "kor": "제너스도 괜찮아요. 다만…… 여기서는 바다 냄새가 나지 않고, 우리 배도 보이지 않아요."
+    },
+    "ch01_011": {
+      "eng": "High arches disappeared into shadow. Roots wound through the stone pillars. Behind us there was no sea, only an unbroken wall. The only way forward was a flight of stairs leading up.",
+      "kor": "높은 회랑은 어둠 속으로 이어지고, 돌기둥 사이로 나무뿌리가 뒤엉켜 있었다. 돌아봐도 바다는 없고 빈틈없는 벽뿐이었다. 갈 수 있는 길은 위로 이어진 계단 하나였다."
+    },
+    "ch01_012": {
+      "eng": "Let's check our surroundings first. We can't assume the Sirens made this place. We'll look for clues, one at a time.",
+      "kor": "우선 주변부터 살펴보자. 세이렌이 만든 공간이라고 단정할 수는 없어. 단서를 하나씩 찾아보자."
+    },
+    "ch01_013": {
+      "eng": "Yes... No answer on the emergency channel either. The markings are still there, but... there's nowhere like this on our charts.",
+      "kor": "네…… 긴급 통신도 응답이 없어요. 표시는 남아 있는데, 해도에는 이런 곳이 없어서……"
+    },
+    "ch01_014": {
+      "eng": "A wet scraping sound came from the passage. An acid-green lump of slime squeezed between the stones and wobbled toward us.",
+      "kor": "회랑 안쪽에서 축축한 것을 끄는 소리가 났다. 산성 용액 같은 초록색 슬라임이 돌 틈에서 기어 나와, 몸을 출렁이며 다가왔다."
+    },
+    "ch01_015": {
+      "eng": "Eek...! Th-that thing is moving... Commander, please stand back!",
+      "kor": "히익……! 저, 저게 움직여요…… 지휘관님, 조금만 뒤로 물러나 주세요!"
+    },
+    "ch01_016": {
+      "eng": "Easy. It pauses when it turns. Watch for an opening, then we'll slip past on the right.",
+      "kor": "침착하게. 방향을 바꿀 때 잠깐 멈추고 있어. 틈을 봐서 오른쪽으로 빠져나가자."
+    },
+    "ch01_017": {
+      "eng": "An opening... Yes. I-it's all right, Janus... The Commander's right here with you.",
+      "kor": "틈을 보고…… 네. 괘, 괜찮아, 제너스…… 지휘관님이 여기 계시니까."
+    },
+    "ch01_018": {
+      "eng": "Her hand still trembled, but she didn't step back. A brief flash lit the passage. As the slime recoiled into the dark, we moved to a brightly lit alcove.",
+      "kor": "그녀의 손은 아직 조금 떨렸지만, 발은 물러서지 않았다. 짧은 섬광이 회랑을 스쳤다. 슬라임이 어둠 속으로 움츠러든 사이, 우리는 밝은 벽감 곁으로 이동했다."
+    },
+    "ch01_019": {
+      "eng": "Was I... holding you back? I promised I'd protect you, Commander, but I don't even know where we are...",
+      "kor": "방금…… 방해가 되진 않았나요? 지휘관님을 지키겠다고 했는데, 여기가 어딘지도 모르고……"
+    },
+    "ch01_020": {
+      "eng": "I crouched beside her, bringing our eyes to the same level.",
+      "kor": "그녀의 곁에 몸을 낮추어 눈높이를 맞췄다.",
+      "choices": [
+        {"eng": "You protected me back there. Now let me stay by your side.", "kor": "방금 나를 지켜 줬잖아. 이제 나도 곁에 있을게."},
+        {"eng": "It's all right to be afraid. Take my hand; we'll find a way together.", "kor": "무서워도 괜찮아. 손을 잡고 함께 방법을 찾자."}
+      ]
+    },
+    "ch01_021": {
+      "eng": "...You'll stay with me? Then... I'd like to try being a little braver. Even if it's only a tiny bit... is that all right?",
+      "kor": "……제너스와 계속 함께 있어 주실 건가요? 그럼…… 조금만 더 용기를 내 보고 싶어요. 아주 조금이어도, 괜찮을까요?"
+    },
+    "ch01_022": {
+      "eng": "Of course. Being brave doesn't mean you aren't afraid. We can be scared and still look for a way home together.",
+      "kor": "물론이지. 용기란 무섭지 않은 것만을 뜻하진 않아. 무서워도 함께 돌아갈 길을 찾으면 돼."
+    },
+    "ch01_023": {
+      "eng": "She let go of her crumpled skirt and gently took my hand again. Deep in the alcove, a worn sheet of paper showed branching routes: battles, campfires, shops... and a skull at the top.",
+      "kor": "그녀는 꼭 쥐고 있던 치맛자락을 놓고, 조심스럽게 내 손을 다시 잡았다. 벽감 안쪽의 낡은 종이에는 갈림길이 그려져 있었다. 전투, 모닥불, 상점…… 그리고 맨 위의 해골."
+    },
+    "ch01_024": {
+      "eng": "Could this be... a route map? A campfire might mean somewhere to rest. And that bag symbol... maybe we can get supplies there.",
+      "kor": "이건…… 길 안내일까요? 모닥불에서는 쉴 수 있을 것 같고, 자루 표시는…… 보급할 수 있는 곳일지도 몰라요."
+    },
+    "ch01_025": {
+      "eng": "At least we have a direction now. Look, every route leads upward. Someone in this tower might know where the exit is.",
+      "kor": "적어도 방향은 알게 됐어. 봐, 모든 길이 위로 이어지고 있어. 이 탑 안의 누군가는 출구를 알고 있을지도 몰라."
+    },
+    "ch01_026": {
+      "eng": "We have to keep going... up? That symbol at the very top looks a little frightening...",
+      "kor": "계속…… 위로 올라가야 하나요? 맨 위에 있는 표시는 조금 무서워 보이는데……"
+    },
+    "ch01_027": {
+      "eng": "For now, let's just reach the next safe place. We'll keep looking for an exit and trying to contact port. We're going home together.",
+      "kor": "우선 다음 안전한 곳까지만 가자. 출구를 찾는 것도, 모항에 연락하는 것도 계속할 거야. 우리 함께 돌아가자."
+    },
+    "ch01_028": {
+      "eng": "...Yes. We can't leave everyone at port worrying forever. Jervis will surely come looking for us too... so we have to do our best.",
+      "kor": "……네. 모항의 모두를 계속 걱정시킬 순 없으니까요. 저비스도 분명 저희를 찾아줄 거예요…… 그러니 저희도 힘내야죠."
+    },
+    "ch01_029": {
+      "eng": "She took a small diary from her belongings. Water had stained the edges, but the pages were still usable. On a fresh page, she carefully sketched the alcove where we stood.",
+      "kor": "그녀는 소지품에서 작은 일기장을 꺼냈다. 종이 끝이 젖었지만, 다행히 글씨는 쓸 수 있었다. 새 페이지에 우리가 있는 벽감을 정성껏 그려 넣었다."
+    },
+    "ch01_030": {
+      "eng": "Let me write down the paths we take. The things we meet, the places we can rest... and everything you teach me, Commander. Then I won't get it wrong next time.",
+      "kor": "지나온 길은 제너스가 적어 둘게요. 마주친 것과 쉴 수 있는 곳…… 지휘관님이 알려 주신 방법도요. 그러면 다음에는 틀리지 않을 테니까요."
+    },
+    "ch01_031": {
+      "eng": "Then this will be our homeward diary. First entry: we're both safe.",
+      "kor": "그럼 이건 우리의 귀항 일기네. 첫 번째 기록은, 두 사람 모두 무사함."
+    },
+    "ch01_032": {
+      "eng": "We're both... safe. Yes. I'll make sure to remember that line, always.",
+      "kor": "두 사람 모두…… 무사함. 네. 이 한 줄은 제너스가 소중히 기억해 둘게요."
+    },
+    "ch01_033": {
+      "eng": "Her pen paused, then added one small line. With a faint blush at the tips of her ears, she held the diary out to me.",
+      "kor": "펜 끝이 잠깐 멈추더니 작은 한 줄이 더해졌다. 그녀는 귀 끝을 살짝 붉히며 일기장을 내밀었다."
+    },
+    "ch01_034": {
+      "eng": "\"Return to port, together with the Commander.\" ...Writing it here makes it a promise, doesn't it?",
+      "kor": "“지휘관님과 함께 모항으로 돌아가기.” ……여기에 적어 두면, 약속이 되는 거죠?"
+    },
+    "ch01_035": {
+      "eng": "Yes. It's a promise. When we get back, we'll write the rest of this story together.",
+      "kor": "응, 약속이야. 돌아가면 이 이야기의 나머지도 함께 쓰자."
+    },
+    "ch01_036": {
+      "eng": "U-um... When we get back, would you listen to my story? I might get a little muddled telling it... But if we make it home together, I'm sure it'll have a lovely ending.",
+      "kor": "저, 저기…… 돌아가면 제너스의 이야기를 천천히 들어 주실래요? 조금 두서없이 말할지도 모르지만…… 함께 돌아갈 수 있다면, 분명 좋은 결말이 될 거예요."
+    },
+    "ch01_037": {
+      "eng": "Another unfamiliar sound echoed from the stairs. Janus looked up, but didn't let go of my hand. We put away the map and stepped toward the first flight of stone stairs.",
+      "kor": "계단 안쪽에서 또 낯선 소리가 울렸다. 제너스는 고개를 들었지만 손을 놓지 않았다. 우리는 지도를 챙기고, 위로 이어지는 첫 돌계단을 향해 걸었다."
+    },
+    "ch01_038": {
+      "eng": "L-let's go, Commander. I'll stay right beside you... If I get scared again, will you call my name?",
+      "kor": "가, 가요, 지휘관님. 제너스가 꼭 따라갈게요…… 또 무서워지면, 제 이름을 불러 주실래요?"
+    },
+    "ch01_039": {
+      "eng": "I will. Come on, Janus. Let's go.",
+      "kor": "그럴게. 제너스, 출발하자."
+    },
+    "ch01_040": {
+      "eng": "There was no sea breeze here, no beacon to guide us home. But from that moment on, two sets of footsteps echoed along the path toward the top of the Spire.",
+      "kor": "여기에는 바닷바람도, 귀항을 이끌 등대도 없었다. 그래도 이 순간부터, 첨탑 꼭대기로 이어지는 길에 두 사람의 발소리가 울려 퍼지기 시작했다."
+    },
+    "ch01_041": {
+      "eng": "End of Chapter 1",
+      "kor": "제1장 끝"
+    }
+  }
+}

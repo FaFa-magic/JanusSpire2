@@ -1,0 +1,578 @@
+{
+  "id": "chapter01",
+  "title": {
+    "zhs": "第一章 · 海声未至之处",
+    "jpn": "第一章・潮騒の届かない場所",
+    "eng": "Chapter 1 · Beyond the Sound of the Sea",
+    "kor": "제1장 · 파도 소리가 닿지 않는 곳"
+  },
+  "lines": [
+    {
+      "id": "ch01_001",
+      "speaker": "narrator",
+      "text": {
+        "zhs": "返航途中，海面忽然安静下来。航向仪上的指针缓缓偏转，明明是白昼，远处却浮起一道没有尽头的暮色。",
+        "jpn": "帰投の途中、海が不意に静まり返った。方位計の針がゆっくりとずれ、昼の水平線に、終わりのない夕闇が浮かび上がる。",
+        "eng": "On our way back to port, the sea suddenly fell still. The compass needle began to drift. Though it was broad daylight, an endless dusk spread across the horizon.",
+        "kor": "모항으로 돌아가던 중, 바다가 갑자기 고요해졌다. 나침반 바늘이 천천히 돌아가고, 대낮인데도 수평선 너머로 끝없는 황혼이 번져 왔다."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "background": "sea"
+    },
+    {
+      "id": "ch01_002",
+      "speaker": "janus",
+      "text": {
+        "zhs": "指挥官……那边的海面，好像折起来了。不是浪……天上的云，也映到了不该出现的地方。",
+        "jpn": "指揮官……あそこの海、折れ曲がっているみたいです。波じゃなくて……雲まで、変なところに映っていて。",
+        "eng": "Commander... the sea over there looks as though it's folding over. Those aren't waves... Even the clouds are reflected where they shouldn't be.",
+        "kor": "지휘관님…… 저쪽 바다가 접히는 것 같아요. 파도가 아니라…… 구름도 이상한 곳에 비치고 있어요."
+      },
+      "expression": "surprised",
+      "portrait": true,
+      "voice": "ch01_002.ogg",
+      "caption": "若い女性の柔らかい声。不思議な光景に気づき、戸惑いながら小声で報告する。",
+      "voice_seconds": 11.487
+    },
+    {
+      "id": "ch01_003",
+      "speaker": "commander",
+      "text": {
+        "zhs": "停止前进。先向港区发送坐标，保持在我身边。",
+        "jpn": "前進を止めよう。母港へ座標を送って、私のそばを離れないで。",
+        "eng": "Stop advancing. Send our coordinates to port, and stay close to me.",
+        "kor": "일단 멈추자. 모항에 좌표를 보내고, 내 곁에서 떨어지지 마."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_004",
+      "speaker": "janus",
+      "text": {
+        "zhs": "是、是！……没有回应。刚才还能听见的无线电，现在只剩下杂音了……",
+        "jpn": "は、はい！……返事がありません。さっきまで聞こえていた無線が、今は雑音ばかりで……。",
+        "eng": "Y-yes! ...There's no reply. The radio was working just a moment ago, but now all I can hear is static...",
+        "kor": "네, 네! ……응답이 없어요. 방금까지 들리던 무전이, 지금은 잡음뿐이라서……"
+      },
+      "expression": "worried",
+      "portrait": true,
+      "voice": "ch01_004.ogg",
+      "caption": "若い女性の、柔らかく少し内気な声。指揮官に優しく話しかける。自然な会話の調子。",
+      "voice_seconds": 10.223
+    },
+    {
+      "id": "ch01_005",
+      "speaker": "narrator",
+      "text": {
+        "zhs": "这像镜面海域的异常，却没有足够的证据。还没来得及后退，脚下的海与头顶的天空便同时翻转。雅努斯伸来的手，成为视野中最后一道清晰的轮廓。",
+        "jpn": "鏡面海域にも似ているが、判断するには情報が足りない。後退するより早く、海と空が同時に反転した。差し伸べられたジェーナスの手だけが、最後まで見えていた。",
+        "eng": "It resembled a Mirror Sea anomaly, but we couldn't be sure. Before we could withdraw, sea and sky turned inside out. Janus's outstretched hand was the last thing I could make out.",
+        "kor": "거울 해역의 이상 현상과 닮았지만, 확신할 수는 없었다. 물러서기도 전에 바다와 하늘이 동시에 뒤집혔다. 제너스가 뻗은 손만이 마지막까지 또렷하게 보였다."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "effect": "flash"
+    },
+    {
+      "id": "ch01_006",
+      "speaker": "janus",
+      "text": {
+        "zhs": "指挥官！请抓住我——！",
+        "jpn": "指揮官！手を、つかんでくださいっ！",
+        "eng": "Commander! Please, take my hand!",
+        "kor": "지휘관님! 제 손을 잡아 주세요!"
+      },
+      "expression": "surprised",
+      "portrait": true,
+      "effect": "shake",
+      "voice": "ch01_006.ogg",
+      "caption": "若い女性の高めの声。大切な相手を助けようと切迫して呼びかける。短く、必死に。",
+      "voice_seconds": 3.499
+    },
+    {
+      "id": "ch01_007",
+      "speaker": "narrator",
+      "text": {
+        "zhs": "潮声消失了。再次睁开眼时，掌心仍被紧紧握着。背后是冰冷的石壁，脚下潮湿的砖缝里，长着陌生的青苔。",
+        "jpn": "潮騒が消えた。目を開けると、手はまだ強く握られていた。背には冷たい石壁。湿った石畳の隙間から、見知らぬ苔が伸びている。",
+        "eng": "The sound of the waves vanished. When I opened my eyes, a hand still gripped mine. Cold stone pressed against my back. Unfamiliar moss grew between the damp flagstones beneath us.",
+        "kor": "파도 소리가 사라졌다. 다시 눈을 떴을 때도 누군가 내 손을 꼭 잡고 있었다. 등 뒤에는 차가운 돌벽이, 발밑의 젖은 돌 틈에는 낯선 이끼가 있었다."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "background": "tower"
+    },
+    {
+      "id": "ch01_008",
+      "speaker": "janus",
+      "text": {
+        "zhs": "指挥官……？太、太好了……您醒了。有没有哪里疼？请不要勉强站起来……",
+        "jpn": "指揮官……？よ、よかった……目が覚めたんですね。痛いところはありませんか？無理に立たないでください……。",
+        "eng": "Commander...? Oh, thank goodness... You're awake. Does anything hurt? Please don't force yourself to stand...",
+        "kor": "지휘관님……? 다, 다행이에요…… 깨어나셨군요. 어디 아프신 데는 없나요? 무리해서 일어나지 마세요……"
+      },
+      "expression": "worried",
+      "portrait": true,
+      "voice": "ch01_008.ogg",
+      "caption": "若い女性の、柔らかく少し内気な声。指揮官に優しく話しかける。自然な会話の調子。",
+      "voice_seconds": 12.83
+    },
+    {
+      "id": "ch01_009",
+      "speaker": "commander",
+      "text": {
+        "zhs": "我没事。雅努斯，你有没有受伤？",
+        "jpn": "私は大丈夫。ジェーナスは、けがをしていない？",
+        "eng": "I'm all right. What about you, Janus? Are you hurt?",
+        "kor": "나는 괜찮아. 제너스는? 다친 데는 없어?"
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_010",
+      "speaker": "janus",
+      "text": {
+        "zhs": "雅努斯也没事。只是……这里闻不到海的气味，也看不见我们的船。",
+        "jpn": "ジェーナスも大丈夫です。ただ……ここ、海の匂いがしなくて。私たちの船も見当たらないんです。",
+        "eng": "I'm all right too. It's just... I can't smell the sea here, and I can't find our ship anywhere.",
+        "kor": "제너스도 괜찮아요. 다만…… 여기서는 바다 냄새가 나지 않고, 우리 배도 보이지 않아요."
+      },
+      "expression": "worried",
+      "portrait": true,
+      "voice": "ch01_010.ogg",
+      "caption": "若い女性の、柔らかく少し内気な声。指揮官に優しく話しかける。自然な会話の調子。",
+      "voice_seconds": 11.443
+    },
+    {
+      "id": "ch01_011",
+      "speaker": "narrator",
+      "text": {
+        "zhs": "高处的拱廊隐没在阴影中，盘绕的根须穿过石柱。我们身后没有海，只有一面严丝合缝的墙。唯一能走的路，是向上的阶梯。",
+        "jpn": "頭上の回廊は影に沈み、木の根が石柱を貫いていた。振り返っても海はなく、隙間のない壁があるだけだ。進めるのは、上へ続く階段だけだった。",
+        "eng": "High arches disappeared into shadow. Roots wound through the stone pillars. Behind us there was no sea, only an unbroken wall. The only way forward was a flight of stairs leading up.",
+        "kor": "높은 회랑은 어둠 속으로 이어지고, 돌기둥 사이로 나무뿌리가 뒤엉켜 있었다. 돌아봐도 바다는 없고 빈틈없는 벽뿐이었다. 갈 수 있는 길은 위로 이어진 계단 하나였다."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch01_012",
+      "speaker": "commander",
+      "text": {
+        "zhs": "先确认这里的情况。还不能断定是塞壬制造的空间，我们得留意所有线索。",
+        "jpn": "まずは周囲を確かめよう。セイレーンの空間だとは、まだ決めつけられない。手がかりを一つずつ探そう。",
+        "eng": "Let's check our surroundings first. We can't assume the Sirens made this place. We'll look for clues, one at a time.",
+        "kor": "우선 주변부터 살펴보자. 세이렌이 만든 공간이라고 단정할 수는 없어. 단서를 하나씩 찾아보자."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_013",
+      "speaker": "janus",
+      "text": {
+        "zhs": "嗯……紧急联络也没有回应。标记都还在，可是海图上，没有这样的地方……",
+        "jpn": "はい……緊急通信にも返事がありません。印は残っているのに、海図にはこんな場所、載っていなくて……。",
+        "eng": "Yes... No answer on the emergency channel either. The markings are still there, but... there's nowhere like this on our charts.",
+        "kor": "네…… 긴급 통신도 응답이 없어요. 표시는 남아 있는데, 해도에는 이런 곳이 없어서……"
+      },
+      "expression": "worried",
+      "portrait": true,
+      "voice": "ch01_013.ogg",
+      "caption": "若い女性の、柔らかく少し内気な声。指揮官に優しく話しかける。自然な会話の調子。",
+      "voice_seconds": 11.12
+    },
+    {
+      "id": "ch01_014",
+      "speaker": "narrator",
+      "text": {
+        "zhs": "远处传来湿漉漉的拖行声。一团酸绿色的黏液从砖缝间挤出来，摇晃着向我们靠近。",
+        "jpn": "奥から、濡れたものを引きずる音がした。酸のような緑色の塊が石畳の隙間からにじみ出て、こちらへ近づいてくる。",
+        "eng": "A wet scraping sound came from the passage. An acid-green lump of slime squeezed between the stones and wobbled toward us.",
+        "kor": "회랑 안쪽에서 축축한 것을 끄는 소리가 났다. 산성 용액 같은 초록색 슬라임이 돌 틈에서 기어 나와, 몸을 출렁이며 다가왔다."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch01_015",
+      "speaker": "janus",
+      "text": {
+        "zhs": "咿……！那、那团东西在动……指挥官，请退后一点！",
+        "jpn": "ひゃっ……！あ、あれ、動いて……指揮官、少し下がってください！",
+        "eng": "Eek...! Th-that thing is moving... Commander, please stand back!",
+        "kor": "히익……! 저, 저게 움직여요…… 지휘관님, 조금만 뒤로 물러나 주세요!"
+      },
+      "expression": "surprised",
+      "portrait": true,
+      "effect": "shake",
+      "voice": "ch01_015.ogg",
+      "caption": "内気な若い女性の声。思わず驚いた後、指揮官を守ろうと声に力を込める。",
+      "voice_seconds": 7.514
+    },
+    {
+      "id": "ch01_016",
+      "speaker": "commander",
+      "text": {
+        "zhs": "别急，它转过来时会停一下。看准空隙，我们从右边过去。",
+        "jpn": "落ち着いて。向きを変える時に、少し止まる。隙を見て右へ抜けよう。",
+        "eng": "Easy. It pauses when it turns. Watch for an opening, then we'll slip past on the right.",
+        "kor": "침착하게. 방향을 바꿀 때 잠깐 멈추고 있어. 틈을 봐서 오른쪽으로 빠져나가자."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_017",
+      "speaker": "janus",
+      "text": {
+        "zhs": "看准空隙……是。没、没关系的，雅努斯……指挥官就在这里。",
+        "jpn": "隙を見て……はい。だ、大丈夫よ、ジェーナス……指揮官が、ここにいてくれるから。",
+        "eng": "An opening... Yes. I-it's all right, Janus... The Commander's right here with you.",
+        "kor": "틈을 보고…… 네. 괘, 괜찮아, 제너스…… 지휘관님이 여기 계시니까."
+      },
+      "expression": "worried",
+      "portrait": true,
+      "voice": "ch01_017.ogg",
+      "caption": "柔らかい少女の声。不安をこらえ、自分自身をそっと励ます。最後は少し落ち着く。",
+      "voice_seconds": 10.733
+    },
+    {
+      "id": "ch01_018",
+      "speaker": "narrator",
+      "text": {
+        "zhs": "她的手还在轻轻发抖，脚步却没有后退。短促的火光掠过回廊，黏液缩进暗处，我们趁机退到一处明亮的壁龛旁。",
+        "jpn": "彼女の手はかすかに震えていた。それでも、足は退かなかった。短い閃光が回廊を走る。緑の塊が闇へ縮む間に、私たちは明るい壁龕へ移った。",
+        "eng": "Her hand still trembled, but she didn't step back. A brief flash lit the passage. As the slime recoiled into the dark, we moved to a brightly lit alcove.",
+        "kor": "그녀의 손은 아직 조금 떨렸지만, 발은 물러서지 않았다. 짧은 섬광이 회랑을 스쳤다. 슬라임이 어둠 속으로 움츠러든 사이, 우리는 밝은 벽감 곁으로 이동했다."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "effect": "attack"
+    },
+    {
+      "id": "ch01_019",
+      "speaker": "janus",
+      "text": {
+        "zhs": "刚才……没有拖您的后腿吧？雅努斯明明说过，要好好保护指挥官，却连这里是什么地方都不知道……",
+        "jpn": "今の……足手まといに、なりませんでしたか？指揮官を守るって決めたのに、ここがどこなのかも、分からなくて……。",
+        "eng": "Was I... holding you back? I promised I'd protect you, Commander, but I don't even know where we are...",
+        "kor": "방금…… 방해가 되진 않았나요? 지휘관님을 지키겠다고 했는데, 여기가 어딘지도 모르고……"
+      },
+      "expression": "worried",
+      "portrait": true,
+      "voice": "ch01_019.ogg",
+      "caption": "若い女性の、柔らかく少し内気な声。指揮官に優しく話しかける。自然な会話の調子。",
+      "voice_seconds": 12.279
+    },
+    {
+      "id": "ch01_020",
+      "speaker": "commander",
+      "text": {
+        "zhs": "我在她身旁蹲下，让我们的视线落在同样的高度。",
+        "jpn": "彼女の隣にかがみ、目の高さを合わせた。",
+        "eng": "I crouched beside her, bringing our eyes to the same level.",
+        "kor": "그녀의 곁에 몸을 낮추어 눈높이를 맞췄다."
+      },
+      "portrait": true,
+      "expression": "worried",
+      "choices": [
+        {
+          "zhs": "你刚才保护了我。接下来，换我陪着你。",
+          "jpn": "さっきは守ってくれた。ここからは、私も一緒だ。",
+          "eng": "You protected me back there. Now let me stay by your side.",
+          "kor": "방금 나를 지켜 줬잖아. 이제 나도 곁에 있을게."
+        },
+        {
+          "zhs": "害怕也没关系。牵住我的手，我们一起想办法。",
+          "jpn": "怖くても大丈夫。手をつないで、一緒に考えよう。",
+          "eng": "It's all right to be afraid. Take my hand; we'll find a way together.",
+          "kor": "무서워도 괜찮아. 손을 잡고 함께 방법을 찾자."
+        }
+      ]
+    },
+    {
+      "id": "ch01_021",
+      "speaker": "janus",
+      "text": {
+        "zhs": "……您愿意一直陪着雅努斯吗？那……我想再试着勇敢一点。只有一点点，也可以吗？",
+        "jpn": "……ジェーナスと、ずっと一緒にいてくれますか？それなら……もう少しだけ、勇気を出してみたいです。ほんの少しでも、いいですか？",
+        "eng": "...You'll stay with me? Then... I'd like to try being a little braver. Even if it's only a tiny bit... is that all right?",
+        "kor": "……제너스와 계속 함께 있어 주실 건가요? 그럼…… 조금만 더 용기를 내 보고 싶어요. 아주 조금이어도, 괜찮을까요?"
+      },
+      "expression": "shy",
+      "portrait": true,
+      "voice": "ch01_021.ogg",
+      "caption": "若い女性の、柔らかく少し内気な声。指揮官に優しく話しかける。自然な会話の調子。",
+      "voice_seconds": 15.277
+    },
+    {
+      "id": "ch01_022",
+      "speaker": "commander",
+      "text": {
+        "zhs": "当然。勇敢不是不害怕。我们可以一边害怕，一边找回家的路。",
+        "jpn": "もちろん。怖くないことだけが勇気じゃない。怖くても、一緒に帰り道を探せばいい。",
+        "eng": "Of course. Being brave doesn't mean you aren't afraid. We can be scared and still look for a way home together.",
+        "kor": "물론이지. 용기란 무섭지 않은 것만을 뜻하진 않아. 무서워도 함께 돌아갈 길을 찾으면 돼."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_023",
+      "speaker": "narrator",
+      "text": {
+        "zhs": "她松开攥皱的裙角，小心地把手放回我的掌心。壁龛深处，一张破旧的纸上画着分岔的路线：战斗、营火、商店，和最上方的骷髅。",
+        "jpn": "握りしめていた裾を離し、彼女はそっと私の手を取り直した。壁龕の奥の古い紙には、枝分かれした道が描かれている。戦い、焚き火、店、そして一番上の髑髏。",
+        "eng": "She let go of her crumpled skirt and gently took my hand again. Deep in the alcove, a worn sheet of paper showed branching routes: battles, campfires, shops... and a skull at the top.",
+        "kor": "그녀는 꼭 쥐고 있던 치맛자락을 놓고, 조심스럽게 내 손을 다시 잡았다. 벽감 안쪽의 낡은 종이에는 갈림길이 그려져 있었다. 전투, 모닥불, 상점…… 그리고 맨 위의 해골."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch01_024",
+      "speaker": "janus",
+      "text": {
+        "zhs": "这些像是……路线图？营火可以休息，袋子的记号，也许是能补充物资的地方……",
+        "jpn": "これって……道案内でしょうか？焚き火なら休めそうですし、袋の印は、物資を補給できる場所かも……。",
+        "eng": "Could this be... a route map? A campfire might mean somewhere to rest. And that bag symbol... maybe we can get supplies there.",
+        "kor": "이건…… 길 안내일까요? 모닥불에서는 쉴 수 있을 것 같고, 자루 표시는…… 보급할 수 있는 곳일지도 몰라요."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "voice": "ch01_024.ogg",
+      "caption": "若い女性の、柔らかく少し内気な声。指揮官に優しく話しかける。自然な会話の調子。",
+      "voice_seconds": 11.821
+    },
+    {
+      "id": "ch01_025",
+      "speaker": "commander",
+      "text": {
+        "zhs": "至少我们有了方向。你看，所有路线都在往上延伸。这里的人，也许知道这座塔的出口在哪里。",
+        "jpn": "少なくとも、進む方向は分かった。どの道も上へ続いている。ここにいる誰かが、塔の出口を知っているかもしれない。",
+        "eng": "At least we have a direction now. Look, every route leads upward. Someone in this tower might know where the exit is.",
+        "kor": "적어도 방향은 알게 됐어. 봐, 모든 길이 위로 이어지고 있어. 이 탑 안의 누군가는 출구를 알고 있을지도 몰라."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_026",
+      "speaker": "janus",
+      "text": {
+        "zhs": "要一直……往上走吗？最高的那个记号，看起来有点可怕……",
+        "jpn": "ずっと……上へ登るんですか？一番上の印、少し怖そうですけど……。",
+        "eng": "We have to keep going... up? That symbol at the very top looks a little frightening...",
+        "kor": "계속…… 위로 올라가야 하나요? 맨 위에 있는 표시는 조금 무서워 보이는데……"
+      },
+      "expression": "worried",
+      "portrait": true,
+      "voice": "ch01_026.ogg",
+      "caption": "若い女性の、柔らかく少し内気な声。指揮官に優しく話しかける。自然な会話の調子。",
+      "voice_seconds": 9.31
+    },
+    {
+      "id": "ch01_027",
+      "speaker": "commander",
+      "text": {
+        "zhs": "先走到下一个安全的地方就好。寻找出口、联络港区，两件事都继续做。我们一起回去。",
+        "jpn": "まずは、次に休める場所まで。出口を探すことも、母港への通信も、続けよう。二人で帰るんだ。",
+        "eng": "For now, let's just reach the next safe place. We'll keep looking for an exit and trying to contact port. We're going home together.",
+        "kor": "우선 다음 안전한 곳까지만 가자. 출구를 찾는 것도, 모항에 연락하는 것도 계속할 거야. 우리 함께 돌아가자."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_028",
+      "speaker": "janus",
+      "text": {
+        "zhs": "……是。不能让港区的大家一直担心。贾维斯要是知道了，也一定会来找我们的……所以，我们也要努力才行。",
+        "jpn": "……はい。母港のみんなを、ずっと心配させたくありません。ジャーヴィスちゃんも、きっと探してくれるから……私たちも、頑張らなくちゃ。",
+        "eng": "...Yes. We can't leave everyone at port worrying forever. Jervis will surely come looking for us too... so we have to do our best.",
+        "kor": "……네. 모항의 모두를 계속 걱정시킬 순 없으니까요. 저비스도 분명 저희를 찾아줄 거예요…… 그러니 저희도 힘내야죠."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "voice": "ch01_028.ogg",
+      "caption": "若い女性の、柔らかく少し内気な声。指揮官に優しく話しかける。自然な会話の調子。",
+      "voice_seconds": 13.916
+    },
+    {
+      "id": "ch01_029",
+      "speaker": "narrator",
+      "text": {
+        "zhs": "她从随身的物品中取出一本小小的日记。纸页的边角沾了水，幸好还能写字。她在新的一页上，认真画下我们所在的壁龛。",
+        "jpn": "彼女は荷物から、小さな日記帳を取り出した。端は濡れていたが、まだ文字は書ける。新しいページに、今いる壁龕を丁寧に描き込んだ。",
+        "eng": "She took a small diary from her belongings. Water had stained the edges, but the pages were still usable. On a fresh page, she carefully sketched the alcove where we stood.",
+        "kor": "그녀는 소지품에서 작은 일기장을 꺼냈다. 종이 끝이 젖었지만, 다행히 글씨는 쓸 수 있었다. 새 페이지에 우리가 있는 벽감을 정성껏 그려 넣었다."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch01_030",
+      "speaker": "janus",
+      "text": {
+        "zhs": "雅努斯来记下走过的路吧。遇到的东西、可以休息的地方……还有，指挥官教给我的办法。这样，下次就不会弄错了。",
+        "jpn": "通った道は、ジェーナスが書いておきます。出会ったものや、休める場所……指揮官に教わったことも。そうしたら、次は間違えずに済みますから。",
+        "eng": "Let me write down the paths we take. The things we meet, the places we can rest... and everything you teach me, Commander. Then I won't get it wrong next time.",
+        "kor": "지나온 길은 제너스가 적어 둘게요. 마주친 것과 쉴 수 있는 곳…… 지휘관님이 알려 주신 방법도요. 그러면 다음에는 틀리지 않을 테니까요."
+      },
+      "expression": "normal",
+      "portrait": true,
+      "voice": "ch01_030.ogg",
+      "caption": "若い女性の、柔らかく少し内気な声。指揮官に優しく話しかける。自然な会話の調子。",
+      "voice_seconds": 15.08
+    },
+    {
+      "id": "ch01_031",
+      "speaker": "commander",
+      "text": {
+        "zhs": "那这就是我们的归航日记。第一条：两个人都平安。",
+        "jpn": "それじゃあ、私たちの帰航日誌だ。最初の一行は、二人とも無事。",
+        "eng": "Then this will be our homeward diary. First entry: we're both safe.",
+        "kor": "그럼 이건 우리의 귀항 일기네. 첫 번째 기록은, 두 사람 모두 무사함."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_032",
+      "speaker": "janus",
+      "text": {
+        "zhs": "两个人……都平安。嗯，这一条，雅努斯会好好记住的。",
+        "jpn": "二人とも……無事。はい。この一行は、ジェーナスが大切に覚えておきます。",
+        "eng": "We're both... safe. Yes. I'll make sure to remember that line, always.",
+        "kor": "두 사람 모두…… 무사함. 네. 이 한 줄은 제너스가 소중히 기억해 둘게요."
+      },
+      "expression": "smile",
+      "portrait": true,
+      "voice": "ch01_032.ogg",
+      "caption": "若い女性の、柔らかく少し内気な声。指揮官に優しく話しかける。自然な会話の調子。",
+      "voice_seconds": 9.061
+    },
+    {
+      "id": "ch01_033",
+      "speaker": "narrator",
+      "text": {
+        "zhs": "笔尖停了一下，又添上了一行小字。她把本子递过来，耳尖染上了淡淡的红。",
+        "jpn": "ペン先が一度止まり、小さな一行が書き添えられた。彼女は耳をほんのり赤くして、日記帳をこちらに差し出した。",
+        "eng": "Her pen paused, then added one small line. With a faint blush at the tips of her ears, she held the diary out to me.",
+        "kor": "펜 끝이 잠깐 멈추더니 작은 한 줄이 더해졌다. 그녀는 귀 끝을 살짝 붉히며 일기장을 내밀었다."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch01_034",
+      "speaker": "janus",
+      "text": {
+        "zhs": "“和指挥官一起，回到港区。”……写在这里，就像约好了，对吗？",
+        "jpn": "「指揮官と一緒に、母港へ帰る」……ここに書いたら、約束みたいに、なりますよね？",
+        "eng": "\"Return to port, together with the Commander.\" ...Writing it here makes it a promise, doesn't it?",
+        "kor": "“지휘관님과 함께 모항으로 돌아가기.” ……여기에 적어 두면, 약속이 되는 거죠?"
+      },
+      "expression": "shy",
+      "portrait": true,
+      "voice": "ch01_034.ogg",
+      "caption": "若い女性の、柔らかく少し内気な声。指揮官に優しく話しかける。自然な会話の調子。",
+      "voice_seconds": 9.197
+    },
+    {
+      "id": "ch01_035",
+      "speaker": "commander",
+      "text": {
+        "zhs": "嗯，约好了。回去以后，再一起把这段经历写完。",
+        "jpn": "ああ、約束だ。帰ったら、一緒にこの続きを書こう。",
+        "eng": "Yes. It's a promise. When we get back, we'll write the rest of this story together.",
+        "kor": "응, 약속이야. 돌아가면 이 이야기의 나머지도 함께 쓰자."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_036",
+      "speaker": "janus",
+      "text": {
+        "zhs": "那、那个……到时候，能听雅努斯慢慢讲吗？可能会说得有点乱……不过，能和您一起回去的话，一定是个很好的结尾。",
+        "jpn": "あ、あの……帰ったら、ジェーナスの話をゆっくり聞いてくれますか？うまく話せないかも、しれませんけど……二人で帰れたら、きっと素敵な終わりになりますね。",
+        "eng": "U-um... When we get back, would you listen to my story? I might get a little muddled telling it... But if we make it home together, I'm sure it'll have a lovely ending.",
+        "kor": "저, 저기…… 돌아가면 제너스의 이야기를 천천히 들어 주실래요? 조금 두서없이 말할지도 모르지만…… 함께 돌아갈 수 있다면, 분명 좋은 결말이 될 거예요."
+      },
+      "expression": "smile",
+      "portrait": true,
+      "voice": "ch01_036.ogg",
+      "caption": "若い女性の、柔らかく少し内気な声。指揮官に優しく話しかける。自然な会話の調子。",
+      "voice_seconds": 18.017
+    },
+    {
+      "id": "ch01_037",
+      "speaker": "narrator",
+      "text": {
+        "zhs": "阶梯深处又响起陌生的声音。雅努斯抬头看了看，没有松开手。我们把路线图收好，朝第一段向上的石阶走去。",
+        "jpn": "階段の奥で、また知らない音がした。ジェーナスは顔を上げ、それでも手を離さなかった。地図をしまい、最初の石段へ足を踏み出す。",
+        "eng": "Another unfamiliar sound echoed from the stairs. Janus looked up, but didn't let go of my hand. We put away the map and stepped toward the first flight of stone stairs.",
+        "kor": "계단 안쪽에서 또 낯선 소리가 울렸다. 제너스는 고개를 들었지만 손을 놓지 않았다. 우리는 지도를 챙기고, 위로 이어지는 첫 돌계단을 향해 걸었다."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch01_038",
+      "speaker": "janus",
+      "text": {
+        "zhs": "走、走吧，指挥官。雅努斯会跟紧您的……要是我又害怕了，就再叫一下我的名字，好吗？",
+        "jpn": "い、行きましょう、指揮官。ジェーナス、ちゃんとついていきますから……また怖くなったら、名前を呼んでくれますか？",
+        "eng": "L-let's go, Commander. I'll stay right beside you... If I get scared again, will you call my name?",
+        "kor": "가, 가요, 지휘관님. 제너스가 꼭 따라갈게요…… 또 무서워지면, 제 이름을 불러 주실래요?"
+      },
+      "expression": "shy",
+      "portrait": true,
+      "voice": "ch01_038.ogg",
+      "caption": "若い女性の、柔らかく少し内気な声。指揮官に優しく話しかける。自然な会話の調子。",
+      "voice_seconds": 12.263
+    },
+    {
+      "id": "ch01_039",
+      "speaker": "commander",
+      "text": {
+        "zhs": "好。雅努斯，我们出发。",
+        "jpn": "分かった。ジェーナス、出発しよう。",
+        "eng": "I will. Come on, Janus. Let's go.",
+        "kor": "그럴게. 제너스, 출발하자."
+      },
+      "expression": "normal",
+      "portrait": true
+    },
+    {
+      "id": "ch01_040",
+      "speaker": "narrator",
+      "text": {
+        "zhs": "这里没有海风，归航也没有航标。但从这一刻起，通往塔顶的路上，有了两个人的脚步声。",
+        "jpn": "ここには潮風も、帰りを導く灯台もない。それでも今、塔の上へ続く道に、二人分の足音が響き始めた。",
+        "eng": "There was no sea breeze here, no beacon to guide us home. But from that moment on, two sets of footsteps echoed along the path toward the top of the Spire.",
+        "kor": "여기에는 바닷바람도, 귀항을 이끌 등대도 없었다. 그래도 이 순간부터, 첨탑 꼭대기로 이어지는 길에 두 사람의 발소리가 울려 퍼지기 시작했다."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch01_041",
+      "speaker": "narrator",
+      "text": {
+        "zhs": "第一章 · 完",
+        "jpn": "第一章・完",
+        "eng": "End of Chapter 1",
+        "kor": "제1장 끝"
+      },
+      "expression": "normal",
+      "portrait": false,
+      "end_chapter": true
+    }
+  ]
+}

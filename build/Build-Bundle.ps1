@@ -59,7 +59,7 @@ if ($LASTEXITCODE -ne 0 -or $commit -notmatch '^[a-f0-9]{40}$') {
     throw "Cannot resolve the $stableVersion source ref '$stableRef'."
 }
 Write-Host "Building game $stableVersion from $stableRef ($commit)."
-$snapshot = Join-Path $work "source-$commit"
+$snapshot = Join-Path $work "source-$commit-story"
 New-Item -ItemType Directory -Force -Path $work, $snapshot | Out-Null
 New-Item -ItemType File -Force -Path (Join-Path (Split-Path -Parent $work) '.gdignore') | Out-Null
 $archive = Join-Path $work "$commit.tar"
@@ -71,6 +71,7 @@ if (!(Test-Path -LiteralPath $ready)) {
     New-Item -ItemType File -Path $ready | Out-Null
 }
 Copy-Item -LiteralPath (Join-Path $root $implProject), (Join-Path $root "$modId.Impl.sln"), $manifestPath -Destination $snapshot -Force
+& (Join-Path $PSScriptRoot 'Stage-StoryContent.ps1') -SourceRoot $root -SnapshotRoot $snapshot
 $entry = Join-Path $snapshot 'JanusSpire2Code/MainFile.cs'
 $entrySource = [IO.File]::ReadAllText($entry)
 $entrySource = $entrySource -replace '(?m)^\[ModInitializer\(nameof\(Initialize\)\)\]\r?\n', ''

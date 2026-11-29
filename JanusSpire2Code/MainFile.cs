@@ -176,6 +176,8 @@ public static class MainFile
 		patcher.RegisterPatch<JanusBattleRewardsProceedHidePatch>();
 
 		JanusWorkshopVoteUi.Register(patcher);
+		patcher.RegisterPatch<Story.JanusStorySlotPatch>();
+		patcher.RegisterPatch<Story.JanusStoryInspectPatch>();
 
 		if (!patcher.PatchAll())
 			throw new InvalidOperationException("Critical patches failed.");
