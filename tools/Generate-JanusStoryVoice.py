@@ -31,24 +31,51 @@ for i,line in enumerate(chapter['lines']):
     wav=master/(line['id']+'.wav')
     info=wav.with_suffix('.json')
     text=line['text']['jpn']
-    if not wav.exists() or not info.exists() or json.loads(info.read_text(encoding='utf-8')).get('text')!=text:
+    reference=line.get('voice_reference','default')
+    previous=json.loads(info.read_text(encoding='utf-8')) if info.exists() else {}
+    if not wav.exists() or previous.get('text')!=text or (args.chapter!='chapter01' and (previous.get('caption')!=line['caption'] or previous.get('voice_reference')!=reference)):
         print(f'GENERATING {line["id"]}: {text}',flush=True)
-        tts.synthesize(text,voice='al-ship-20135-ja',output=wav,steps=40,seed=1200+i,caption=line['caption'])
+        if reference=='maid_login':
+            # The user-supplied original clip conditions the shy/maid delivery.
+            # Keep source audio out of the shipped PCK; only new speech is exported.
+            from irodori_tts.inference_runtime import SamplingRequest, save_wav
+            tts._load()
+            request=SamplingRequest(text=text,caption=line['caption'],
+                ref_wav=str(ROOT/'temp/story/references/maid_login.wav'),
+                lora_adapter=str(Path(args.lora_root)/'models/azurlane/adapter'),
+                num_steps=40,seed=2200+i,num_candidates=1,decode_mode='sequential')
+            result=tts.runtime.synthesize(request,log_fn=lambda msg:print(msg,flush=True))
+            save_wav(wav,result.audio,result.sample_rate)
+            info.write_text(json.dumps(dict(text=text,seed=result.used_seed,steps=40,
+                voice='al-ship-20135-ja',sample_rate=result.sample_rate,
+                watermarked=tts.runtime.watermarker.ready),ensure_ascii=False,indent=2),encoding='utf-8')
+        elif reference=='default':
+            tts.synthesize(text,voice='al-ship-20135-ja',output=wav,steps=40,seed=2200+i,caption=line['caption'])
+        else:raise ValueError(f'Unknown voice reference: {reference}')
+        metadata=json.loads(info.read_text(encoding='utf-8'))
+        metadata.update(caption=line['caption'],voice_reference=reference)
+        info.write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding='utf-8')
     data,sr=sf.read(wav,dtype='float32',always_2d=True)
     data=data.mean(axis=1)
     if len(data)<sr*.3 or not np.isfinite(data).all() or np.max(np.abs(data))<.001:
         raise RuntimeError(f'Invalid/silent audio: {wav}')
     # Trim only long digital/synthesis silence, retaining natural breathing tails.
-    active=np.flatnonzero(np.abs(data)>.004)
-    if len(active):data=data[max(0,active[0]-int(sr*.16)):min(len(data),active[-1]+int(sr*.28))]
+    active=np.flatnonzero(np.abs(data)>.001)
+    if len(active):
+        start=max(0,active[0]-int(sr*.28))
+        # Preserve quiet initial whimpers, breaths and soft hesitations.
+        if start<int(sr*.7):start=0
+        data=data[start:min(len(data),active[-1]+int(sr*.35))]
     peak=float(np.max(np.abs(data)))
     if peak>.95:data*=.95/peak
     data=resample_poly(data,2,3)
     dest=out/line['voice']
     # libsndfile's Windows Vorbis writer is more reliable with bounded blocks.
-    with sf.SoundFile(dest,'w',samplerate=32000,channels=1,format='OGG',subtype='VORBIS') as stream:
+    partial=dest.with_suffix('.ogg.partial')
+    with sf.SoundFile(partial,'w',samplerate=32000,channels=1,format='OGG',subtype='VORBIS') as stream:
         for start in range(0,len(data),4096):stream.write(data[start:start+4096])
-    if sf.info(dest).frames != len(data):raise RuntimeError(f'Incomplete Vorbis file: {dest}')
+    if sf.info(partial).frames != len(data):raise RuntimeError(f'Incomplete Vorbis file: {partial}')
+    partial.replace(dest)
     line['voice_seconds']=round(len(data)/32000,3)
     report.append(dict(id=line['id'],seconds=line['voice_seconds'],bytes=dest.stat().st_size,peak=peak,text=text))
     chapter_path.write_text(json.dumps(chapter,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

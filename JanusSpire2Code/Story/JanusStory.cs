@@ -29,6 +29,19 @@ public sealed class JanusArrivalEpoch : ModEpochTemplate
         BigPortraitPath: "res://JanusSpire2/images/story/epoch_big.jpg");
 }
 
+[RegisterEpoch]
+[RegisterStoryEpoch(typeof(JanusHomewardStory), Order = 1)]
+[AutoTimelineSlotInEpochColumn(typeof(JanusArrivalEpoch))]
+public sealed class JanusCampfireEpoch : ModEpochTemplate
+{
+    public const string EpochId = "JANUS_CAMPFIRE_EPOCH";
+    public override string Id => EpochId;
+    public override string StoryId => "janus_homeward";
+    public override EpochAssetProfile AssetProfile => new(
+        PackedPortraitPath: "res://JanusSpire2/images/story/chapter02/epoch_small.png",
+        BigPortraitPath: "res://JanusSpire2/images/story/chapter02/epoch_big.jpg");
+}
+
 /// <summary>Always-readable story slot. No gameplay unlocks or progress-save edits.</summary>
 public sealed class JanusStorySlotPatch : IPatchMethod
 {
@@ -42,8 +55,9 @@ public sealed class JanusStorySlotPatch : IPatchMethod
     public static void Prefix(List<EpochSlotData> slotsToAdd, bool isAnimated)
     {
         if (isAnimated) return; // Keep the game's first-time reveal/unlock flow intact.
-        slotsToAdd.RemoveAll(slot => slot.Model.Id == JanusArrivalEpoch.EpochId);
+        slotsToAdd.RemoveAll(slot => slot.Model.Id is JanusArrivalEpoch.EpochId or JanusCampfireEpoch.EpochId);
         slotsToAdd.Add(new EpochSlotData(JanusArrivalEpoch.EpochId, EpochSlotState.Complete));
+        slotsToAdd.Add(new EpochSlotData(JanusCampfireEpoch.EpochId, EpochSlotState.Complete));
     }
 }
 
@@ -69,8 +83,9 @@ internal static class JanusStoryView
     public static void Attach(NEpochInspectScreen inspector, EpochModel epoch)
     {
         var button = inspector.GetNodeOrNull<Button>(ButtonName);
-        if (button != null) button.Visible = epoch.Id == JanusArrivalEpoch.EpochId;
-        if (epoch.Id != JanusArrivalEpoch.EpochId) return;
+        bool isStory = epoch.Id is JanusArrivalEpoch.EpochId or JanusCampfireEpoch.EpochId;
+        if (button != null) button.Visible = isStory;
+        if (!isStory) return;
         if (button == null)
         {
             button = new Button { Name = ButtonName, ZIndex = 20, Size = new Vector2(144, 136),
@@ -101,6 +116,7 @@ internal static class JanusStoryView
             inspector.AddChild(button);
             button.Pressed += () => Open(inspector);
         }
+        button.SetMeta("chapter_id", epoch.Id == JanusCampfireEpoch.EpochId ? "chapter02" : "chapter01");
         button.GetNode<Label>("ReadLabel").Text = LocManager.Instance.Language switch
         {
             "jpn" => "物語を読む",
@@ -135,6 +151,7 @@ internal static class JanusStoryView
             completed = true;
             inspector.Close(); // Preserve native timeline input, queues, and close animation.
         }));
-        reader.Call("configure", LocManager.Instance.Language);
+        reader.Call("configure", LocManager.Instance.Language,
+            inspector.GetNode<Button>(ButtonName).GetMeta("chapter_id").AsString());
     }
 }

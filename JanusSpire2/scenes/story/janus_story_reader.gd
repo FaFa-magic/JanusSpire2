@@ -20,6 +20,14 @@ const COPY = {
 }
 
 var _chapter: Dictionary = {}
+var _chapter_id = "chapter01"
+var _voice_root = VOICE
+var _scene_key = ""
+var _profile: Dictionary = {}
+var _prop_keys: Array = []
+var _visual_time = 0.0
+var _sway_time = 0.0
+var _cuddled = false
 var _lines: Array = []
 var _index = -1
 var _language = "zhs"
@@ -63,6 +71,13 @@ var _confirm: Control
 var _flash: ColorRect
 var _voice: AudioStreamPlayer
 var _replay: AudioStreamPlayer
+var _opponent: TextureRect
+var _opponent_name: Label
+var _opponent_tween: Tween
+var _props_group: HBoxContainer
+var _curtain: ColorRect
+var _fire_glow: TextureRect
+var _background_material: ShaderMaterial
 
 func _ready() -> void:
  set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -75,8 +90,26 @@ func _ready() -> void:
  # Also usable in a standalone preview/test project without a game DLL.
  configure("zhs")
 
-func configure(language: String) -> void:
+func configure(language: String, chapter_id: String = "chapter01") -> void:
  _language = language if COPY.has(language) else "zhs"
+ _chapter_id = chapter_id if chapter_id in ["chapter01","chapter02"] else "chapter01"
+ _scene_key = ""
+ _profile = {}
+ _prop_keys = []
+ _cuddled = false
+ _opponent.hide()
+ _opponent_name.hide()
+ _props_group.hide()
+ _curtain.hide()
+ _fire_glow.hide()
+ _background_material.set_shader_parameter("lighten",false)
+ _portrait.rotation = 0
+ _portrait_origin = Vector2(408,46)
+ _portrait.scale = Vector2(.90,.90)
+ _body.texture = load(PORTRAIT)
+ _body.size = Vector2(1312,1440)
+ _face.position = Vector2(530,312)
+ _face.size = Vector2(150,146)
  if ResourceLoader.exists(BODY_FONT): _font = load(BODY_FONT)
  if ResourceLoader.exists(SPEAKER_FONT): _speaker_font = load(SPEAKER_FONT)
  if _font != null: _apply_font(self)
@@ -86,12 +119,14 @@ func configure(language: String) -> void:
   popup_theme.set_font("font","PopupMenu",_font)
   popup_theme.set_font_size("font_size","PopupMenu",24)
   _language_selector.get_popup().theme = popup_theme
- var parsed = JSON.parse_string(FileAccess.get_file_as_string(CHAPTER))
+ var chapter_path = "res://JanusSpire2/story/"+_chapter_id+".json"
+ var parsed = JSON.parse_string(FileAccess.get_file_as_string(chapter_path))
  if not parsed is Dictionary or not parsed.get("lines") is Array or parsed.lines.is_empty():
-  push_error("[JanusStory] Invalid or missing chapter: " + CHAPTER)
+  push_error("[JanusStory] Invalid or missing chapter: " + chapter_path)
   close_reader()
   return
  _chapter = parsed
+ _voice_root = str(_chapter.get("voice_root",VOICE))
  _lines = _chapter.lines
  _title.text = _localized(_chapter.title)
  _history.clear()
@@ -179,10 +214,48 @@ func _build() -> void:
  _design.clip_contents = true
  _background = _texture(_design, "", Rect2(Vector2.ZERO, DESIGN))
  _background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+ var lighting = Shader.new()
+ lighting.code = "shader_type canvas_item; uniform bool lighten=false; varying vec4 tint; void vertex(){tint=COLOR;} void fragment(){vec4 c=texture(TEXTURE,UV); if(lighten){c.rgb=pow(c.rgb,vec3(0.55))*vec3(1.08,0.99,0.89);} COLOR=c*tint;}"
+ _background_material = ShaderMaterial.new()
+ _background_material.shader = lighting
+ _background.material = _background_material
+ var gradient = Gradient.new()
+ gradient.colors = PackedColorArray([Color(1,.52,.18,.28),Color(1,.34,.1,0)])
+ var glow = GradientTexture2D.new()
+ glow.gradient = gradient
+ glow.fill = GradientTexture2D.FILL_RADIAL
+ glow.fill_from = Vector2(.5,.5)
+ glow.fill_to = Vector2(1,.5)
+ glow.width = 512
+ glow.height = 256
+ _fire_glow = _texture(_design,"",Rect2(620,460,660,440))
+ _fire_glow.texture = glow
+ var additive = CanvasItemMaterial.new()
+ additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+ _fire_glow.material = additive
+ _fire_glow.pivot_offset = _fire_glow.size*.5
+ _fire_glow.hide()
+ _opponent = _texture(_design,"",Rect2(1250,105,520,520))
+ _opponent.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+ _opponent.hide()
+ _opponent_name = _label(_design,"",Rect2(1250,75,520,38),25)
+ _opponent_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+ _opponent_name.hide()
  _portrait = _control(_design, Rect2(_portrait_origin, Vector2(1312,1440)))
  _portrait.scale = Vector2(.90,.90)
  _body = _texture(_portrait, PORTRAIT, Rect2(0,0,1312,1440))
  _face = _texture(_portrait, "", Rect2(530,312,150,146))
+ _props_group = HBoxContainer.new()
+ _props_group.position = Vector2(1240,490)
+ _props_group.add_theme_constant_override("separation",14)
+ _props_group.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ _design.add_child(_props_group)
+ _curtain = ColorRect.new()
+ _curtain.size = DESIGN
+ _curtain.color = Color(.008,.015,.025,.97)
+ _curtain.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ _design.add_child(_curtain)
+ _curtain.hide()
  _flash = ColorRect.new()
  _flash.color = Color(1,1,1,0)
  _flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -334,6 +407,7 @@ func _show_line(index: int) -> void:
   return
  _index = index
  var line: Dictionary = _lines[index]
+ if line.has("scene"): _set_scene(str(line.scene))
  _elapsed = 0
  _typed = 0
  _text.text = _localized(line.text)
@@ -342,15 +416,33 @@ func _show_line(index: int) -> void:
  _speaker_panel.visible = line.speaker != "narrator"
  _portrait.visible = line.get("portrait",true)
  _portrait.modulate = Color.WHITE if line.speaker == "janus" else Color(.82,.86,.90)
- var expression: String = line.get("expression","normal")
+ var expression: String = "sleep" if _scene_key=="sleep" else line.get("expression","normal")
  _face.visible = expression != "normal"
- if _face.visible: _face.texture = load(ART+"face_"+expression+".png")
+ if _face.visible:
+  var faces: Dictionary = _profile.get("faces",{})
+  var face_path = str(faces.get(expression,ART+"face_"+expression+".png"))
+  _face.visible = ResourceLoader.exists(face_path)
+  if _face.visible: _face.texture = load(face_path)
  if line.has("background"):
   _background.texture = load(ART+str(line.background)+".jpg")
   _transition = .42
   _background.modulate.a = .1
  if _shake != null: _shake.kill()
  _portrait.position = _portrait_origin
+ _portrait.rotation_degrees = -7 if _cuddled else 0
+ if _cuddled: _portrait.position += Vector2(80,135)
+ if line.has("opponent"): _set_opponent(str(line.opponent))
+ if line.has("props"):
+  _prop_keys = line.props.duplicate()
+  _refresh_props()
+ if line.get("effect","")=="lean":
+  _portrait.position += Vector2(45,12)
+  _portrait.rotation_degrees = -2
+ if line.get("effect","")=="sway": _sway_time=1.5
+ if line.get("effect","")=="cuddle":
+  _cuddled=true
+  _portrait.position=_portrait_origin+Vector2(80,135)
+  _portrait.rotation_degrees=-7
  if line.get("effect","") in ["shake","attack"]:
   _shake = create_tween()
   for offset in [Vector2(-12,2),Vector2(12,-2),Vector2(-7,1),Vector2(7,0),Vector2.ZERO]:
@@ -373,10 +465,88 @@ func _show_line(index: int) -> void:
  _play_voice(_voice,line)
  _refresh_buttons()
 
+func _set_scene(key: String) -> void:
+ if key==_scene_key: return
+ var scenes: Dictionary = _chapter.get("scenes",{})
+ if not scenes.has(key): return
+ var scene: Dictionary = scenes[key]
+ _scene_key=key
+ _cuddled=key=="sleep"
+ _sway_time=0
+ _profile=_chapter.get("portrait_profiles",{}).get(str(scene.get("profile","default")),{})
+ if not _profile.is_empty():
+  _body.texture=load(str(_profile.body))
+  # Face rectangles use source-image pixels. Scale the shared parent so the
+  # body and expression follow the same transform, including non-uniform fits.
+  _body.size=_body.texture.get_size()
+  _portrait.size=_body.size
+  _face.position=Vector2(_profile.face_position[0],_profile.face_position[1])
+  _face.size=Vector2(_profile.face_size[0],_profile.face_size[1])
+  _portrait_origin=Vector2(_profile.origin[0],_profile.origin[1])
+  _portrait.scale=Vector2(_profile["size"][0],_profile["size"][1])/_body.size*float(_profile.scale)
+ _background.texture=load(str(scene.background))
+ _background_material.set_shader_parameter("lighten",scene.get("lighten",false))
+ _curtain.visible=scene.get("blackout",false)
+ _fire_glow.visible=scene.get("lighten",false)
+ _transition=.42
+ _background.modulate.a=.1
+ _props_group.position=Vector2(1240,490) if key=="battle" else Vector2(1280,410)
+ _prop_keys=[]
+ _refresh_props()
+ if key!="battle": _set_opponent("none")
+
+func _set_opponent(state: String) -> void:
+ if _opponent_tween!=null: _opponent_tween.kill()
+ if state=="none":
+  _opponent.hide()
+  _opponent_name.hide()
+  return
+ var data: Dictionary = _chapter.get("opponent",{})
+ if data.is_empty(): return
+ _opponent.texture=load(str(data.texture))
+ _opponent_name.text=_localized(data.label)
+ _opponent.show()
+ _opponent_name.visible=not _hidden
+ _opponent.modulate=Color.WHITE
+ _opponent.position=Vector2(1250,105)
+ if state=="hurt":
+  _opponent_tween=create_tween()
+  _opponent_tween.tween_property(_opponent,"position:x",1265,.07)
+  _opponent_tween.tween_property(_opponent,"position:x",1235,.07)
+  _opponent_tween.tween_property(_opponent,"position:x",1250,.1)
+ elif state=="defeated":
+  _opponent_name.hide()
+  _opponent_tween=create_tween()
+  _opponent_tween.tween_property(_opponent,"modulate:a",0,1.1)
+  _opponent_tween.tween_callback(_opponent.hide)
+
+func _refresh_props() -> void:
+ if _props_group==null: return
+ for child in _props_group.get_children():
+  _props_group.remove_child(child)
+  child.queue_free()
+ var catalogue: Dictionary=_chapter.get("props",{})
+ for key in _prop_keys.slice(0,3):
+  if not catalogue.has(key):continue
+  var data: Dictionary=catalogue[key]
+  var panel=Panel.new()
+  panel.custom_minimum_size=Vector2(178,220)
+  panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
+  panel.add_theme_stylebox_override("panel",_style(Color(.025,.055,.085,.90),Color(.7,.82,.88,.6)))
+  _props_group.add_child(panel)
+  var picture=_texture(panel,str(data.texture),Rect2(10,10,158,145))
+  picture.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+  var label=_label(panel,_localized(data.label),Rect2(8,160,162,54),22)
+  label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+  label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+  label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+ if _font!=null:_apply_font(_props_group)
+ _props_group.visible=not _hidden and not _prop_keys.is_empty()
+
 func _play_voice(player: AudioStreamPlayer,line: Dictionary) -> void:
  player.stop()
  if not line.has("voice"): return
- var path = VOICE+str(line.voice)
+ var path = _voice_root+str(line.voice)
  if ResourceLoader.exists(path):
   player.stream = load(path)
   player.volume_db = -80 if _muted else -2
@@ -394,6 +564,13 @@ func _process(delta: float) -> void:
  if _transition>0:
   _transition = maxf(0,_transition-delta)
   _background.modulate.a = 1-_transition/.42*.9
+ _visual_time+=delta
+ if _fire_glow.visible:
+  _fire_glow.scale=Vector2.ONE*(1+.015*sin(_visual_time*2.1))
+  _fire_glow.modulate.a=.8+.08*sin(_visual_time*3.3)
+ if _sway_time>0:
+  _sway_time=maxf(0,_sway_time-delta)
+  _portrait.rotation_degrees=sin(_visual_time*4.5)*1.6*_sway_time/1.5
  if _history_open or _confirm_open or _hidden or _finished: return
  _elapsed+=delta
  _typed+=delta*(48.0 if _language=="eng" else 32.0)
@@ -459,6 +636,8 @@ func _toggle_hidden() -> void:
  _dialogue.visible = not _hidden
  _title.visible = not _hidden
  _toolbar.visible = not _hidden
+ _props_group.visible = not _hidden and not _prop_keys.is_empty()
+ _opponent_name.visible = not _hidden and _opponent.visible
  _choices.visible = not _hidden and _choosing and _text.visible_characters>=_text.get_total_character_count()
  _refresh_buttons()
 
@@ -490,6 +669,8 @@ func _set_language(language: String) -> void:
  _text.visible_characters = int(_typed)
  if _choosing:
   for i in _choices.get_child_count(): _choices.get_child(i).text = _localized(_lines[_index].choices[i])
+ _opponent_name.text = _localized(_chapter.get("opponent",{}).get("label",{}))
+ _refresh_props()
  _refresh_buttons()
 
 func _open_history() -> void:
@@ -576,3 +757,4 @@ func _exit_tree() -> void:
  if is_instance_valid(_replay): _replay.stop()
  if _shake != null: _shake.kill()
  if _fade != null: _fade.kill()
+ if _opponent_tween != null: _opponent_tween.kill()
