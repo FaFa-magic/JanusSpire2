@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbaas1k3ja8m8"
-path="res://.godot/imported/name_bg.png-c1d3d7c47b29f93df1d3aa08dc3d8285.ctex"
+uid="uid://c0nm36g87yo6l"
+path="res://.godot/imported/outing_face_worried.png-fdc64053e5ab573081e87cdbac7b1bbe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://JanusSpire2/images/story/name_bg.png"
-dest_files=["res://.godot/imported/name_bg.png-c1d3d7c47b29f93df1d3aa08dc3d8285.ctex"]
+source_file="res://JanusSpire2/images/story/chapter03/outing_face_worried.png"
+dest_files=["res://.godot/imported/outing_face_worried.png-fdc64053e5ab573081e87cdbac7b1bbe.ctex"]
 
 [params]
 

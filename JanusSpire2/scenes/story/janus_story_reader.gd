@@ -2,6 +2,7 @@ extends Control
 ## Pure presentation: deliberately independent of combat, networking and saves.
 signal closed
 signal completed
+signal sfx_requested(event_path: String)
 
 const ART = "res://JanusSpire2/images/story/"
 const VOICE = "res://JanusSpire2/audio/story/chapter01/"
@@ -20,6 +21,11 @@ const COPY = {
 }
 const OATH_ART = "res://JanusSpire2/images/story/chapter05/"
 const OATH_AUDIO = "res://JanusSpire2/audio/story/chapter05/"
+const JANUS_SPINE_DATA = "res://JanusSpire2/animations/characters/Janus/yanusi_spine.tres"
+const ARCHITECT_SPINE_DATA = "res://animations/monsters/architect/architect_skel_data.tres"
+const ARCHITECT_ATTACK_SFX = "event:/sfx/enemy/enemy_attacks/architect/architect_ending_attack"
+const ARCHITECT_RED = Color(1.0, 0.30, 0.30)
+const ARCHITECT_RED_HEX = "#ff4a4a"
 
 var _chapter: Dictionary = {}
 var _chapter_id = "chapter01"
@@ -27,6 +33,8 @@ var _voice_root = VOICE
 var _scene_key = ""
 var _profile: Dictionary = {}
 var _prop_keys: Array = []
+var _prop_layout: String = "auto"
+var _prop_rect: Array = []
 var _visual_time = 0.0
 var _sway_time = 0.0
 var _cuddled = false
@@ -59,6 +67,7 @@ var _face: TextureRect
 var _dialogue: Control
 var _name: Label
 var _speaker_panel: Panel
+var _speaker_accent: ColorRect
 var _text: RichTextLabel
 var _hint: Label
 var _title: Label
@@ -76,8 +85,25 @@ var _replay: AudioStreamPlayer
 var _opponent: TextureRect
 var _opponent_name: Label
 var _opponent_tween: Tween
+var _opponent_base_pos: Vector2 = Vector2(1210, 122)
+var _opponent_hover: bool = false
 var _active_opponent_data: Dictionary = {}
-var _props_group: HBoxContainer
+var _props_layer: Control
+var _duel_layer: Control
+var _duel_janus_root: Node2D
+var _duel_janus_spine: Node2D
+var _duel_janus_fallback: TextureRect
+var _duel_architect_root: Node2D
+var _duel_architect_spine: Node2D
+var _duel_architect_fallback: TextureRect
+var _duel_active: bool = false
+var _duel_tween: Tween
+var _vfx_layer: Control
+var _vfx_glow_tex: GradientTexture2D
+var _stage_shake_time: float = 0.0
+var _stage_shake_duration: float = 0.0
+var _stage_shake_strength: float = 0.0
+var _design_base_pos: Vector2 = Vector2.ZERO
 var _curtain: ColorRect
 var _fire_glow: TextureRect
 var _background_material: ShaderMaterial
@@ -118,12 +144,18 @@ func configure(language: String, chapter_id: String = "chapter01") -> void:
  _scene_key = ""
  _profile = {}
  _prop_keys = []
+ _prop_layout = "auto"
+ _prop_rect = []
  _active_opponent_data = {}
+ _opponent_hover = false
+ _opponent_base_pos = Vector2(1210, 122)
  _cuddled = false
+ _clear_duel()
+ _clear_vfx()
  _reset_oath_visuals()
  _opponent.hide()
  _opponent_name.hide()
- _props_group.hide()
+ _props_layer.hide()
  _curtain.hide()
  _fire_glow.hide()
  _background_material.set_shader_parameter("lighten",false)
@@ -263,18 +295,18 @@ func _build() -> void:
  _opponent = _texture(_design,"",Rect2(1210,122,580,550))
  _opponent.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
  _opponent.hide()
- _opponent_name = _label(_design,"",Rect2(1210,88,580,38),25)
+ _opponent_name = _label(_design,"",Rect2(1210,88,580,38),28)
  _opponent_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+ _opponent_name.add_theme_constant_override("outline_size", 4)
+ _opponent_name.add_theme_color_override("font_outline_color", Color(0.02, 0.03, 0.05, 0.92))
  _opponent_name.hide()
  _portrait = _control(_design, Rect2(_portrait_origin, Vector2(1312,1440)))
  _portrait.scale = Vector2(.90,.90)
  _body = _texture(_portrait, PORTRAIT, Rect2(0,0,1312,1440))
  _face = _texture(_portrait, "", Rect2(530,312,150,146))
- _props_group = HBoxContainer.new()
- _props_group.position = Vector2(1240,490)
- _props_group.add_theme_constant_override("separation",14)
- _props_group.mouse_filter = Control.MOUSE_FILTER_IGNORE
- _design.add_child(_props_group)
+ _props_layer = _control(_design, Rect2(Vector2.ZERO, DESIGN))
+ _props_layer.hide()
+ _build_duel_and_vfx()
  _curtain = ColorRect.new()
  _curtain.size = DESIGN
  _curtain.color = Color(.008,.015,.025,.97)
@@ -296,12 +328,12 @@ func _build() -> void:
  _speaker_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
  _speaker_panel.add_theme_stylebox_override("panel",_style(Color(.025,.07,.115,.97),Color(.57,.79,.91,.85)))
  _dialogue.add_child(_speaker_panel)
- var accent = ColorRect.new()
- accent.position = Vector2(0,0)
- accent.size = Vector2(5,70)
- accent.color = Color(.72,.88,.97)
- accent.mouse_filter = Control.MOUSE_FILTER_IGNORE
- _speaker_panel.add_child(accent)
+ _speaker_accent = ColorRect.new()
+ _speaker_accent.position = Vector2(0,0)
+ _speaker_accent.size = Vector2(5,70)
+ _speaker_accent.color = Color(.72,.88,.97)
+ _speaker_accent.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ _speaker_panel.add_child(_speaker_accent)
  _name = _label(_speaker_panel,"",Rect2(26,6,318,58),36)
  _name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
  _name.add_theme_color_override("font_color",Color(.97,.985,1))
@@ -310,7 +342,7 @@ func _build() -> void:
  _text.position = Vector2(148,100)
  _text.size = Vector2(1624,196)
  _text.mouse_filter = Control.MOUSE_FILTER_IGNORE
- _text.bbcode_enabled = false
+ _text.bbcode_enabled = true
  _text.scroll_active = false
  _text.add_theme_font_size_override("normal_font_size",32)
  _text.add_theme_constant_override("line_separation",8)
@@ -416,7 +448,8 @@ func _layout() -> void:
  if _design == null: return
  var factor = minf(size.x / DESIGN.x,size.y / DESIGN.y)
  _design.scale = Vector2.ONE * factor
- _design.position = (size - DESIGN * factor) * .5
+ _design_base_pos = (size - DESIGN * factor) * .5
+ _design.position = _design_base_pos
 
 func _position_toolbar() -> void:
  if _toolbar == null: return
@@ -448,12 +481,17 @@ func _show_line(index: int) -> void:
   return
  _index = index
  var line: Dictionary = _lines[index]
+ if not bool(line.get("keep_duel", false)): _clear_vfx()
  if line.has("scene"): _set_scene(str(line.scene))
  _elapsed = 0
  _typed = 0
- _text.text = _localized(line.text)
+ _text.text = _format_story_bbcode(_localized(line.text))
  _text.visible_characters = 0
  _name.text = _copy(line.speaker)
+ var is_architect_speaker: bool = str(line.speaker) == "architect"
+ _name.add_theme_color_override("font_color", ARCHITECT_RED if is_architect_speaker else Color(.97,.985,1))
+ if _speaker_accent != null:
+  _speaker_accent.color = Color(.96,.28,.28) if is_architect_speaker else Color(.72,.88,.97)
  _speaker_panel.visible = line.speaker != "narrator"
  _portrait.visible = line.get("portrait",true)
  _portrait.modulate = Color.WHITE if line.speaker == "janus" else Color(.82,.86,.90)
@@ -474,26 +512,39 @@ func _show_line(index: int) -> void:
  if _cuddled: _portrait.position += Vector2(80,135)
  if line.has("opponent"): _set_opponent(str(line.opponent))
  if line.has("oath_stage"): _apply_oath_stage(str(line.oath_stage))
+ if line.has("duel_stage"):
+  _apply_duel_stage(str(line.duel_stage))
+ elif _duel_active and not bool(line.get("keep_duel", false)):
+  _clear_duel()
+ if _duel_active:
+  _portrait.visible = false
+  _opponent.visible = false
+  _opponent_name.visible = false
  if line.has("props"):
   _prop_keys = line.props.duplicate()
-  _refresh_props()
- if line.get("effect","")=="lean":
+  _prop_layout = str(line.get("prop_layout", "auto"))
+  _prop_rect = line.get("prop_rect", []).duplicate() if line.get("prop_rect", null) is Array else []
+ elif line.has("prop_layout") or line.has("prop_rect"):
+  if line.has("prop_layout"): _prop_layout = str(line.prop_layout)
+  if line.has("prop_rect") and line.prop_rect is Array: _prop_rect = line.prop_rect.duplicate()
+ _refresh_props()
+ var effect_name: String = str(line.get("effect",""))
+ if effect_name=="lean":
   _portrait.position += Vector2(45,12)
   _portrait.rotation_degrees = -2
- if line.get("effect","")=="sway": _sway_time=1.5
- if line.get("effect","")=="cuddle":
+ if effect_name=="sway": _sway_time=1.5
+ if effect_name=="cuddle":
   _cuddled=true
   _portrait.position=_portrait_origin+Vector2(80,135)
   _portrait.rotation_degrees=-7
- if line.get("effect","") in ["shake","attack"]:
+ if effect_name in ["shake","attack"]:
   _shake = create_tween()
   for offset in [Vector2(-12,2),Vector2(12,-2),Vector2(-7,1),Vector2(7,0),Vector2.ZERO]:
    _shake.tween_property(_portrait,"position",_portrait_origin+offset,.055)
- if line.get("effect","") in ["flash","attack"]:
-  if _fade != null: _fade.kill()
-  _flash.color.a = .65
-  _fade = create_tween()
-  _fade.tween_property(_flash,"color:a",0,.6)
+ if effect_name in ["flash","attack"]:
+  _trigger_flash(Color(1,1,1,0.65), 0.6)
+ if effect_name in ["heavy_shake","sapphire_slash","golden_barrier","golden_shatter","bond_burst","architect_cast","architect_hit"]:
+  _play_combat_effect(effect_name)
  _history.append({"index":index})
  _choosing = line.has("choices")
  _choices.hide()
@@ -524,7 +575,9 @@ func _set_scene(key: String) -> void:
   _portrait.size=_body.size
   _face.position=Vector2(_profile.face_position[0],_profile.face_position[1])
   _face.size=Vector2(_profile.face_size[0],_profile.face_size[1])
-  _portrait_origin=Vector2(_profile.origin[0],_profile.origin[1])
+  var use_battle_origin: bool = str(scene.get("layout", "")) == "battle" or key == "battle"
+  var origin_arr: Array = _profile.get("battle_origin", _profile.origin) if use_battle_origin else _profile.origin
+  _portrait_origin=Vector2(origin_arr[0],origin_arr[1])
   _portrait.scale=Vector2(_profile["size"][0],_profile["size"][1])/_body.size*float(_profile.scale)
  _background.texture=load(str(scene.background))
  _background_material.set_shader_parameter("lighten",scene.get("lighten",false))
@@ -532,20 +585,22 @@ func _set_scene(key: String) -> void:
  _fire_glow.visible=scene.get("lighten",false)
  _transition=.42
  _background.modulate.a=.1
- _props_group.position=Vector2(1240,490) if key=="battle" else Vector2(1280,410)
  _prop_keys=[]
+ _prop_layout="auto"
+ _prop_rect=[]
  _refresh_props()
- if key!="battle": _set_opponent("none")
+ if not bool(scene.get("keep_opponent", false)) and key!="battle": _set_opponent("none")
 
 func _set_opponent(state: String) -> void:
  if _opponent_tween!=null: _opponent_tween.kill()
  if state=="none":
   _active_opponent_data = {}
+  _opponent_hover = false
   _opponent.hide()
   _opponent_name.hide()
   return
  var data: Dictionary = _chapter.get("opponent",{})
- var action := state
+ var action: String = state
  if state.contains(":"):
   var parts = state.split(":", false, 1)
   data = _chapter.get("opponents",{}).get(parts[0], data)
@@ -554,43 +609,102 @@ func _set_opponent(state: String) -> void:
  _active_opponent_data = data
  _opponent.texture=load(str(data.texture))
  _opponent_name.text=_localized(data.label)
+ var label_hex: String = str(data.get("label_color", ""))
+ _opponent_name.add_theme_color_override("font_color", Color(label_hex) if not label_hex.is_empty() else Color.WHITE)
+ var rect_arr = data.get("rect", [1210, 122, 580, 550])
+ _opponent_base_pos = Vector2(float(rect_arr[0]), float(rect_arr[1]))
+ var opp_size := Vector2(float(rect_arr[2]), float(rect_arr[3]))
+ _opponent.position = _opponent_base_pos
+ _opponent.size = opp_size
+ var name_y: float = float(data.get("name_y", _opponent_base_pos.y - 38.0))
+ _opponent_name.position = Vector2(_opponent_base_pos.x, name_y)
+ _opponent_name.size = Vector2(opp_size.x, 42.0)
+ _opponent_hover = bool(data.get("hover", false))
  _opponent.show()
  _opponent_name.visible=not _hidden
  _opponent.modulate=Color.WHITE
- _opponent.position=Vector2(1210,122)
  if action=="hurt":
   _opponent_tween=create_tween()
-  _opponent_tween.tween_property(_opponent,"position:x",1225,.07)
-  _opponent_tween.tween_property(_opponent,"position:x",1195,.07)
-  _opponent_tween.tween_property(_opponent,"position:x",1210,.1)
+  _opponent_tween.tween_property(_opponent,"modulate",Color(1.4,0.75,0.75,1.0),.06)
+  _opponent_tween.parallel().tween_property(_opponent,"position:x",_opponent_base_pos.x+24.0,.06)
+  _opponent_tween.tween_property(_opponent,"position:x",_opponent_base_pos.x-18.0,.07)
+  _opponent_tween.parallel().tween_property(_opponent,"modulate",Color.WHITE,.14)
+  _opponent_tween.tween_property(_opponent,"position:x",_opponent_base_pos.x,.10)
  elif action=="defeated":
+  _opponent_hover = false
   _opponent_name.hide()
   _opponent_tween=create_tween()
   _opponent_tween.tween_property(_opponent,"modulate:a",0,1.1)
   _opponent_tween.tween_callback(_opponent.hide)
 
 func _refresh_props() -> void:
- if _props_group==null: return
- for child in _props_group.get_children():
-  _props_group.remove_child(child)
+ if _props_layer==null: return
+ for child in _props_layer.get_children():
+  _props_layer.remove_child(child)
   child.queue_free()
  var catalogue: Dictionary=_chapter.get("props",{})
- for key in _prop_keys.slice(0,3):
-  if not catalogue.has(key):continue
+ var items: Array[Dictionary]=[]
+ for key in _prop_keys:
+  if not catalogue.has(key): continue
   var data: Dictionary=catalogue[key]
-  var panel=Panel.new()
-  panel.custom_minimum_size=Vector2(178,220)
-  panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
-  panel.add_theme_stylebox_override("panel",_style(Color(.025,.055,.085,.90),Color(.7,.82,.88,.6)))
-  _props_group.add_child(panel)
-  var picture=_texture(panel,str(data.texture),Rect2(10,10,158,145))
+  if str(data.get("kind","prop"))=="card": continue
+  items.append(data)
+  if items.size()>=3: break
+ if items.is_empty():
+  _props_layer.hide()
+  return
+ var layout: String = _prop_layout
+ if layout=="auto":
+  if not _portrait.visible and not _opponent.visible:
+   layout="center"
+  elif _opponent.visible:
+   layout="center"
+  elif items.size()==1:
+   layout="right"
+  else:
+   layout="sides"
+ var rects: Array[Rect2]=[]
+ if _prop_rect.size()==4:
+  var base_rect := Rect2(float(_prop_rect[0]),float(_prop_rect[1]),float(_prop_rect[2]),float(_prop_rect[3]))
+  for i in items.size():
+   rects.append(Rect2(base_rect.position+Vector2(i*(base_rect.size.x+20.0),0.0),base_rect.size))
+ else:
+  match layout:
+   "center":
+    if items.size()==1:
+     rects.append(Rect2(820,220,280,280))
+    else:
+     var sz := 240.0
+     var gap := 48.0
+     var total_w := items.size()*sz+(items.size()-1)*gap
+     var start_x := (DESIGN.x-total_w)*0.5
+     for i in items.size():
+      rects.append(Rect2(start_x+i*(sz+gap),240,sz,sz))
+   "left":
+    if items.size()==1:
+     rects.append(Rect2(170,260,240,240))
+    else:
+     for i in items.size():
+      rects.append(Rect2(160,160+i*250,220,220))
+   "right":
+    if items.size()==1:
+     rects.append(Rect2(1510,260,240,240))
+    else:
+     for i in items.size():
+      rects.append(Rect2(1540,160+i*250,220,220))
+   _:
+    # "sides": prefer right first, then left, then secondary right.
+    var slots: Array[Rect2]=[
+     Rect2(1510,260,240,240),
+     Rect2(170,260,240,240),
+     Rect2(1510,515,210,210)
+    ]
+    for i in items.size():
+     rects.append(slots[mini(i,slots.size()-1)])
+ for i in items.size():
+  var picture=_texture(_props_layer,str(items[i].texture),rects[i])
   picture.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-  var label=_label(panel,_localized(data.label),Rect2(8,160,162,54),22)
-  label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-  label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
-  label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
- if _font!=null:_apply_font(_props_group)
- _props_group.visible=not _hidden and not _prop_keys.is_empty()
+ _props_layer.visible=not _hidden and _props_layer.get_child_count()>0
 
 func _play_voice(player: AudioStreamPlayer,line: Dictionary) -> void:
  player.stop()
@@ -620,6 +734,16 @@ func _process(delta: float) -> void:
  if _sway_time>0:
   _sway_time=maxf(0,_sway_time-delta)
   _portrait.rotation_degrees=sin(_visual_time*4.5)*1.6*_sway_time/1.5
+ if _opponent_hover and _opponent.visible and (_opponent_tween == null or not _opponent_tween.is_running()):
+  _opponent.position.y = _opponent_base_pos.y + sin(_visual_time * 1.9) * 9.0
+ if _stage_shake_time > 0.0:
+  _stage_shake_time = maxf(0.0, _stage_shake_time - delta)
+  var decay: float = _stage_shake_time / maxf(0.001, _stage_shake_duration)
+  var amp: float = _stage_shake_strength * decay
+  var factor: float = _design.scale.x
+  _design.position = _design_base_pos + Vector2(sin(_visual_time * 67.0) * amp, cos(_visual_time * 53.0) * amp * 0.7) * factor
+  if _stage_shake_time <= 0.0:
+   _design.position = _design_base_pos
  _update_oath_particles(delta)
  if _history_open or _confirm_open or _hidden or _finished: return
  _elapsed+=delta
@@ -686,7 +810,7 @@ func _toggle_hidden() -> void:
  _dialogue.visible = not _hidden
  _title.visible = not _hidden
  _toolbar.visible = not _hidden
- _props_group.visible = not _hidden and not _prop_keys.is_empty()
+ _props_layer.visible = not _hidden and _props_layer.get_child_count() > 0
  _opponent_name.visible = not _hidden and _opponent.visible
  _choices.visible = not _hidden and _choosing and _text.visible_characters>=_text.get_total_character_count()
  _refresh_buttons()
@@ -716,7 +840,7 @@ func _set_language(language: String) -> void:
  if not COPY.has(language) or _closing: return
  _language = language
  _title.text = _localized(_chapter.title)
- _text.text = _localized(_lines[_index].text)
+ _text.text = _format_story_bbcode(_localized(_lines[_index].text))
  _name.text = _copy(_lines[_index].speaker)
  _typed = _text.get_total_character_count()
  _text.visible_characters = int(_typed)
@@ -752,14 +876,18 @@ func _open_history() -> void:
   speaker.text = _copy(line.speaker)
   speaker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
   speaker.add_theme_font_size_override("font_size",27)
-  speaker.add_theme_color_override("font_color",Color(.49,.85,1))
+  speaker.add_theme_color_override("font_color", ARCHITECT_RED if str(line.speaker)=="architect" else Color(.49,.85,1))
   heading.add_child(speaker)
   if line.has("voice"): _button(heading,_copy("replay"),_play_voice.bind(_replay,line),Vector2(112,44))
-  var body = Label.new()
-  body.text = _localized(line.text)
-  body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+  var body = RichTextLabel.new()
+  body.bbcode_enabled = true
+  body.fit_content = true
+  body.scroll_active = false
+  body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+  body.text = _format_story_bbcode(_localized(line.text))
   body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-  body.add_theme_font_size_override("font_size",28)
+  body.add_theme_font_size_override("normal_font_size",28)
+  body.add_theme_color_override("default_color",Color.WHITE)
   column.add_child(body)
  if _font != null: _apply_font(_history_panel)
  _history_panel.show()
@@ -825,6 +953,7 @@ func _exit_tree() -> void:
  if _fade != null: _fade.kill()
  if _opponent_tween != null: _opponent_tween.kill()
  if _oath_tween != null: _oath_tween.kill()
+ if _duel_tween != null: _duel_tween.kill()
 
 func _load_optional(path: String) -> Texture2D:
  return load(path) if ResourceLoader.exists(path) else null
@@ -1087,3 +1216,402 @@ func _apply_oath_stage(stage: String) -> void:
     _oath_veil.hide()
     _oath_bgm.stop()
    )
+
+func _format_story_bbcode(raw: String) -> String:
+ var safe: String = raw.replace("[", "[lb]")
+ match _language:
+  "zhs":
+   return safe.replace("建筑师", "[color=" + ARCHITECT_RED_HEX + "]建筑师[/color]")
+  "jpn":
+   return safe.replace("建築士", "[color=" + ARCHITECT_RED_HEX + "]建築士[/color]")
+  "kor":
+   return safe.replace("건축가", "[color=" + ARCHITECT_RED_HEX + "]건축가[/color]")
+  _:
+   var out: String = safe.replace("The Architect", "__ARCH_FULL__").replace("the Architect", "__ARCH_LOW__")
+   out = out.replace("Architect", "[color=" + ARCHITECT_RED_HEX + "]Architect[/color]")
+   out = out.replace("__ARCH_FULL__", "[color=" + ARCHITECT_RED_HEX + "]The Architect[/color]")
+   out = out.replace("__ARCH_LOW__", "the [color=" + ARCHITECT_RED_HEX + "]Architect[/color]")
+   return out
+
+func _build_duel_and_vfx() -> void:
+ _duel_layer = _control(_design, Rect2(Vector2.ZERO, DESIGN))
+ _duel_layer.hide()
+ _duel_janus_root = Node2D.new()
+ _duel_janus_root.position = Vector2(540, 700)
+ _duel_layer.add_child(_duel_janus_root)
+ _duel_architect_root = Node2D.new()
+ _duel_architect_root.position = Vector2(1380, 750)
+ _duel_layer.add_child(_duel_architect_root)
+ _vfx_layer = _control(_design, Rect2(Vector2.ZERO, DESIGN))
+ var grad := Gradient.new()
+ grad.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.45), Color(1, 1, 1, 0)])
+ grad.offsets = PackedFloat32Array([0.0, 0.35, 1.0])
+ _vfx_glow_tex = GradientTexture2D.new()
+ _vfx_glow_tex.gradient = grad
+ _vfx_glow_tex.fill = GradientTexture2D.FILL_RADIAL
+ _vfx_glow_tex.fill_from = Vector2(0.5, 0.5)
+ _vfx_glow_tex.fill_to = Vector2(1.0, 0.5)
+ _vfx_glow_tex.width = 256
+ _vfx_glow_tex.height = 256
+
+func _ensure_duel_fighters() -> void:
+ if _duel_janus_spine == null and _duel_janus_fallback == null:
+  if ClassDB.class_exists("SpineSprite") and ResourceLoader.exists(JANUS_SPINE_DATA):
+   var sp: Variant = ClassDB.instantiate("SpineSprite")
+   if sp is Node2D:
+    var skel: Resource = load(JANUS_SPINE_DATA)
+    if skel != null:
+     sp.call("set_skeleton_data_res", skel)
+     sp.position = Vector2(0, -12)
+     sp.scale = Vector2(1.05, 1.05)
+     _duel_janus_root.add_child(sp)
+     _duel_janus_spine = sp
+  if _duel_janus_spine == null:
+   var fb := TextureRect.new()
+   fb.texture = _load_optional(PORTRAIT)
+   fb.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+   fb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+   fb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+   fb.position = Vector2(-210, -420)
+   fb.size = Vector2(420, 440)
+   _duel_janus_root.add_child(fb)
+   _duel_janus_fallback = fb
+ if _duel_architect_spine == null and _duel_architect_fallback == null:
+  if ClassDB.class_exists("SpineSprite") and ResourceLoader.exists(ARCHITECT_SPINE_DATA):
+   var asp: Variant = ClassDB.instantiate("SpineSprite")
+   if asp is Node2D:
+    var askel: Resource = load(ARCHITECT_SPINE_DATA)
+    if askel != null:
+     asp.call("set_skeleton_data_res", askel)
+     asp.position = Vector2(0, -10)
+     asp.scale = Vector2(0.46, 0.46)
+     _duel_architect_root.add_child(asp)
+     _duel_architect_spine = asp
+  if _duel_architect_spine == null:
+   var afb := TextureRect.new()
+   afb.texture = _load_optional(ART + "chapter04/architect.png")
+   afb.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+   afb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+   afb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+   afb.position = Vector2(-250, -680)
+   afb.size = Vector2(500, 740)
+   _duel_architect_root.add_child(afb)
+   _duel_architect_fallback = afb
+
+func _play_spine_anim(sp: Node2D, anim_name: String, loop: bool = false, next_anim: String = "", track: int = 0) -> void:
+ if sp == null or not is_instance_valid(sp): return
+ var st: Variant = sp.call("get_animation_state")
+ if st == null: return
+ st.call("set_animation", anim_name, loop, track)
+ if not next_anim.is_empty():
+  st.call("add_animation", next_anim, 0.0, true, track)
+
+func _clear_duel() -> void:
+ if _duel_tween != null: _duel_tween.kill()
+ _duel_active = false
+ if _duel_layer != null: _duel_layer.hide()
+ if _duel_janus_root != null:
+  _duel_janus_root.position = Vector2(540, 700)
+  _duel_janus_root.rotation_degrees = 0.0
+  _duel_janus_root.modulate = Color.WHITE
+ if _duel_architect_root != null:
+  _duel_architect_root.position = Vector2(1380, 750)
+  _duel_architect_root.rotation_degrees = 0.0
+  _duel_architect_root.modulate = Color.WHITE
+
+func _clear_vfx() -> void:
+ _stage_shake_time = 0.0
+ if _design != null: _design.position = _design_base_pos
+ if _vfx_layer == null: return
+ for child in _vfx_layer.get_children():
+  _vfx_layer.remove_child(child)
+  child.queue_free()
+
+func _trigger_flash(col: Color, duration: float = 0.55) -> void:
+ if _fade != null: _fade.kill()
+ _flash.color = col
+ _fade = create_tween()
+ _fade.tween_property(_flash, "color:a", 0.0, duration)
+
+func _screen_shake(strength: float = 18.0, duration: float = 0.35) -> void:
+ _stage_shake_strength = maxf(_stage_shake_strength, strength)
+ _stage_shake_duration = maxf(0.05, duration)
+ _stage_shake_time = _stage_shake_duration
+
+func _spawn_glow_orb(center: Vector2, radius: float, col: Color, duration: float = 0.45, end_scale: float = 1.8) -> void:
+ if _vfx_layer == null: return
+ var orb := TextureRect.new()
+ orb.texture = _vfx_glow_tex
+ orb.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+ orb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ orb.size = Vector2(radius * 2.0, radius * 2.0)
+ orb.position = center - Vector2(radius, radius)
+ orb.pivot_offset = Vector2(radius, radius)
+ orb.modulate = col
+ var mat := CanvasItemMaterial.new()
+ mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+ orb.material = mat
+ _vfx_layer.add_child(orb)
+ var tw := create_tween().set_parallel(true)
+ tw.tween_property(orb, "scale", Vector2.ONE * end_scale, duration).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+ tw.tween_property(orb, "modulate:a", 0.0, duration)
+ tw.chain().tween_callback(orb.queue_free)
+
+func _spawn_slash_arc(p0: Vector2, p1: Vector2, col: Color, width: float = 20.0, duration: float = 0.34) -> void:
+ if _vfx_layer == null: return
+ var line := Line2D.new()
+ var mid: Vector2 = (p0 + p1) * 0.5 + Vector2(-36.0, -44.0)
+ line.points = PackedVector2Array([p0, p0.lerp(mid, 0.55), mid, mid.lerp(p1, 0.55), p1])
+ line.width = width
+ line.default_color = col
+ line.antialiased = true
+ line.begin_cap_mode = Line2D.LINE_CAP_ROUND
+ line.end_cap_mode = Line2D.LINE_CAP_ROUND
+ var mat := CanvasItemMaterial.new()
+ mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+ line.material = mat
+ _vfx_layer.add_child(line)
+ var tw := create_tween().set_parallel(true)
+ tw.tween_property(line, "width", 2.0, duration)
+ tw.tween_property(line, "modulate:a", 0.0, duration)
+ tw.chain().tween_callback(line.queue_free)
+
+func _spawn_lightning_bolt(p0: Vector2, p1: Vector2, col: Color, width: float = 16.0, duration: float = 0.42, seed_val: int = 1) -> void:
+ if _vfx_layer == null: return
+ var rng := RandomNumberGenerator.new()
+ rng.seed = seed_val
+ var pts := PackedVector2Array()
+ var segs: int = 9
+ var dir: Vector2 = (p1 - p0).normalized()
+ var perp := Vector2(-dir.y, dir.x)
+ for i in range(segs + 1):
+  var t: float = float(i) / float(segs)
+  var base_pt: Vector2 = p0.lerp(p1, t)
+  var jitter: float = 0.0 if (i == 0 or i == segs) else rng.randf_range(-42.0, 42.0)
+  pts.append(base_pt + perp * jitter)
+ var outer := Line2D.new()
+ outer.points = pts
+ outer.width = width * 2.1
+ outer.default_color = Color(col.r, col.g, col.b, 0.55)
+ outer.antialiased = true
+ var mat := CanvasItemMaterial.new()
+ mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+ outer.material = mat
+ _vfx_layer.add_child(outer)
+ var core := Line2D.new()
+ core.points = pts
+ core.width = width * 0.65
+ core.default_color = Color(1.0, 0.98, 0.92, 1.0)
+ core.antialiased = true
+ core.material = mat
+ _vfx_layer.add_child(core)
+ var tw := create_tween().set_parallel(true)
+ tw.tween_property(outer, "modulate:a", 0.0, duration)
+ tw.tween_property(core, "modulate:a", 0.0, duration * 0.85)
+ tw.chain().tween_callback(outer.queue_free)
+ tw.chain().tween_callback(core.queue_free)
+
+func _spawn_damage_num(pos: Vector2, value_text: String, col: Color = Color(1.0, 0.86, 0.35)) -> void:
+ if _vfx_layer == null: return
+ var lbl := Label.new()
+ lbl.text = value_text
+ lbl.position = pos - Vector2(90, 32)
+ lbl.size = Vector2(180, 64)
+ lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+ lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ lbl.add_theme_font_size_override("font_size", 52)
+ lbl.add_theme_color_override("font_color", col)
+ lbl.add_theme_color_override("font_outline_color", Color(0.08, 0.03, 0.02, 0.95))
+ lbl.add_theme_constant_override("outline_size", 8)
+ if _speaker_font != null: lbl.add_theme_font_override("font", _speaker_font)
+ _vfx_layer.add_child(lbl)
+ var tw := create_tween().set_parallel(true)
+ tw.tween_property(lbl, "position:y", lbl.position.y - 95.0, 0.72).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+ tw.tween_property(lbl, "modulate:a", 0.0, 0.35).set_delay(0.42)
+ tw.chain().tween_callback(lbl.queue_free)
+
+func _spawn_sparks(center: Vector2, col: Color, count: int = 12, speed: float = 260.0) -> void:
+ if _vfx_layer == null: return
+ var mat := CanvasItemMaterial.new()
+ mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+ for i in range(count):
+  var angle: float = TAU * float(i) / float(count) + 0.17 * float(i % 3)
+  var p := Polygon2D.new()
+  p.polygon = PackedVector2Array([Vector2(-10, 0), Vector2(0, -5), Vector2(14, 0), Vector2(0, 5)])
+  p.color = col
+  p.position = center
+  p.rotation = angle
+  p.material = mat
+  _vfx_layer.add_child(p)
+  var dist: float = speed * (0.65 + 0.55 * float((i * 7) % 5) / 4.0)
+  var tw := create_tween().set_parallel(true)
+  tw.tween_property(p, "position", center + Vector2(cos(angle), sin(angle)) * dist, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+  tw.tween_property(p, "modulate:a", 0.0, 0.45)
+  tw.chain().tween_callback(p.queue_free)
+
+func _spawn_golden_barrier(center: Vector2, shatter: bool = false) -> void:
+ if _vfx_layer == null: return
+ var ring := Line2D.new()
+ var pts := PackedVector2Array()
+ var r: float = 175.0
+ for i in range(7):
+  var a: float = PI * 0.5 + TAU * float(i) / 6.0
+  pts.append(center + Vector2(cos(a) * r * 0.72, sin(a) * r))
+ ring.points = pts
+ ring.width = 10.0
+ ring.default_color = Color(1.0, 0.84, 0.35, 0.92)
+ ring.antialiased = true
+ var mat := CanvasItemMaterial.new()
+ mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+ ring.material = mat
+ _vfx_layer.add_child(ring)
+ _spawn_glow_orb(center, 190.0, Color(1.0, 0.82, 0.32, 0.55), 0.42, 1.35)
+ var tw := create_tween().set_parallel(true)
+ tw.tween_property(ring, "modulate:a", 0.0, 0.45)
+ tw.chain().tween_callback(ring.queue_free)
+ if shatter:
+  _spawn_sparks(center, Color(1.0, 0.85, 0.32, 0.95), 14, 340.0)
+  _spawn_sparks(center, Color(0.45, 0.88, 1.0, 0.95), 10, 290.0)
+
+func _play_combat_effect(effect_name: String) -> void:
+ var opp_center := Vector2(1380, 440)
+ if _opponent.visible:
+  opp_center = _opponent.position + _opponent.size * 0.5
+ var janus_center := Vector2(540, 460)
+ match effect_name:
+  "heavy_shake":
+   _screen_shake(24.0, 0.42)
+   _trigger_flash(Color(1.0, 0.95, 0.85, 0.28), 0.35)
+  "sapphire_slash":
+   _spawn_slash_arc(opp_center + Vector2(-210, -150), opp_center + Vector2(190, 140), Color(0.42, 0.88, 1.0, 0.95), 22.0, 0.35)
+   _spawn_slash_arc(opp_center + Vector2(-170, 130), opp_center + Vector2(210, -120), Color(0.85, 0.97, 1.0, 0.92), 16.0, 0.32)
+   _spawn_sparks(opp_center, Color(0.50, 0.90, 1.0, 0.95), 12, 260.0)
+   _spawn_glow_orb(opp_center, 140.0, Color(0.35, 0.82, 1.0, 0.65), 0.36, 1.6)
+   _screen_shake(14.0, 0.28)
+   _trigger_flash(Color(0.75, 0.95, 1.0, 0.32), 0.32)
+  "golden_barrier":
+   _spawn_golden_barrier(opp_center + Vector2(-110, 0), false)
+   _spawn_sparks(opp_center + Vector2(-120, 0), Color(0.45, 0.86, 1.0, 0.9), 8, 190.0)
+   _screen_shake(8.0, 0.2)
+  "golden_shatter":
+   _spawn_slash_arc(opp_center + Vector2(-230, -170), opp_center + Vector2(210, 170), Color(0.48, 0.90, 1.0, 0.98), 26.0, 0.38)
+   _spawn_golden_barrier(opp_center + Vector2(-80, 0), true)
+   _screen_shake(22.0, 0.38)
+   _trigger_flash(Color(0.85, 0.96, 1.0, 0.48), 0.45)
+  "bond_burst":
+   _spawn_glow_orb(janus_center, 220.0, Color(0.38, 0.84, 1.0, 0.78), 0.65, 2.8)
+   _spawn_glow_orb(janus_center, 150.0, Color(1.0, 0.99, 0.92, 0.88), 0.55, 2.2)
+   _spawn_sparks(janus_center, Color(0.58, 0.92, 1.0, 0.95), 18, 420.0)
+   _screen_shake(16.0, 0.35)
+   _trigger_flash(Color(0.82, 0.96, 1.0, 0.58), 0.55)
+  "architect_cast":
+   _spawn_golden_barrier(opp_center, false)
+   _spawn_lightning_bolt(Vector2(620, 40), Vector2(540, 740), Color(1.0, 0.78, 0.28), 12.0, 0.48, 31)
+   _spawn_lightning_bolt(Vector2(1320, 40), Vector2(1380, 740), Color(1.0, 0.42, 0.32), 12.0, 0.48, 47)
+   _screen_shake(18.0, 0.40)
+   _trigger_flash(Color(1.0, 0.84, 0.55, 0.38), 0.45)
+  "architect_hit":
+   _spawn_lightning_bolt(opp_center + Vector2(-80, -140), janus_center + Vector2(-40, 60), Color(1.0, 0.82, 0.32), 18.0, 0.46, 11)
+   _spawn_lightning_bolt(opp_center + Vector2(-50, -80), janus_center + Vector2(60, -20), Color(1.0, 0.38, 0.28), 16.0, 0.46, 23)
+   _spawn_lightning_bolt(opp_center + Vector2(-70, -180), janus_center + Vector2(10, 120), Color(0.52, 0.92, 1.0), 14.0, 0.46, 37)
+   _spawn_glow_orb(janus_center, 180.0, Color(1.0, 0.52, 0.26, 0.85), 0.52, 2.2)
+   _spawn_sparks(janus_center, Color(1.0, 0.68, 0.28, 0.95), 16, 360.0)
+   _screen_shake(28.0, 0.48)
+   _trigger_flash(Color(1.0, 0.42, 0.30, 0.58), 0.55)
+
+func _apply_duel_stage(stage: String) -> void:
+ if stage == "clear":
+  _clear_duel()
+  return
+ _ensure_duel_fighters()
+ if _duel_tween != null: _duel_tween.kill()
+ _duel_active = true
+ _duel_layer.show()
+ _duel_janus_root.position = Vector2(540, 700)
+ _duel_janus_root.rotation_degrees = 0.0
+ _duel_janus_root.modulate = Color.WHITE
+ _duel_architect_root.position = Vector2(1380, 750)
+ _duel_architect_root.rotation_degrees = 0.0
+ _duel_architect_root.modulate = Color.WHITE
+ _play_spine_anim(_duel_janus_spine, "normal", true)
+ _play_spine_anim(_duel_architect_spine, "idle_loop", true)
+ _play_spine_anim(_duel_architect_spine, "_tracks/head_normal", true, "", 1)
+ var j_hit := Vector2(540, 560)
+ var a_hit := Vector2(1340, 440)
+ _duel_tween = create_tween()
+ if stage == "despair_counter":
+  # Phase 1: Janus chibi lunges & strikes Architect's barrier, completely deflected.
+  _duel_tween.tween_callback(func():
+   _play_spine_anim(_duel_janus_spine, "attack", false, "normal")
+   _spawn_slash_arc(a_hit + Vector2(-190, -110), a_hit + Vector2(80, 90), Color(0.48, 0.90, 1.0, 0.95), 18.0, 0.3)
+   _spawn_golden_barrier(a_hit + Vector2(-130, 10), false)
+   _spawn_damage_num(a_hit + Vector2(-90, -60), "0", Color(0.75, 0.85, 0.95))
+   _screen_shake(8.0, 0.16)
+  )
+  _duel_tween.tween_property(_duel_janus_root, "position:x", 640.0, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+  _duel_tween.tween_property(_duel_janus_root, "position:x", 540.0, 0.18)
+  _duel_tween.tween_interval(0.16)
+  # Phase 2: Architect swings spear & unleashes official STS2 ending attack (lightning + fire burst).
+  _duel_tween.tween_callback(func():
+   sfx_requested.emit(ARCHITECT_ATTACK_SFX)
+   _play_spine_anim(_duel_architect_spine, "attack", false, "idle_loop")
+   _spawn_slash_arc(a_hit + Vector2(-40, -160), j_hit + Vector2(180, 40), Color(0.20, 0.78, 1.0, 0.92), 26.0, 0.42)
+  )
+  _duel_tween.tween_property(_duel_architect_root, "position:x", 1310.0, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+  _duel_tween.tween_interval(0.28)
+  _duel_tween.tween_callback(func():
+   _play_spine_anim(_duel_janus_spine, "touch", false, "dead")
+   _spawn_lightning_bolt(a_hit + Vector2(-110, -140), j_hit + Vector2(-30, 60), Color(1.0, 0.86, 0.35), 22.0, 0.55, 71)
+   _spawn_lightning_bolt(a_hit + Vector2(-80, -80), j_hit + Vector2(50, 10), Color(0.32, 0.88, 1.0), 18.0, 0.55, 83)
+   _spawn_lightning_bolt(Vector2(540, 30), j_hit + Vector2(0, 90), Color(1.0, 0.46, 0.24), 24.0, 0.55, 97)
+   _spawn_glow_orb(j_hit, 220.0, Color(1.0, 0.55, 0.22, 0.90), 0.60, 2.3)
+   _spawn_sparks(j_hit, Color(1.0, 0.72, 0.28, 0.98), 20, 420.0)
+   _screen_shake(32.0, 0.55)
+   _trigger_flash(Color(1.0, 0.82, 0.55, 0.72), 0.65)
+  )
+  _duel_tween.tween_property(_duel_janus_root, "position:x", 390.0, 0.26).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+  _duel_tween.parallel().tween_property(_duel_janus_root, "rotation_degrees", -10.0, 0.24)
+  _duel_tween.parallel().tween_property(_duel_architect_root, "position:x", 1380.0, 0.32)
+ elif stage == "bond_climax":
+  # Mirrors official TheArchitect.cs end-of-run clash: multi-hit player barrage -> Architect counter-burst.
+  var nums: Array[String] = ["148", "264", "412", "635", "1299"]
+  for i in range(nums.size()):
+   var idx: int = i
+   var is_last: bool = (idx == nums.size() - 1)
+   _duel_tween.tween_callback(func():
+    var anim: String = "attack_left" if (idx % 2 == 1) else "attack"
+    _play_spine_anim(_duel_janus_spine, anim, false, "normal")
+    _play_spine_anim(_duel_architect_spine, "hurt", false, "idle_loop")
+    var dy: float = float((idx - 2) * 48)
+    _spawn_slash_arc(a_hit + Vector2(-240, -140 + dy), a_hit + Vector2(180, 120 + dy), Color(0.45, 0.92, 1.0, 0.96), 24.0 if is_last else 18.0, 0.34)
+    _spawn_sparks(a_hit + Vector2(0, dy * 0.5), Color(1.0, 0.88, 0.42, 0.95) if is_last else Color(0.48, 0.92, 1.0, 0.95), 18 if is_last else 10, 380.0 if is_last else 250.0)
+    if idx == 2 or is_last:
+     _spawn_golden_barrier(a_hit + Vector2(-90, 0), true)
+    _spawn_damage_num(a_hit + Vector2(float((idx % 3 - 1) * 75), -90.0 + dy * 0.4), nums[idx], Color(1.0, 0.92, 0.42) if is_last else Color(0.72, 0.95, 1.0))
+    _screen_shake(26.0 if is_last else 12.0, 0.35 if is_last else 0.16)
+    if is_last:
+     _spawn_glow_orb(a_hit, 280.0, Color(0.65, 0.95, 1.0, 0.92), 0.65, 2.8)
+     _trigger_flash(Color(0.92, 0.98, 1.0, 0.82), 0.72)
+   )
+   _duel_tween.tween_property(_duel_janus_root, "position:x", 650.0 + float(idx * 18), 0.09)
+   _duel_tween.parallel().tween_property(_duel_architect_root, "position:x", 1425.0 + float(idx * 8), 0.09)
+   _duel_tween.tween_property(_duel_janus_root, "position:x", 560.0 + float(idx * 12), 0.11)
+   _duel_tween.parallel().tween_property(_duel_architect_root, "position:x", 1390.0, 0.11)
+  _duel_tween.tween_interval(0.32)
+  # Architect's effortless absolute counterattack out of the smoke!
+  _duel_tween.tween_callback(func():
+   sfx_requested.emit(ARCHITECT_ATTACK_SFX)
+   _play_spine_anim(_duel_architect_spine, "attack", false, "idle_loop")
+  )
+  _duel_tween.tween_interval(0.32)
+  _duel_tween.tween_callback(func():
+   _play_spine_anim(_duel_janus_spine, "touch", false, "dead")
+   _spawn_lightning_bolt(a_hit + Vector2(-90, -150), j_hit, Color(1.0, 0.86, 0.36), 24.0, 0.6, 101)
+   _spawn_lightning_bolt(Vector2(540, 20), j_hit + Vector2(0, 100), Color(0.38, 0.90, 1.0), 26.0, 0.6, 107)
+   _spawn_glow_orb(j_hit, 260.0, Color(1.0, 0.78, 0.42, 0.92), 0.75, 2.6)
+   _spawn_sparks(j_hit, Color(1.0, 0.82, 0.42, 0.98), 22, 460.0)
+   _screen_shake(36.0, 0.65)
+   _trigger_flash(Color(1.0, 0.98, 0.95, 0.95), 0.95)
+  )
+  _duel_tween.tween_property(_duel_janus_root, "position:x", 360.0, 0.28).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+  _duel_tween.parallel().tween_property(_duel_janus_root, "rotation_degrees", -12.0, 0.26)

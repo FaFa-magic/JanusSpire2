@@ -1,5 +1,6 @@
 using Godot;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Nodes.Screens.Timeline;
 using MegaCrit.Sts2.Core.Timeline;
@@ -18,15 +19,15 @@ public sealed class JanusHomewardStory : ModStoryTemplate
 
 [RegisterEpoch]
 [RegisterStoryEpoch(typeof(JanusHomewardStory))]
-[AutoTimelineSlotAfterColumn(EpochEra.Invitation0)]
+[AutoTimelineSlotBeforeColumn(EpochEra.Prehistoria0)]
 public sealed class JanusArrivalEpoch : ModEpochTemplate
 {
     public const string EpochId = "JANUS_ARRIVAL_EPOCH";
     public override string Id => EpochId;
     public override string StoryId => "janus_homeward";
     public override EpochAssetProfile AssetProfile => new(
-        PackedPortraitPath: "res://JanusSpire2/images/story/epoch_small.png",
-        BigPortraitPath: "res://JanusSpire2/images/story/epoch_big.jpg");
+        PackedPortraitPath: "res://JanusSpire2/images/story/chapter01/epoch_small.png",
+        BigPortraitPath: "res://JanusSpire2/images/story/chapter01/epoch_big.jpg");
 }
 
 [RegisterEpoch]
@@ -208,6 +209,13 @@ internal static class JanusStoryView
             completed = true;
             inspector.Close(); // Preserve native timeline input, queues, and close animation.
         }));
+        if (reader.HasSignal("sfx_requested"))
+        {
+            reader.Connect("sfx_requested", Callable.From<string>(eventPath =>
+            {
+                if (!string.IsNullOrEmpty(eventPath)) SfxCmd.Play(eventPath);
+            }));
+        }
         reader.Call("configure", LocManager.Instance.Language,
             inspector.GetNode<Button>(ButtonName).GetMeta("chapter_id").AsString());
     }

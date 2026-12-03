@@ -1,10 +1,10 @@
 {
   "id": "chapter04",
   "title": {
-    "zhs": "第四章 · 绝顶之前，蓝图与羁绊",
-    "jpn": "第四章・頂の先に、設計図と絆",
-    "eng": "Chapter 4 · Before the Summit: Blueprint and Bond",
-    "kor": "제4장 · 정상 앞에서, 설계도와 유대"
+    "zhs": "第四章 · 穹顶之下，蓝图与羁绊",
+    "jpn": "第四章・穹頂の下で、設計図と絆",
+    "eng": "Chapter 4 · Beneath the Dome: Blueprint and Bond",
+    "kor": "제4장 · 돔 아래에서, 설계도와 유대"
   },
   "voice_root": "res://JanusSpire2/audio/story/chapter04/",
   "portrait_profiles": {
@@ -23,7 +23,7 @@
         146
       ],
       "origin": [
-        40,
+        440,
         30
       ],
       "scale": 0.82,
@@ -33,33 +33,71 @@
         "smile": "res://JanusSpire2/images/story/face_smile.png",
         "surprised": "res://JanusSpire2/images/story/face_surprised.png"
       }
+    },
+    "battle": {
+      "body": "res://JanusSpire2/images/ui/battle_rewards/yanusi_painting.png",
+      "size": [
+        1312,
+        1440
+      ],
+      "face_position": [
+        530,
+        312
+      ],
+      "face_size": [
+        150,
+        146
+      ],
+      "origin": [
+        75,
+        165
+      ],
+      "scale": 0.68,
+      "faces": {
+        "shy": "res://JanusSpire2/images/story/face_shy.png",
+        "worried": "res://JanusSpire2/images/story/face_worried.png",
+        "smile": "res://JanusSpire2/images/story/face_smile.png",
+        "surprised": "res://JanusSpire2/images/story/face_surprised.png"
+      },
+      "battle_origin": [
+        75,
+        165
+      ]
     }
   },
   "scenes": {
     "glory_boss": {
       "background": "res://JanusSpire2/images/story/chapter04/glory_boss.jpg",
-      "profile": "default",
-      "lighten": false
+      "profile": "battle",
+      "lighten": false,
+      "layout": "battle"
     },
     "architect_hall": {
       "background": "res://JanusSpire2/images/story/chapter04/architect_hall.jpg",
-      "profile": "default",
-      "lighten": false
+      "profile": "battle",
+      "lighten": false,
+      "layout": "battle"
     },
     "architect_battle_despair": {
       "background": "res://JanusSpire2/images/story/chapter04/architect_hall.jpg",
-      "profile": "default",
-      "lighten": false
+      "profile": "battle",
+      "lighten": false,
+      "layout": "battle",
+      "keep_opponent": true
     },
     "architect_battle_bond": {
       "background": "res://JanusSpire2/images/story/chapter04/architect_hall.jpg",
-      "profile": "default",
-      "lighten": false
+      "profile": "battle",
+      "lighten": false,
+      "layout": "battle",
+      "keep_opponent": true
     },
     "architect_aftermath": {
       "background": "res://JanusSpire2/images/story/chapter04/architect_hall.jpg",
-      "profile": "default",
-      "lighten": false
+      "profile": "battle",
+      "lighten": false,
+      "layout": "battle",
+      "keep_opponent": false
     },
     "abyss_fall": {
       "background": "res://JanusSpire2/images/story/chapter04/abyss.jpg",
@@ -72,188 +110,7 @@
       "lighten": false
     }
   },
-  "props": {
-    "Bandage": {
-      "texture": "res://JanusSpire2/images/cards/Bandage.png",
-      "label": {
-        "zhs": "创口贴",
-        "eng": "Bandage",
-        "jpn": "絆創膏",
-        "kor": "반창고"
-      },
-      "kind": "card"
-    },
-    "Date": {
-      "texture": "res://JanusSpire2/images/cards/Date.png",
-      "label": {
-        "zhs": "约会",
-        "eng": "Date",
-        "jpn": "デート",
-        "kor": "데이트"
-      },
-      "kind": "card"
-    },
-    "SmokeEmitter": {
-      "texture": "res://JanusSpire2/images/cards/SmokeEmitter.png",
-      "label": {
-        "zhs": "烟雾发生器",
-        "eng": "Smoke Emitter",
-        "jpn": "煙幕発生器",
-        "kor": "연막 발생기"
-      },
-      "kind": "card"
-    },
-    "Opportunity": {
-      "texture": "res://JanusSpire2/images/cards/Opportunity.png",
-      "label": {
-        "zhs": "时机",
-        "eng": "Opportunity",
-        "jpn": "好機",
-        "kor": "기회"
-      },
-      "kind": "card"
-    },
-    "CatCatGathering": {
-      "texture": "res://JanusSpire2/images/cards/CatCatGathering.png",
-      "label": {
-        "zhs": "猫猫聚集",
-        "eng": "Kitty Gathering",
-        "jpn": "にゃんこ大集合",
-        "kor": "고양이 집회"
-      },
-      "kind": "card"
-    },
-    "DawnOath": {
-      "texture": "res://JanusSpire2/images/cards/DawnOath.png",
-      "label": {
-        "zhs": "曙色誓言",
-        "eng": "Oath under the Morning Sun",
-        "jpn": "朝焼けに輝く誓い",
-        "kor": "새벽빛 맹세"
-      },
-      "kind": "card"
-    },
-    "AngelPrayer": {
-      "texture": "res://JanusSpire2/images/cards/AngelPrayer.png",
-      "label": {
-        "zhs": "天使的祈愿",
-        "eng": "Angel's Prayer",
-        "jpn": "天使の祈り",
-        "kor": "천사의 기도"
-      },
-      "kind": "card"
-    },
-    "AdvanceHandInHand": {
-      "texture": "res://JanusSpire2/images/cards/AdvanceHandInHand.png",
-      "label": {
-        "zhs": "携手并进",
-        "eng": "Advance Hand in Hand",
-        "jpn": "手を取り合って",
-        "kor": "손잡고 전진"
-      },
-      "kind": "card"
-    },
-    "AngelGlory": {
-      "texture": "res://JanusSpire2/images/cards/AngelGlory.png",
-      "label": {
-        "zhs": "天使的辉光",
-        "eng": "Angel's Glory",
-        "jpn": "天使の輝き",
-        "kor": "천사의 광휘"
-      },
-      "kind": "card"
-    },
-    "ForYourHeartOnly": {
-      "texture": "res://JanusSpire2/images/cards/ForYourHeartOnly.png",
-      "label": {
-        "zhs": "真心为你",
-        "eng": "For Your Heart Only",
-        "jpn": "心からあなたへ",
-        "kor": "진심을 담아"
-      },
-      "kind": "card"
-    },
-    "Voucher": {
-      "texture": "res://JanusSpire2/images/relics/big/Voucher.png",
-      "label": {
-        "zhs": "兑换券",
-        "eng": "Voucher",
-        "jpn": "引換券",
-        "kor": "교환권"
-      },
-      "kind": "prop"
-    },
-    "DrinkCoupon": {
-      "texture": "res://JanusSpire2/images/relics/big/DrinkCoupon.png",
-      "label": {
-        "zhs": "畅饮券",
-        "eng": "Drink Coupon",
-        "jpn": "ドリンク券",
-        "kor": "음료 쿠폰"
-      },
-      "kind": "prop"
-    },
-    "BookAndPen": {
-      "texture": "res://JanusSpire2/images/relics/big/BookAndPen.png",
-      "label": {
-        "zhs": "书与笔",
-        "eng": "Book and Pen",
-        "jpn": "本とペン",
-        "kor": "책과 펜"
-      },
-      "kind": "prop"
-    },
-    "Diary": {
-      "texture": "res://JanusSpire2/images/piles/Diary.png",
-      "label": {
-        "zhs": "日记本",
-        "eng": "Diary",
-        "jpn": "日記帳",
-        "kor": "일기장"
-      },
-      "kind": "prop"
-    },
-    "TeaCup": {
-      "texture": "res://JanusSpire2/images/story/chapter02/tea_cup.png",
-      "label": {
-        "zhs": "晨雾柑橘红茶",
-        "eng": "Morning Mist Tea",
-        "jpn": "朝霧シトラス紅茶",
-        "kor": "아침 안개 홍차"
-      },
-      "kind": "prop"
-    },
-    "TeaSet": {
-      "texture": "res://JanusSpire2/images/story/chapter02/tea_set.png",
-      "label": {
-        "zhs": "配套茶杯",
-        "eng": "Matching Cups",
-        "jpn": "おそろいのカップ",
-        "kor": "짝을 맞춘 찻잔"
-      },
-      "kind": "prop"
-    },
-    "SeaGlass": {
-      "texture": "res://JanusSpire2/images/story/chapter03/sea_glass.png",
-      "label": {
-        "zhs": "碧波玻璃",
-        "eng": "Sea Glass",
-        "jpn": "シーグラス",
-        "kor": "바다 유리"
-      },
-      "kind": "prop"
-    },
-    "OathRing": {
-      "texture": "res://JanusSpire2/images/story/chapter05/ringbox_open.png",
-      "label": {
-        "zhs": "誓约之戒",
-        "eng": "Promise Ring",
-        "jpn": "誓いの指輪",
-        "kor": "서약의 반지"
-      },
-      "kind": "prop"
-    }
-  },
+  "props": {},
   "opponents": {
     "test_subject": {
       "texture": "res://JanusSpire2/images/story/chapter04/test_subject.png",
@@ -262,7 +119,15 @@
         "jpn": "実験体",
         "eng": "Test Subject",
         "kor": "실험체"
-      }
+      },
+      "rect": [
+        1010,
+        290,
+        760,
+        510
+      ],
+      "name_y": 248,
+      "hover": false
     },
     "architect": {
       "texture": "res://JanusSpire2/images/story/chapter04/architect.png",
@@ -271,7 +136,16 @@
         "jpn": "建築士",
         "eng": "The Architect",
         "kor": "건축가"
-      }
+      },
+      "rect": [
+        1060,
+        175,
+        680,
+        760
+      ],
+      "name_y": 128,
+      "label_color": "#ff4a4a",
+      "hover": true
     }
   },
   "lines": [
@@ -312,7 +186,7 @@
         "jpn": "荒れ狂う鉤爪が空気を切り裂き、分厚い白い石畳に深い傷跡を刻みつける。だが今度ばかりは、炎の前に立つジェーナスは一歩も退かなかった。",
         "kor": "광폭한 발톱이 허공을 가르고, 두꺼운 흰 돌바닥마저 깊게 패어 나갔다. 하지만 이번만큼은 불길 앞에 선 제너스가 단 한 걸음도 물러서지 않았다."
       },
-      "effect": "shake",
+      "effect": "heavy_shake",
       "expression": "normal"
     },
     {
@@ -354,9 +228,6 @@
         "eng": "Yes! The Smoke Emitter is ready, and we have enough Block too! Janus can take this blow!",
         "kor": "네! 연막 발생기도 준비됐고, 방어도도 충분해요! 제너스, 이 일격 받아낼 수 있어요!"
       },
-      "props": [
-        "SmokeEmitter"
-      ],
       "expression": "normal",
       "voice": "ch04_006.ogg",
       "voice_style": "battle",
@@ -374,7 +245,7 @@
         "jpn": "重苦しい轟音が石柱を揺らし、ほこりがぱらぱらと舞い落ちる。濃い白煙が瞬時にジェーナスの前へ広がり、「実験体」の凄まじい飛びかかりの威力を半分近く削ぎ落とす。そして煙が晴れた瞬間、眩い「奇襲」の光が弾けた！",
         "kor": "묵직한 굉음에 돌기둥에서 먼지가 후드득 떨어져 내렸다. 짙은 흰 연기가 찰나 사이에 제너스 앞으로 퍼져 나가며 '실험체'의 거센 덮치기를 절반 가까이 깎아내렸고, 연막이 걷히는 순간 눈부신 '기습의 일격' 빛이 번쩍였다!"
       },
-      "effect": "shake",
+      "effect": "heavy_shake",
       "expression": "normal"
     },
     {
@@ -399,10 +270,7 @@
         "eng": "Understood! The Determination from our diary, and this Opportunity... all at once!",
         "kor": "알겠어요! 일기장의 '결의'랑, 이 '기회'까지…… 전부 한꺼번에!"
       },
-      "effect": "attack",
-      "props": [
-        "Opportunity"
-      ],
+      "effect": "sapphire_slash",
       "expression": "normal",
       "voice": "ch04_009.ogg",
       "voice_style": "battle",
@@ -439,7 +307,7 @@
         "jpn": "幾重にも重なった黒い印が、実験体の巨大な躯体の上で一斉に花開く！次第にかすれていく金属の悲鳴とともに、三度蘇った門番はついに再構築を止め、無数の消えゆく火花となって崩れ落ちた。",
         "kor": "겹겹이 쌓인 검은 인장이 실험체의 거대한 몸체 위에서 동시에 피어올랐다! 점차 잦아드는 금속성 비명과 함께, 세 번이나 되살아났던 수문장은 마침내 재구축을 멈추고 사위어 가는 불티가 되어 요란하게 무너져 내렸다."
       },
-      "effect": "flash",
+      "effect": "bond_burst",
       "expression": "normal",
       "opponent": "test_subject:defeated"
     },
@@ -453,8 +321,7 @@
         "jpn": "殿堂は一瞬にして静まり返った。ジェーナスは砲を構えたまま二度ほど息を整えると、そっと腕を下ろした。頬にはわずかに灰がついていたが、片耳の折れた黒猫のヘアピンは髪にしっかりと留まり、手首のシーグラスのブレスレットが静かに揺れていた。",
         "kor": "전당이 순식간에 고요해졌다. 제너스는 포신을 겨눈 자세 그대로 두어 번 숨을 고른 뒤, 조용히 팔을 내렸다. 뺨에는 재가 조금 묻어 있었지만, 한쪽 귀가 꺾인 작은 검은 고양이 머리핀은 여전히 단단히 꽂혀 있었고, 손목의 바다 유리 팔찌가 가볍게 흔들렸다."
       },
-      "expression": "normal",
-      "props": []
+      "expression": "normal"
     },
     {
       "id": "ch04_013",
@@ -894,7 +761,7 @@
         "jpn": "建築士が右手を軽く持ち上げた。虚空に浮かんでいたすべての黄金の設計図が瞬時に静止し、幾千万もの冷酷で厳粛な幾何学の鎖と化して俺たちの足元へと迫り来る！",
         "kor": "건축가가 오른손을 가볍게 들어 올렸다. 허공에 떠 있던 모든 황금빛 청사진이 일순간 정지하더니, 수천만 가닥의 차갑고 엄혹한 기하학 사슬로 변해 우리 발밑으로 죄어들어 왔다!"
       },
-      "effect": "shake",
+      "effect": "architect_cast",
       "expression": "normal"
     },
     {
@@ -953,7 +820,8 @@
         "jpn": "戦いは瞬く間に始まった。俺たちは尖塔の第三層で練り上げた開幕の陣形――煙幕による援護、シールの布石、日誌の蓄力を、淀みなく完璧に繰り出した。",
         "kor": "전투는 순식간에 막이 올랐다. 우리는 제3층에서 닳도록 손발을 맞춰 온 개막 진형――연막 엄호, 스티커 포석, 일기장 축력을 물 흐르듯 빈틈없이 펼쳐 보였다."
       },
-      "expression": "normal"
+      "expression": "normal",
+      "opponent": "architect:idle"
     },
     {
       "id": "ch04_048",
@@ -965,10 +833,7 @@
         "eng": "Kitty Gathering! Let's stack Black Cat Seal on him first!",
         "kor": "'고양이 집회'! 먼저 '검은 고양이의 인장'부터 쌓아 올릴게요!"
       },
-      "effect": "attack",
-      "props": [
-        "CatCatGathering"
-      ],
+      "effect": "sapphire_slash",
       "expression": "normal",
       "voice": "ch04_048.ogg",
       "voice_style": "battle",
@@ -986,7 +851,8 @@
         "jpn": "軽やかなシールの流光が風を切って建築士の目前へと突き進む。だが淡い金色の幾何学光幕に触れた瞬間、本来なら敵に刻まれるはずの黒い印は、消しゴムで払われた鉛筆の跡のように、虚空でバラバラの数字へと変わって霧散してしまった！",
         "kor": "날렵한 스티커 유광들이 바람을 가르며 건축가 앞으로 쇄도했다. 하지만 옅은 금빛 기하학 광막에 닿는 찰나, 적의 몸에 새겨졌어야 할 검은 인장들은 지우개로 지운 연필 자국처럼 허공에서 흩어진 숫자로 변해 감쪽같이 사라져 버렸다!"
       },
-      "expression": "normal"
+      "expression": "normal",
+      "effect": "golden_barrier"
     },
     {
       "id": "ch04_050",
@@ -1039,7 +905,7 @@
         "eng": "Yes! Take this—!",
         "kor": "네! 이걸 받아 주세요――!"
       },
-      "effect": "attack",
+      "effect": "sapphire_slash",
       "expression": "normal",
       "voice": "ch04_053.ogg",
       "voice_style": "battle",
@@ -1057,7 +923,7 @@
         "jpn": "立て続けの蒼い光弾と剣気が光幕へ集中砲火を浴びせ、眩い火花を散らす。しかし硝煙が落ちきる前から、蝉の羽のように薄いその幾何学光幕には、さざ波一つ立っていなかった。",
         "kor": "잇따른 짙은 푸른빛 광탄과 검기가 광막 위로 빗발치듯 쏟아지며 눈부신 불꽃을 터뜨렸다. 그러나 포연이 채 가라앉기도 전에, 매미 날개처럼 얇아 보이던 기하학 광막에는 잔물결 하나 일지 않았다."
       },
-      "effect": "flash",
+      "effect": "golden_barrier",
       "expression": "normal"
     },
     {
@@ -1087,8 +953,7 @@
         "jpn": "第一段階の観測を終了する。リズムは悪くないが、威力は……取るに足らぬな。次は私の番だ。",
         "kor": "제1차 관측을 마친다. 호흡은 나쁘지 않으나, 위력은…… 일고의 가치도 없군. 이제 내 차례다."
       },
-      "expression": "normal",
-      "props": []
+      "expression": "normal"
     },
     {
       "id": "ch04_057",
@@ -1100,7 +965,7 @@
         "jpn": "建築士は一歩すら踏み出さず、ただ虚空を下方へと押し下げただけだった。言葉にできぬほどの重圧が一瞬にして降り注ぎ、ジェーナスの周囲に立ち上ったばかりの「煙幕」が見えない風の壁に叩き潰されてかき消えた！",
         "kor": "건축가는 단 한 걸음도 내딛지 않은 채 그저 허공을 아래로 지그시 눌렀을 뿐이었다. 말로 형용할 수 없는 육중한 중력이 순식간에 쏟아져 내리며, 제너스 주위에 막 피어오르던 '연막'이 보이지 않는 바람 벽에 그대로 짓눌려 흩어져 버렸다!"
       },
-      "effect": "shake",
+      "effect": "architect_cast",
       "expression": "normal"
     },
     {
@@ -1114,7 +979,8 @@
         "kor": "곧이어 머리카락처럼 가늘지만 눈이 시릴 만큼 맹렬한 세 줄기 백금빛 광선이 청사진의 모서리에서 터져 나와, 허공을 가르며 중심을 잃은 제너스를 향해 곧장 날아들었다!"
       },
       "effect": "flash",
-      "expression": "normal"
+      "expression": "normal",
+      "duel_stage": "despair_counter"
     },
     {
       "id": "ch04_059",
@@ -1126,7 +992,7 @@
         "eng": "Kyaa—! M-my body won't move...!",
         "kor": "꺄악――! 모, 몸이 움직이질 않아요……!"
       },
-      "effect": "shake",
+      "effect": "architect_hit",
       "expression": "surprised",
       "voice": "ch04_059.ogg",
       "voice_style": "startled",
@@ -1144,7 +1010,7 @@
         "jpn": "考える暇などなかった。俺は残っていた防御カードを握りしめ、彼女の盾となるべく身を躍らせた。光線が命中してコンマ一秒も経たぬうちに、防御の障壁は耳を劈く悲鳴を上げて寸断され砕け散った！",
         "kor": "생각할 겨를조차 없었다. 나는 남은 방어 카드를 움켜쥐고 그녀 앞으로 몸을 던져 막아섰지만, 광선이 닿은 지 0.1초도 안 되어 방어 보호막은 귀를 찢는 비명을 지르며 산산조각이 나 버렸다!"
       },
-      "effect": "shake",
+      "effect": "architect_hit",
       "expression": "normal"
     },
     {
@@ -1292,7 +1158,8 @@
         "jpn": "宙から迫る冷たい光陣を見上げ、そして震えながらも必死に俺の前を守り続けるジェーナスを見つめ、俺は深く息を吸い込んで石柱に手をつき、一寸ずつ体を起こして再び立ち上がった。",
         "kor": "허공에서 내려누르는 차가운 빛의 진과, 온몸을 떨면서도 끝내 내 앞을 비키지 않고 막아선 제너스를 바라보며 나는 깊이 숨을 들이마셨다. 돌기둥을 짚은 채 한 치씩 힘을 주며 다시 몸을 일으켜 세웠다."
       },
-      "expression": "normal"
+      "expression": "normal",
+      "opponent": "architect:idle"
     },
     {
       "id": "ch04_072",
@@ -1458,10 +1325,7 @@
         "eng": "As long as the Commander is right here beside me, Janus is—\"Not Afraid!\"",
         "kor": "지휘관님이 곁에 계셔 주신다면, 제너스는 이제――\"두렵지 않아!\""
       },
-      "effect": "flash",
-      "props": [
-        "DawnOath"
-      ],
+      "effect": "bond_burst",
       "expression": "smile",
       "voice": "ch04_082.ogg",
       "voice_style": "climax",
@@ -1479,7 +1343,7 @@
         "jpn": "凄まじい碧藍の輝きが轟然と花開き、建築士が押し下げていた幾何学の重力を真っ向から押し返した！宙に浮かんでいた日誌のページが眩い光の川と化し、ジェーナスの艤装とデッキへと絶え間なく流れ込んでいく！",
         "kor": "웅장한 푸른 광휘가 요란하게 터져 나와, 건축가가 내리누르던 기하학 중력을 정면으로 밀어냈다! 허공에 떠 있던 일기장 페이지들이 찬란한 빛의 강물이 되어 제너스의 의장과 덱 속으로 쉼 없이 흘러들었다!"
       },
-      "effect": "flash",
+      "effect": "bond_burst",
       "expression": "normal"
     },
     {
@@ -1492,9 +1356,6 @@
         "jpn": "『朝焼けの誓い』が日誌に秘められたすべての思い出と共鳴し、『天使の祈り』が虚空に熾白の翼の軌跡を描き出して、振り下ろされようとしていた建築士の法則の鎖を宙で強引に食い止めた！",
         "kor": "'새벽빛의 서약'이 일기장에 소중히 간직된 모든 기록과 공명했고, '천사의 기원'이 허공에 눈부신 순백의 날개 궤적을 그으며 떨어지려던 건축가의 규칙 사슬을 공중에서 힘껏 가로막았다!"
       },
-      "props": [
-        "AngelPrayer"
-      ],
       "expression": "normal"
     },
     {
@@ -1531,10 +1392,7 @@
         "eng": "Yes! This time, it's Janus's turn to carve open the road home for you!",
         "kor": "네! 이번에는 제너스가 지휘관님의 귀향길을 열어 드릴게요!"
       },
-      "effect": "attack",
-      "props": [
-        "AdvanceHandInHand"
-      ],
+      "effect": "sapphire_slash",
       "expression": "normal",
       "voice": "ch04_087.ogg",
       "voice_style": "climax",
@@ -1552,7 +1410,7 @@
         "jpn": "無数のページが波濤のごとき蒼き弾幕となって轟然と突き進む！今度ばかりは、かつて難攻不落だった建築士の前に広がる黄金の幾何学光幕が甲高い亀裂音を立て――「バキン」という音とともに、大きな裂け目となって砕け散った！",
         "kor": "온 하늘의 책장들이 파도 같은 짙은 푸른빛 탄막이 되어 몰아쳤다! 이번에는 난공불락이던 건축가 앞의 황금빛 기하학 광막에서 귀를 찌르는 균열음이 터져 나오더니――'쩍' 하는 소리와 함께 길다란 틈이 쩍 벌어지고 말았다!"
       },
-      "effect": "flash",
+      "effect": "golden_shatter",
       "expression": "normal",
       "opponent": "architect:hurt"
     },
@@ -1595,7 +1453,7 @@
         "eng": "Leave it to me! These are all the memories we walked together inside the Spire—take this!",
         "kor": "맡겨 주세요! 우리가 이 첨탑에서 함께 걸어온 모든 추억이에요――받아 내세요!"
       },
-      "effect": "attack",
+      "effect": "sapphire_slash",
       "expression": "normal",
       "voice": "ch04_091.ogg",
       "voice_style": "climax",
@@ -1613,7 +1471,7 @@
         "jpn": "かつてないほどの連続轟音が純白の殿堂に鳴り響く！以前は抹消された「黒猫の印」も、碧藍の輝きに包まれて光輪の縁へと深く刻み込まれ、直後に「好機」の引き金によって連鎖爆発を起こした！",
         "kor": "전례 없는 빗발치는 굉음이 순백의 전당에 울려 퍼졌다! 아까는 지워졌던 '검은 고양이의 인장'도 푸른 광휘에 실려 빛고리 가장자리에 선명히 새겨졌고, 뒤이어 '기회'의 기폭에 맞추어 연쇄 폭발을 일으켰다!"
       },
-      "effect": "shake",
+      "effect": "heavy_shake",
       "expression": "normal"
     },
     {
@@ -1626,7 +1484,7 @@
         "jpn": "建築士の周囲で回転していた幾何学の環が激しく揺らぎ、純粋な法則で編まれた光の帯が幾筋も火花となって砕け散った。それまで微動だにしなかった偉大な影が、衝撃波に押されて初めて一歩後ろへと退いたのだ！",
         "kor": "건축가의 주위를 돌던 기하학 고리들이 세차게 흔들리며, 순수한 법칙으로 짜인 빛의 띠 몇 줄기가 불꽃이 되어 부서져 내렸다. 그때까지 미동조차 없던 거대한 그림자가 충격파에 밀려 난생처음 뒤로 한 걸음 물러섰다!"
       },
-      "effect": "flash",
+      "effect": "golden_shatter",
       "expression": "normal",
       "opponent": "architect:hurt"
     },
@@ -1664,7 +1522,7 @@
         "eng": "Got it! Commander, advance right behind my smoke—Azure Cross Star!",
         "kor": "알겠어요! 지휘관님, 제 연막을 따라 앞으로 나가 주세요――'푸른 십자성'!"
       },
-      "effect": "attack",
+      "effect": "sapphire_slash",
       "expression": "normal",
       "voice": "ch04_096.ogg",
       "voice_style": "climax",
@@ -1682,7 +1540,7 @@
         "jpn": "蒼白い台座の上に白煙が優雅な弧を描き、直後に星辰のごとき交差する斬撃の光が宙を切り裂いて降り注ぐ！建築士は手を挙げて第三の幾何学盾を凝縮させて防ごうとしたが、澄んだ崩壊音とともに再び二歩後退させられ、その足元が鏡面の床に眩い電弧を走らせた！",
         "kor": "흰 연기가 창백한 단상 위로 우아한 호를 그리자마자, 별빛처럼 교차하는 참격의 빛이 허공을 가르며 내리꽂혔다! 건축가는 손을 들어 세 번째 기하학 방패를 빚어 막아섰지만, 맑은 파열음과 함께 또다시 두 걸음 밀려났고 그의 발걸음이 거울 바닥 위에 눈부신 전격을 그어 냈다!"
       },
-      "effect": "shake",
+      "effect": "golden_shatter",
       "expression": "normal",
       "opponent": "architect:hurt"
     },
@@ -1737,10 +1595,6 @@
         "jpn": "宙を舞っていた日誌の星光がジェーナスの掌へと狂おしいほどに集束する。三倍に増幅された『天使の輝き』が彼女の背後に夜明けの晴空のように澄みきった純白の光翼を広げ、その手に握られた『真心込めて、あなたへ』が眩いばかりの海青色の光を放った！",
         "kor": "온 하늘을 떠돌던 일기장의 별빛이 제너스의 손바닥으로 미친 듯이 모여들었다. 세 배로 증폭된 '천사의 광휘'가 그녀의 등 뒤로 새벽녘 맑은 하늘처럼 티 없는 순백의 빛날개를 펼쳤고, 손에 쥔 '오직 그대 마음을 위해'는 눈이 부실 만큼 찬란한 바닷빛 광채를 내뿜었다!"
       },
-      "props": [
-        "AngelGlory",
-        "ForYourHeartOnly"
-      ],
       "expression": "normal"
     },
     {
@@ -1808,7 +1662,7 @@
         "eng": "Yes—!! This blow is for everyone at port, and for our promise together—For Your Heart Only!!",
         "kor": "네――!! 이 일격은 모항의 모두를 위해, 그리고 지휘관님과의 약속을 위해――'오직 그대 마음을 위해'!!"
       },
-      "effect": "flash",
+      "effect": "bond_burst",
       "expression": "smile",
       "voice": "ch04_105.ogg",
       "voice_style": "climax",
@@ -1827,7 +1681,8 @@
         "kor": "백금빛 날개와 푸른 파도의 빛이 하나로 녹아들었다! 영겁의 밤을 가르는 여명처럼, 둑을 무너뜨리는 성난 파도처럼, 이제까지의 모든 공격을 아득히 뛰어넘는 찬란한 빛기둥이 곧장 쏘아져 뒷걸음치던 건축가를 등 뒤의 위태로운 청사진 빛고리째 집어삼켰다!"
       },
       "effect": "flash",
-      "expression": "normal"
+      "expression": "normal",
+      "duel_stage": "bond_climax"
     },
     {
       "id": "ch04_107",
@@ -1839,8 +1694,9 @@
         "jpn": "耳を聾する轟音が尖塔の天蓋を揺るがした。眩い閃光が一瞬で視界の隅々までを埋め尽くし、すぐさま天地を覆うほどの灼熱の硝煙と砕け散った光の塵が湧き上がった――",
         "kor": "고막을 찢는 듯한 굉음이 첨탑의 천장을 뒤흔들었다. 눈이 멀 것 같은 섬광이 순식간에 시야를 가득 메웠고, 곧이어 온 사방을 뒤덮으며 치솟는 뜨거운 포연과 부서진 빛의 티끌이――"
       },
-      "effect": "shake",
-      "expression": "normal"
+      "effect": "heavy_shake",
+      "expression": "normal",
+      "keep_duel": true
     },
     {
       "id": "ch04_108",
@@ -1854,7 +1710,8 @@
       },
       "expression": "normal",
       "portrait": false,
-      "props": []
+      "duel_stage": "clear",
+      "opponent": "none"
     },
     {
       "id": "ch04_109",
@@ -1920,7 +1777,7 @@
         "jpn": "――勝利の凱歌は響かなかった。それどころか、まるで空間そのものから放たれたかのような、反応する間もない凄まじい反発力が突如降り注ぎ、俺たちの膝を容赦なく打ち砕いた！",
         "kor": "――승리의 개가는 울리지 않았다. 오히려 공간 그 자체에서 뿜어져 나오는 듯한, 도저히 반응할 수조차 없는 끔찍한 반동력이 갑작스레 내리꽂혀 우리의 두 무릎을 꺾어 버렸다!"
       },
-      "effect": "shake",
+      "effect": "architect_hit",
       "expression": "normal"
     },
     {
@@ -2129,7 +1986,7 @@
         "jpn": "建築士が五本の指を静かに閉じた。天地を揺るがす轟音ひとつなく、しかし物理もカードの法則もすべてを超越した抗い難い絶対の力が、轟然と押し寄せた！",
         "kor": "건축가가 다섯 손가락을 조용히 오므렸다. 천지를 뒤흔드는 굉음 하나 없었지만, 모든 물리 법칙과 카드의 규칙 위에 군림하는 거역할 수 없는 절대적인 힘이 묵직하게 내리꽂혔다!"
       },
-      "effect": "flash",
+      "effect": "architect_cast",
       "expression": "normal",
       "opponent": "none"
     },
@@ -2143,7 +2000,7 @@
         "jpn": "足元の鏡面台座が、第一章で反転した海面のように一瞬で裏返った！天地が逆転し、純白の天蓋は降り注ぐ無数の星河となって砕け散り、無数の塔の階層の残像が視界の両脇を猛烈な勢いで逆流し始めた！",
         "kor": "발밑의 거울 단상이 제1장에서 뒤집혔던 바다처럼 순식간에 거꾸로 뒤집혔다! 천지가 전복되고 순백의 천장은 아래로 쏟아지는 은하수처럼 부서져 내렸으며, 무수한 탑의 층계 환영들이 시야 양옆으로 미친 듯이 거꾸로 스쳐 지나갔다!"
       },
-      "effect": "shake",
+      "effect": "heavy_shake",
       "expression": "normal"
     },
     {
@@ -2276,7 +2133,7 @@
       "speaker": "narrator",
       "scene": "bottom_return",
       "text": {
-        "zhs": "这里不是第三层的荣耀之殿，也不是温暖的小屋，更不是纯白的绝顶。——我们又回到了第一天睁开眼时的那座塔底壁龛旁。",
+        "zhs": "这里不是第三层的荣耀之殿，也不是温暖的小屋，更不是纯白的穹顶。——我们又回到了第一天睁开眼时的那座塔底壁龛旁。",
         "eng": "This wasn't the third floor's Hall of Glory, nor the warm little room, much less the pure white summit. —We were back beside that same alcove at the bottom of the Spire where we had first opened our eyes.",
         "jpn": "ここは第三層の栄光の殿堂でも、あの温かい小部屋でも、ましてや純白の頂でもない。――俺たちは、最初の日に目を開けたあの塔底の壁龕のそばへと戻ってきていたのだ。",
         "kor": "이곳은 제3층의 영광의 전당도, 따스한 작은 방도, 하물며 순백의 정상도 아니었다. ――우리는 첫날 눈을 떴던 바로 그 탑 바닥의 벽감 곁으로 다시 돌아와 있었다."
@@ -2319,7 +2176,8 @@
         "kor": "한편 아무도 보지 않는 천 길 위에서는, 순백의 전당에 걸린 청사진 빛고리들이 다시 영겁토록 변치 않는 운행을 재개하고 있었다."
       },
       "expression": "normal",
-      "portrait": false
+      "portrait": false,
+      "background": "chapter04/architect_hall"
     },
     {
       "id": "ch04_144",
@@ -2353,14 +2211,15 @@
       "speaker": "narrator",
       "scene": "bottom_return",
       "text": {
-        "zhs": "绝顶之上陷入了短暂而深沉的沉默。与此同时，在漆黑潮湿的塔底，摊开的日记本最末一页忽然泛起了一星极微弱、却无比倔强的淡蓝微光。",
+        "zhs": "穹顶之上陷入了短暂而深沉的沉默。与此同时，在漆黑潮湿的塔底，摊开的日记本最末一页忽然泛起了一星极微弱、却无比倔强的淡蓝微光。",
         "eng": "A brief, profound silence settled over the summit. At that very same moment, at the dark, damp bottom of the Spire, the final page of the open diary suddenly kindled with a single faint yet fiercely stubborn spark of pale blue light.",
         "jpn": "頂の上には短くも深い沈黙が訪れた。それと同時に、暗く湿った塔の底では、開かれた日誌の最後のページに突如としてごく微かでありながら、何よりも頑強な淡い青の微光が一筋灯った。",
         "kor": "정상 위에는 짧지만 깊은 침묵이 내려앉았다. 그와 동시에 어둡고 축축한 탑 바닥에서는, 펼쳐진 일기장의 맨 끝장에 문득 아주 미약하지만 누구보다도 완강한 옅은 푸른 미광이 한 점 피어올랐다."
       },
       "expression": "normal",
       "portrait": false,
-      "opponent": "none"
+      "opponent": "none",
+      "background": "tower"
     },
     {
       "id": "ch04_147",
@@ -2416,8 +2275,7 @@
       },
       "end_chapter": true,
       "expression": "normal",
-      "portrait": false,
-      "props": []
+      "portrait": false
     }
   ]
 }

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jpn0hft2mpsa"
-path="res://.godot/imported/epoch_big.jpg-5ee8381b4dc81e399a3a1e0ce514c29b.ctex"
+uid="uid://qssvfmhxqf4"
+path="res://.godot/imported/outing_face_happy.png-b02121c894717c31bc8f1f81467af55a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://JanusSpire2/images/story/epoch_big.jpg"
-dest_files=["res://.godot/imported/epoch_big.jpg-5ee8381b4dc81e399a3a1e0ce514c29b.ctex"]
+source_file="res://JanusSpire2/images/story/chapter03/outing_face_happy.png"
+dest_files=["res://.godot/imported/outing_face_happy.png-b02121c894717c31bc8f1f81467af55a.ctex"]
 
 [params]
 

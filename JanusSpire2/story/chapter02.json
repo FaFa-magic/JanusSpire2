@@ -23,7 +23,7 @@
         146
       ],
       "origin": [
-        40,
+        440,
         30
       ],
       "scale": 0.82,
@@ -32,7 +32,11 @@
         "worried": "res://JanusSpire2/images/story/face_worried.png",
         "smile": "res://JanusSpire2/images/story/face_smile.png",
         "surprised": "res://JanusSpire2/images/story/face_surprised.png"
-      }
+      },
+      "battle_origin": [
+        40,
+        30
+      ]
     },
     "maid": {
       "body": "res://JanusSpire2/images/ui/battle_rewards/yanusi_5_painting.png",
@@ -49,7 +53,7 @@
         166
       ],
       "origin": [
-        80,
+        435,
         -210
       ],
       "scale": 1.18,
@@ -67,7 +71,8 @@
       "background": "res://JanusSpire2/images/story/chapter02/battle.jpg",
       "profile": "default",
       "lighten": false,
-      "blackout": false
+      "blackout": false,
+      "layout": "battle"
     },
     "rest": {
       "background": "res://JanusSpire2/images/story/chapter02/camp.jpg",
@@ -119,144 +124,24 @@
     }
   },
   "props": {
-    "MoonAndFlowers": {
-      "texture": "res://JanusSpire2/images/cards/MoonAndFlowers.png",
-      "label": {
-        "zhs": "花前月下",
-        "eng": "Moon and Flowers",
-        "jpn": "花鳥風月",
-        "kor": "꽃과 달"
-      },
-      "kind": "card"
-    },
-    "Date": {
-      "texture": "res://JanusSpire2/images/cards/Date.png",
-      "label": {
-        "zhs": "约会",
-        "eng": "Date",
-        "jpn": "デート",
-        "kor": "데이트"
-      },
-      "kind": "card"
-    },
-    "CatCatGathering": {
-      "texture": "res://JanusSpire2/images/cards/CatCatGathering.png",
-      "label": {
-        "zhs": "猫猫聚集",
-        "eng": "Kitty Gathering",
-        "jpn": "にゃんこ大集合",
-        "kor": "고양이 집회"
-      },
-      "kind": "card"
-    },
-    "CatSticker": {
-      "texture": "res://JanusSpire2/images/cards/CatSticker.png",
-      "label": {
-        "zhs": "猫猫贴纸",
-        "eng": "Cat Sticker",
-        "jpn": "猫ステッカー",
-        "kor": "고양이 스티커"
-      },
-      "kind": "card"
-    },
-    "LittleDevil": {
-      "texture": "res://JanusSpire2/images/cards/LittleDevil.png",
-      "label": {
-        "zhs": "小恶魔",
-        "eng": "Little Devil",
-        "jpn": "小悪魔",
-        "kor": "꼬마 악마"
-      },
-      "kind": "card"
-    },
-    "Opportunity": {
-      "texture": "res://JanusSpire2/images/cards/Opportunity.png",
-      "label": {
-        "zhs": "时机",
-        "eng": "Opportunity",
-        "jpn": "好機",
-        "kor": "기회"
-      },
-      "kind": "card"
-    },
     "Diary": {
       "texture": "res://JanusSpire2/images/piles/Diary.png",
-      "label": {
-        "zhs": "日记",
-        "eng": "Diary",
-        "jpn": "日記",
-        "kor": "일기"
-      },
       "kind": "prop"
     },
     "TeaCup": {
       "texture": "res://JanusSpire2/images/story/chapter02/tea_cup.png",
-      "label": {
-        "zhs": "小茶杯",
-        "eng": "Little Cup",
-        "jpn": "小さなカップ",
-        "kor": "작은 찻잔"
-      },
       "kind": "prop"
     },
     "TeaSet": {
       "texture": "res://JanusSpire2/images/story/chapter02/tea_set.png",
-      "label": {
-        "zhs": "营火茶会",
-        "eng": "Campfire Tea",
-        "jpn": "焚き火のお茶会",
-        "kor": "모닥불 티타임"
-      },
       "kind": "prop"
     },
     "Biscuit": {
       "texture": "res://JanusSpire2/images/relics/big/YummyCookie_Janus.png",
-      "label": {
-        "zhs": "两块饼干",
-        "eng": "Biscuits",
-        "jpn": "ビスケット",
-        "kor": "비스킷"
-      },
-      "kind": "prop"
-    },
-    "Lantern": {
-      "texture": "res://JanusSpire2/images/story/chapter02/lantern.png",
-      "label": {
-        "zhs": "提灯",
-        "eng": "Lantern",
-        "jpn": "ランタン",
-        "kor": "등불"
-      },
       "kind": "prop"
     },
     "BookAndPen": {
       "texture": "res://JanusSpire2/images/relics/big/BookAndPen.png",
-      "label": {
-        "zhs": "书与笔",
-        "eng": "Book and Pen",
-        "jpn": "本とペン",
-        "kor": "책과 펜"
-      },
-      "kind": "prop"
-    },
-    "TeaReveal": {
-      "texture": "res://JanusSpire2/images/story/chapter02/tea_cup.png",
-      "label": {
-        "zhs": "无礼之茶",
-        "eng": "Tea of Discourtesy",
-        "jpn": "無作法茶",
-        "kor": "무례함의 차"
-      },
-      "kind": "prop"
-    },
-    "Dazed": {
-      "texture": "res://images/packed/card_portraits/status/dazed.png",
-      "label": {
-        "zhs": "晕眩",
-        "eng": "Dazed",
-        "jpn": "めまい",
-        "kor": "어지러움"
-      },
       "kind": "prop"
     }
   },
@@ -325,11 +210,7 @@
         "kor": "손패를 봐. 「꽃과 달」로 「데이트」를 일기에 넣고 한 장 더 뽑자."
       },
       "expression": "normal",
-      "scene": "battle",
-      "props": [
-        "MoonAndFlowers",
-        "Date"
-      ]
+      "scene": "battle"
     },
     {
       "id": "ch02_005",
@@ -358,11 +239,7 @@
         "kor": "새로 뽑은 카드는 「꼬마 악마」였다. 내가 다른 카드를 가리키자 제너스가 고개를 끄덕였다."
       },
       "expression": "normal",
-      "scene": "battle",
-      "props": [
-        "CatCatGathering",
-        "CatSticker"
-      ]
+      "scene": "battle"
     },
     {
       "id": "ch02_007",
@@ -374,11 +251,7 @@
         "kor": "「고양이 집회」이야. 스티커를 모두 쓰고 「꼬마 악마」로 일기에 쌓아 둔 힘을 이어 가자."
       },
       "expression": "normal",
-      "scene": "battle",
-      "props": [
-        "CatSticker",
-        "LittleDevil"
-      ]
+      "scene": "battle"
     },
     {
       "id": "ch02_008",
@@ -407,11 +280,7 @@
       },
       "expression": "normal",
       "scene": "battle",
-      "opponent": "hurt",
-      "props": [
-        "LittleDevil",
-        "Opportunity"
-      ]
+      "opponent": "hurt"
     },
     {
       "id": "ch02_010",
@@ -423,10 +292,7 @@
         "kor": "지금이야, 「기회」!"
       },
       "expression": "normal",
-      "scene": "battle",
-      "props": [
-        "Opportunity"
-      ]
+      "scene": "battle"
     },
     {
       "id": "ch02_011",
@@ -683,10 +549,7 @@
         "kor": "이윽고 그녀가 기둥 뒤에서 나왔다. 먼지 묻은 옷 대신 흑백의 메이드복을 입고, 머리 장식도 단정히 고쳐 쓴 채였다. 손이 닿는 곳에 작은 등불을 내려놓았다."
       },
       "expression": "normal",
-      "scene": "maid",
-      "props": [
-        "Lantern"
-      ]
+      "scene": "maid"
     },
     {
       "id": "ch02_028",
@@ -1167,8 +1030,7 @@
       "expression": "normal",
       "scene": "quiet",
       "props": [
-        "Diary",
-        "CatSticker"
+        "Diary"
       ]
     },
     {
@@ -1287,7 +1149,6 @@
       "expression": "normal",
       "scene": "quiet",
       "props": [
-        "Lantern",
         "TeaSet"
       ]
     },
@@ -1365,7 +1226,6 @@
       "voice_style": "shy",
       "voice_reference": "maid_login",
       "props": [
-        "Date",
         "Diary"
       ],
       "voice_seconds": 6.804
@@ -1383,7 +1243,6 @@
       "scene": "invitation",
       "portrait": false,
       "props": [
-        "Date",
         "Diary"
       ]
     },
@@ -1399,9 +1258,7 @@
       "expression": "normal",
       "scene": "invitation",
       "portrait": false,
-      "props": [
-        "Date"
-      ]
+      "props": []
     },
     {
       "id": "ch02_076",
@@ -1544,8 +1401,7 @@
       "expression": "normal",
       "scene": "invitation",
       "props": [
-        "Diary",
-        "Date"
+        "Diary"
       ]
     },
     {
@@ -1563,8 +1419,7 @@
       "caption": "柔らかい若い女性の声。指揮官に丁寧に話す。控えめで温かい、自然な会話。",
       "voice_style": "gentle",
       "props": [
-        "BookAndPen",
-        "Date"
+        "BookAndPen"
       ],
       "voice_seconds": 11.136
     },
@@ -1581,7 +1436,6 @@
       "scene": "invitation",
       "portrait": false,
       "props": [
-        "Date",
         "Diary"
       ]
     },
@@ -1756,8 +1610,7 @@
       "scene": "drowsy",
       "portrait": false,
       "props": [
-        "TeaReveal",
-        "Dazed"
+        "TeaCup"
       ]
     },
     {

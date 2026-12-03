@@ -23,7 +23,7 @@
         146
       ],
       "origin": [
-        40,
+        440,
         30
       ],
       "scale": 0.82,
@@ -35,13 +35,13 @@
       }
     },
     "changing": {
-      "body": "res://JanusSpire2/images/ui/battle_rewards/yanusi_4_painting.png",
+      "body": "res://JanusSpire2/images/story/chapter03/changing_mirror.png",
       "size": [
-        2047,
-        2272
+        2948,
+        2304
       ],
       "face_position": [
-        730,
+        753,
         180
       ],
       "face_size": [
@@ -49,10 +49,10 @@
         509
       ],
       "origin": [
-        40,
-        10
+        460,
+        42
       ],
-      "scale": 0.52,
+      "scale": 0.48,
       "faces": {
         "normal": "res://JanusSpire2/images/story/chapter03/change_face_normal.png",
         "smile": "res://JanusSpire2/images/story/chapter03/change_face_smile.png",
@@ -60,6 +60,34 @@
         "shy": "res://JanusSpire2/images/story/chapter03/change_face_shy.png",
         "worried": "res://JanusSpire2/images/story/chapter03/change_face_worried.png",
         "happy": "res://JanusSpire2/images/story/chapter03/change_face_happy.png"
+      }
+    },
+    "outing": {
+      "body": "res://JanusSpire2/images/story/chapter03/outing_body.png",
+      "size": [
+        967,
+        2272
+      ],
+      "face_position": [
+        100,
+        180
+      ],
+      "face_size": [
+        392,
+        509
+      ],
+      "origin": [
+        715,
+        38
+      ],
+      "scale": 0.54,
+      "faces": {
+        "normal": "res://JanusSpire2/images/story/chapter03/outing_face_normal.png",
+        "smile": "res://JanusSpire2/images/story/chapter03/outing_face_smile.png",
+        "surprised": "res://JanusSpire2/images/story/chapter03/outing_face_surprised.png",
+        "shy": "res://JanusSpire2/images/story/chapter03/outing_face_shy.png",
+        "worried": "res://JanusSpire2/images/story/chapter03/outing_face_worried.png",
+        "happy": "res://JanusSpire2/images/story/chapter03/outing_face_happy.png"
       }
     }
   },
@@ -86,32 +114,32 @@
     },
     "market": {
       "background": "res://JanusSpire2/images/story/chapter03/market.jpg",
-      "profile": "changing",
+      "profile": "outing",
       "lighten": false
     },
     "terrace_cafe": {
       "background": "res://JanusSpire2/images/story/chapter03/terrace.jpg",
-      "profile": "changing",
+      "profile": "outing",
       "lighten": false
     },
     "high_corridor": {
       "background": "res://JanusSpire2/images/story/chapter03/balcony.jpg",
-      "profile": "changing",
+      "profile": "outing",
       "lighten": false
     },
     "gust_crisis": {
       "background": "res://JanusSpire2/images/story/chapter03/gust.jpg",
-      "profile": "changing",
+      "profile": "outing",
       "lighten": false
     },
     "sea_wind_balcony": {
       "background": "res://JanusSpire2/images/story/chapter03/balcony.jpg",
-      "profile": "changing",
+      "profile": "outing",
       "lighten": false
     },
     "cabin_tea": {
       "background": "res://JanusSpire2/images/story/chapter03/cabin_night.jpg",
-      "profile": "changing",
+      "profile": "outing",
       "lighten": true
     },
     "diary_close": {
@@ -121,184 +149,8 @@
     }
   },
   "props": {
-    "Bandage": {
-      "texture": "res://JanusSpire2/images/cards/Bandage.png",
-      "label": {
-        "zhs": "创口贴",
-        "eng": "Bandage",
-        "jpn": "絆創膏",
-        "kor": "반창고"
-      },
-      "kind": "card"
-    },
-    "Date": {
-      "texture": "res://JanusSpire2/images/cards/Date.png",
-      "label": {
-        "zhs": "约会",
-        "eng": "Date",
-        "jpn": "デート",
-        "kor": "데이트"
-      },
-      "kind": "card"
-    },
-    "SmokeEmitter": {
-      "texture": "res://JanusSpire2/images/cards/SmokeEmitter.png",
-      "label": {
-        "zhs": "烟雾发生器",
-        "eng": "Smoke Emitter",
-        "jpn": "煙幕発生器",
-        "kor": "연막 발생기"
-      },
-      "kind": "card"
-    },
-    "Opportunity": {
-      "texture": "res://JanusSpire2/images/cards/Opportunity.png",
-      "label": {
-        "zhs": "时机",
-        "eng": "Opportunity",
-        "jpn": "好機",
-        "kor": "기회"
-      },
-      "kind": "card"
-    },
-    "CatCatGathering": {
-      "texture": "res://JanusSpire2/images/cards/CatCatGathering.png",
-      "label": {
-        "zhs": "猫猫聚集",
-        "eng": "Kitty Gathering",
-        "jpn": "にゃんこ大集合",
-        "kor": "고양이 집회"
-      },
-      "kind": "card"
-    },
-    "DawnOath": {
-      "texture": "res://JanusSpire2/images/cards/DawnOath.png",
-      "label": {
-        "zhs": "曙色誓言",
-        "eng": "Oath under the Morning Sun",
-        "jpn": "朝焼けに輝く誓い",
-        "kor": "새벽빛 맹세"
-      },
-      "kind": "card"
-    },
-    "AngelPrayer": {
-      "texture": "res://JanusSpire2/images/cards/AngelPrayer.png",
-      "label": {
-        "zhs": "天使的祈愿",
-        "eng": "Angel's Prayer",
-        "jpn": "天使の祈り",
-        "kor": "천사의 기도"
-      },
-      "kind": "card"
-    },
-    "AdvanceHandInHand": {
-      "texture": "res://JanusSpire2/images/cards/AdvanceHandInHand.png",
-      "label": {
-        "zhs": "携手并进",
-        "eng": "Advance Hand in Hand",
-        "jpn": "手を取り合って",
-        "kor": "손잡고 전진"
-      },
-      "kind": "card"
-    },
-    "AngelGlory": {
-      "texture": "res://JanusSpire2/images/cards/AngelGlory.png",
-      "label": {
-        "zhs": "天使的辉光",
-        "eng": "Angel's Glory",
-        "jpn": "天使の輝き",
-        "kor": "천사의 광휘"
-      },
-      "kind": "card"
-    },
-    "ForYourHeartOnly": {
-      "texture": "res://JanusSpire2/images/cards/ForYourHeartOnly.png",
-      "label": {
-        "zhs": "真心为你",
-        "eng": "For Your Heart Only",
-        "jpn": "心からあなたへ",
-        "kor": "진심을 담아"
-      },
-      "kind": "card"
-    },
-    "Voucher": {
-      "texture": "res://JanusSpire2/images/relics/big/Voucher.png",
-      "label": {
-        "zhs": "兑换券",
-        "eng": "Voucher",
-        "jpn": "引換券",
-        "kor": "교환권"
-      },
-      "kind": "prop"
-    },
-    "DrinkCoupon": {
-      "texture": "res://JanusSpire2/images/relics/big/DrinkCoupon.png",
-      "label": {
-        "zhs": "畅饮券",
-        "eng": "Drink Coupon",
-        "jpn": "ドリンク券",
-        "kor": "음료 쿠폰"
-      },
-      "kind": "prop"
-    },
-    "BookAndPen": {
-      "texture": "res://JanusSpire2/images/relics/big/BookAndPen.png",
-      "label": {
-        "zhs": "书与笔",
-        "eng": "Book and Pen",
-        "jpn": "本とペン",
-        "kor": "책과 펜"
-      },
-      "kind": "prop"
-    },
     "Diary": {
       "texture": "res://JanusSpire2/images/piles/Diary.png",
-      "label": {
-        "zhs": "日记本",
-        "eng": "Diary",
-        "jpn": "日記帳",
-        "kor": "일기장"
-      },
-      "kind": "prop"
-    },
-    "TeaCup": {
-      "texture": "res://JanusSpire2/images/story/chapter02/tea_cup.png",
-      "label": {
-        "zhs": "晨雾柑橘红茶",
-        "eng": "Morning Mist Tea",
-        "jpn": "朝霧シトラス紅茶",
-        "kor": "아침 안개 홍차"
-      },
-      "kind": "prop"
-    },
-    "TeaSet": {
-      "texture": "res://JanusSpire2/images/story/chapter02/tea_set.png",
-      "label": {
-        "zhs": "配套茶杯",
-        "eng": "Matching Cups",
-        "jpn": "おそろいのカップ",
-        "kor": "짝을 맞춘 찻잔"
-      },
-      "kind": "prop"
-    },
-    "SeaGlass": {
-      "texture": "res://JanusSpire2/images/story/chapter03/sea_glass.png",
-      "label": {
-        "zhs": "碧波玻璃",
-        "eng": "Sea Glass",
-        "jpn": "シーグラス",
-        "kor": "바다 유리"
-      },
-      "kind": "prop"
-    },
-    "OathRing": {
-      "texture": "res://JanusSpire2/images/story/chapter05/ringbox_open.png",
-      "label": {
-        "zhs": "誓约之戒",
-        "eng": "Promise Ring",
-        "jpn": "誓いの指輪",
-        "kor": "서약의 반지"
-      },
       "kind": "prop"
     }
   },
@@ -314,7 +166,16 @@
         "kor": "좁은 창밖으로는 파도 소리 대신 첨탑 깊은 곳을 천천히 흐르는 바람 소리뿐이었다. 책상 위 랜턴의 불빛은 나지막하게 줄여져 있었고, 따스한 노란빛 아래 펼쳐진 일기장 곁에는 방금 씻어 둔 한 쌍의 찻잔이 나란히 놓여 홍차의 온기를 희미하게 머금고 있었다."
       },
       "expression": "normal",
-      "portrait": false
+      "portrait": false,
+      "props": [
+        "Diary"
+      ],
+      "prop_rect": [
+        1435,
+        595,
+        175,
+        175
+      ]
     },
     {
       "id": "ch03_002",
@@ -1005,9 +866,6 @@
         "jpn": "ついでに拾っておいた髪飾りを彼女に差し出した。それを受け取ろうと伸びた右手の人差し指の腹に、昨夜まではなかった小さな白い「絆創膏」が新しく貼られているのがふと目に入った。",
         "kor": "나는 겸사겸사 주워 둔 머리핀을 그녀에게 건넸다. 핀을 받으려 뻗은 그녀의 오른손 검지 끝에는, 어젯밤까지만 해도 없던 작은 하얀 ‘반창고’가 새로 붙어 있는 것이 문득 눈에 들어왔다."
       },
-      "props": [
-        "Bandage"
-      ],
       "expression": "normal"
     },
     {
@@ -1150,7 +1008,6 @@
       "voice_style": "diary",
       "caption": "柔らかい若い女性の声。夜に日記を綴るような、穏やかで温かい独り言。落ち着いた自然な速さで。",
       "voice_reference": "default",
-      "props": [],
       "voice_seconds": 15.798
     },
     {
@@ -1218,9 +1075,6 @@
         "jpn": "彼女は絨毯の前にしゃがみ込み、まるで艦隊の出撃前に弾薬リストを確認するかのような真剣さで向き合った。ブリキ缶を一つずつ手に取り、蓋の隙間から香りを確かめ、底の折り返しやシールの裏側まで残らずひっくり返して点検している。",
         "kor": "그녀는 양탄자 앞에 쭈그려 앉아 마치 함대 출격 전 탄약 목록을 대조하듯 진지한 표정으로 살폈다. 양철 캔을 하나씩 들어 올려 뚜껑 틈의 향을 맡아 보고, 바닥의 접힌 모서리와 스티커 뒷면까지 모조리 뒤집어 확인했다."
       },
-      "props": [
-        "TeaCup"
-      ],
       "expression": "normal"
     },
     {
@@ -1308,9 +1162,6 @@
         "jpn": "彼女はポケットから端まできれいに伸ばされた「引換券」をそっと取り出し、両手で青いフードの商人に差し出した。商人は楽しげに目を細めると、麻紐で茶葉の缶を縛って彼女の腕に預けた。",
         "kor": "그녀는 주머니에서 모서리까지 반듯하게 펴 둔 ‘교환권’을 조심스럽게 꺼내 두 손으로 파란 두건 상인에게 건넸다. 상인은 유쾌하게 눈을 깜빡이더니, 찻잎 통을 마끈으로 묶어 그녀의 품에 안겨 주었다."
       },
-      "props": [
-        "Voucher"
-      ],
       "expression": "normal"
     },
     {
@@ -1559,8 +1410,7 @@
         "jpn": "よし、こっちも用事は済んだ。さあ、次の目的地はどこだ？",
         "kor": "자, 나도 볼일 다 봤어. 가자, 다음은 어디로 가면 돼?"
       },
-      "expression": "normal",
-      "props": []
+      "expression": "normal"
     },
     {
       "id": "ch03_086",
@@ -1833,9 +1683,6 @@
         "jpn": "「ドリンク券」を木製ワゴンの銅の投入口に入れると、ちりんと軽やかな音が二度鳴り、トレイがゆっくり滑り出てきた。そこには琥珀色の温かいアップルティーが二杯と、細かい白砂糖をまぶしたバタークッキーが一皿添えられていた。",
         "kor": "나무 수레의 구리 투입구에 ‘음료 쿠폰’을 넣자 ‘딸랑’ 하는 맑은 소리가 두 번 울리더니, 쟁반이 천천히 미끄러져 나와 호박빛의 따뜻한 사과차 두 잔과 고운 흰 설탕 가루가 뿌려진 버터 쿠키 한 접시를 내어 주었다."
       },
-      "props": [
-        "DrinkCoupon"
-      ],
       "expression": "normal"
     },
     {
@@ -1959,9 +1806,6 @@
         "jpn": "案の定、その小さな黒猫は前足を伸ばして机の隅にあったカード入れを探ると、器用に一枚をくわえ出して机の真ん中に得意げにぺたりと置き、首を傾げてこちらを見上げた――それこそ、角に目印の貼られたあの「デート」のカードだった。",
         "kor": "아니나 다를까, 그 작은 검은 고양이는 앞발을 뻗어 탁자 모서리에 놓인 카드 주머니를 뒤적거리더니 능숙하게 카드 한 장을 입에 물고 나와 탁자 한가운데에 의기양양하게 올려놓고 고개를 갸웃하며 우리를 올려다보았다. 모서리에 표시가 붙어 있던 바로 그 ‘데이트’ 카드였다."
       },
-      "props": [
-        "Date"
-      ],
       "expression": "normal"
     },
     {
@@ -2149,8 +1993,7 @@
         "jpn": "指先が触れた瞬間、彼女はぴんと背筋を伸ばし、長いまつ毛を二度震わせると、頬から耳の縁まで目に見えて真っ赤に染まった。",
         "kor": "손끝이 닿는 순간, 그녀는 온몸을 꼿꼿이 세우고 긴 속눈썹을 두어 번 파르르 떨더니 볼에서 귓불까지 눈에 보일 정도로 붉게 물들어 갔다."
       },
-      "expression": "normal",
-      "props": []
+      "expression": "normal"
     },
     {
       "id": "ch03_127",
@@ -2760,9 +2603,6 @@
         "jpn": "それは塔で拾った「シーグラス」のかけらを手作業で丸く削り出した二つのペンダントで、濃い青と淡い青の細い編み紐が結ばれていた。縁は驚くほど滑らかに磨かれ、表面には不格好ながらも小さな錨と波の模様が刻まれている。",
         "kor": "그것은 첨탑에서 주운 ‘바다 유리’ 조각을 손수 동글게 갈아 만든 두 개의 펜던트로, 짙은 파란색과 옅은 파란색의 가는 땋은 팔찌 끈에 매달려 있었다. 모서리는 놀랄 만큼 매끈하게 다듬어져 있었고, 표면에는 삐뚤빼뚤하지만 작은 닻과 물결 무늬가 새겨져 있었다."
       },
-      "props": [
-        "SeaGlass"
-      ],
       "expression": "normal"
     },
     {
@@ -2916,8 +2756,7 @@
         "kor": "그녀는 작게 고개를 끄덕이며 차가워진 손을 내 손바닥 위에 올려놓았다. 덩굴이 늘어진 마지막 돌 아치를 지나자 눈앞이 탁 트였다. 그곳은 높은 곳에 자리한 반개방형 유리 꽃 회랑으로, 사방이 두텁고 튼튼한 돌 난간과 색유리 잔창으로 둘러싸여 바깥의 찬바람을 빈틈없이 막아 주고 있었다."
       },
       "effect": "flash",
-      "expression": "normal",
-      "props": []
+      "expression": "normal"
     },
     {
       "id": "ch03_181",
@@ -3188,9 +3027,6 @@
         "jpn": "コンロの上でやかんがことことと白い湯気を立てている。今度は朝に一緒に選んだ「朝霧シトラス紅茶」を、あのお揃いの白い磁器のカップ二客に注いだ。茶葉の色は澄んで美しく、爽やかで甘い柑橘の香りがほどなく部屋いっぱいに広がった。",
         "kor": "화로 위 주전자가 보글보글 하얀 김을 피워 올렸다. 이번에는 아침에 함께 고른 ‘아침 안개 시트러스 홍차’를 그 한 쌍의 흰 도자기 찻잔에 우려냈다. 찻물은 맑고 투명했으며, 상큼하고 달콤한 감귤 향기가 금세 방 안 가득 퍼져 나갔다."
       },
-      "props": [
-        "TeaSet"
-      ],
       "expression": "normal"
     },
     {
@@ -3278,8 +3114,7 @@
         "jpn": "俺も午後じゅう隠していた小さなビロードの包みを取り出し、中から出てきた耳の少し傾いた黒猫の木製髪飾りを、彼女の耳元の髪にそっと留めてやった。",
         "kor": "나 역시 오후 내내 숨겨 두었던 작은 벨벳 꾸러미를 꺼내어, 그 안에 들어 있던 귀가 삐뚤어진 작은 검은 고양이 나무 머리핀을 그녀의 귀 옆 머리카락에 살며시 꽂아 주었다."
       },
-      "expression": "normal",
-      "props": []
+      "expression": "normal"
     },
     {
       "id": "ch03_205",
@@ -3325,11 +3160,16 @@
         "jpn": "温かい紅茶を飲み終え、時間は再びほのかなランタンの下の深夜へと戻った。俺が椅子にもたれて目を閉じている間、机の方からは紙の上をペン先が走るさらさらという音が聞こえていた。",
         "kor": "그 따뜻한 홍차를 다 마신 뒤, 시간은 다시 희미한 랜턴 불빛 아래의 깊은 밤으로 돌아왔다. 내가 의자에 기대어 눈을 붙이고 쉬는 동안, 책상 쪽에서는 종이 위를 펜 끝이 스쳐 지나가는 사각거리는 소리가 나지막이 들려왔다."
       },
+      "expression": "normal",
       "props": [
-        "Diary",
-        "BookAndPen"
+        "Diary"
       ],
-      "expression": "normal"
+      "prop_rect": [
+        1435,
+        595,
+        175,
+        175
+      ]
     },
     {
       "id": "ch03_208",
