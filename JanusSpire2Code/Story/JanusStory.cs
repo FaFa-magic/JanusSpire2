@@ -42,11 +42,50 @@ public sealed class JanusCampfireEpoch : ModEpochTemplate
         BigPortraitPath: "res://JanusSpire2/images/story/chapter02/epoch_big.jpg");
 }
 
+[RegisterEpoch]
+[RegisterStoryEpoch(typeof(JanusHomewardStory), Order = 2)]
+[AutoTimelineSlotInEpochColumn(typeof(JanusArrivalEpoch))]
+public sealed class JanusDateEpoch : ModEpochTemplate
+{
+    public const string EpochId = "JANUS_DATE_EPOCH";
+    public override string Id => EpochId;
+    public override string StoryId => "janus_homeward";
+    public override EpochAssetProfile AssetProfile => new(
+        PackedPortraitPath: "res://JanusSpire2/images/story/chapter03/epoch_small.png",
+        BigPortraitPath: "res://JanusSpire2/images/story/chapter03/epoch_big.jpg");
+}
+
+[RegisterEpoch]
+[RegisterStoryEpoch(typeof(JanusHomewardStory), Order = 3)]
+[AutoTimelineSlotInEpochColumn(typeof(JanusArrivalEpoch))]
+public sealed class JanusSummitEpoch : ModEpochTemplate
+{
+    public const string EpochId = "JANUS_SUMMIT_EPOCH";
+    public override string Id => EpochId;
+    public override string StoryId => "janus_homeward";
+    public override EpochAssetProfile AssetProfile => new(
+        PackedPortraitPath: "res://JanusSpire2/images/story/chapter04/epoch_small.png",
+        BigPortraitPath: "res://JanusSpire2/images/story/chapter04/epoch_big.jpg");
+}
+
+[RegisterEpoch]
+[RegisterStoryEpoch(typeof(JanusHomewardStory), Order = 4)]
+[AutoTimelineSlotInEpochColumn(typeof(JanusArrivalEpoch))]
+public sealed class JanusOathEpoch : ModEpochTemplate
+{
+    public const string EpochId = "JANUS_OATH_EPOCH";
+    public override string Id => EpochId;
+    public override string StoryId => "janus_homeward";
+    public override EpochAssetProfile AssetProfile => new(
+        PackedPortraitPath: "res://JanusSpire2/images/story/chapter05/epoch_small.png",
+        BigPortraitPath: "res://JanusSpire2/images/story/chapter05/epoch_big.jpg");
+}
+
 /// <summary>Always-readable story slot. No gameplay unlocks or progress-save edits.</summary>
 public sealed class JanusStorySlotPatch : IPatchMethod
 {
     public static string PatchId => "janus_story_slot";
-    public static string Description => "Expose Janus's opening chapter on the timeline";
+    public static string Description => "Expose Janus's story chapters on the timeline";
     public static bool IsCritical => false;
     public static ModPatchTarget[] GetTargets() => [new(typeof(NTimelineScreen), nameof(NTimelineScreen.AddEpochSlots),
         [typeof(List<EpochSlotData>), typeof(bool)])];
@@ -55,9 +94,9 @@ public sealed class JanusStorySlotPatch : IPatchMethod
     public static void Prefix(List<EpochSlotData> slotsToAdd, bool isAnimated)
     {
         if (isAnimated) return; // Keep the game's first-time reveal/unlock flow intact.
-        slotsToAdd.RemoveAll(slot => slot.Model.Id is JanusArrivalEpoch.EpochId or JanusCampfireEpoch.EpochId);
-        slotsToAdd.Add(new EpochSlotData(JanusArrivalEpoch.EpochId, EpochSlotState.Complete));
-        slotsToAdd.Add(new EpochSlotData(JanusCampfireEpoch.EpochId, EpochSlotState.Complete));
+        slotsToAdd.RemoveAll(slot => JanusStoryView.ChapterMap.ContainsKey(slot.Model.Id));
+        foreach (var epochId in JanusStoryView.OrderedEpochIds)
+            slotsToAdd.Add(new EpochSlotData(epochId, EpochSlotState.Complete));
     }
 }
 
@@ -80,10 +119,28 @@ internal static class JanusStoryView
     private const string LayerName = "JanusStoryLayer";
     public const string ReaderPath = "res://JanusSpire2/scenes/story/janus_story_reader.tscn";
 
+    public static readonly string[] OrderedEpochIds =
+    [
+        JanusArrivalEpoch.EpochId,
+        JanusCampfireEpoch.EpochId,
+        JanusDateEpoch.EpochId,
+        JanusSummitEpoch.EpochId,
+        JanusOathEpoch.EpochId
+    ];
+
+    public static readonly Dictionary<string, string> ChapterMap = new()
+    {
+        [JanusArrivalEpoch.EpochId] = "chapter01",
+        [JanusCampfireEpoch.EpochId] = "chapter02",
+        [JanusDateEpoch.EpochId] = "chapter03",
+        [JanusSummitEpoch.EpochId] = "chapter04",
+        [JanusOathEpoch.EpochId] = "chapter05"
+    };
+
     public static void Attach(NEpochInspectScreen inspector, EpochModel epoch)
     {
         var button = inspector.GetNodeOrNull<Button>(ButtonName);
-        bool isStory = epoch.Id is JanusArrivalEpoch.EpochId or JanusCampfireEpoch.EpochId;
+        bool isStory = ChapterMap.TryGetValue(epoch.Id, out var chapterId);
         if (button != null) button.Visible = isStory;
         if (!isStory) return;
         if (button == null)
@@ -116,7 +173,7 @@ internal static class JanusStoryView
             inspector.AddChild(button);
             button.Pressed += () => Open(inspector);
         }
-        button.SetMeta("chapter_id", epoch.Id == JanusCampfireEpoch.EpochId ? "chapter02" : "chapter01");
+        button.SetMeta("chapter_id", chapterId!);
         button.GetNode<Label>("ReadLabel").Text = LocManager.Instance.Language switch
         {
             "jpn" => "物語を読む",

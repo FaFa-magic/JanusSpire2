@@ -1,0 +1,2423 @@
+{
+  "id": "chapter04",
+  "title": {
+    "zhs": "第四章 · 绝顶之前，蓝图与羁绊",
+    "jpn": "第四章・頂の先に、設計図と絆",
+    "eng": "Chapter 4 · Before the Summit: Blueprint and Bond",
+    "kor": "제4장 · 정상 앞에서, 설계도와 유대"
+  },
+  "voice_root": "res://JanusSpire2/audio/story/chapter04/",
+  "portrait_profiles": {
+    "default": {
+      "body": "res://JanusSpire2/images/ui/battle_rewards/yanusi_painting.png",
+      "size": [
+        1312,
+        1440
+      ],
+      "face_position": [
+        530,
+        312
+      ],
+      "face_size": [
+        150,
+        146
+      ],
+      "origin": [
+        40,
+        30
+      ],
+      "scale": 0.82,
+      "faces": {
+        "shy": "res://JanusSpire2/images/story/face_shy.png",
+        "worried": "res://JanusSpire2/images/story/face_worried.png",
+        "smile": "res://JanusSpire2/images/story/face_smile.png",
+        "surprised": "res://JanusSpire2/images/story/face_surprised.png"
+      }
+    }
+  },
+  "scenes": {
+    "glory_boss": {
+      "background": "res://JanusSpire2/images/story/chapter04/glory_boss.jpg",
+      "profile": "default",
+      "lighten": false
+    },
+    "architect_hall": {
+      "background": "res://JanusSpire2/images/story/chapter04/architect_hall.jpg",
+      "profile": "default",
+      "lighten": false
+    },
+    "architect_battle_despair": {
+      "background": "res://JanusSpire2/images/story/chapter04/architect_hall.jpg",
+      "profile": "default",
+      "lighten": false
+    },
+    "architect_battle_bond": {
+      "background": "res://JanusSpire2/images/story/chapter04/architect_hall.jpg",
+      "profile": "default",
+      "lighten": false
+    },
+    "architect_aftermath": {
+      "background": "res://JanusSpire2/images/story/chapter04/architect_hall.jpg",
+      "profile": "default",
+      "lighten": false
+    },
+    "abyss_fall": {
+      "background": "res://JanusSpire2/images/story/chapter04/abyss.jpg",
+      "profile": "default",
+      "lighten": false
+    },
+    "bottom_return": {
+      "background": "res://JanusSpire2/images/story/tower.jpg",
+      "profile": "default",
+      "lighten": false
+    }
+  },
+  "props": {
+    "Bandage": {
+      "texture": "res://JanusSpire2/images/cards/Bandage.png",
+      "label": {
+        "zhs": "创口贴",
+        "eng": "Bandage",
+        "jpn": "絆創膏",
+        "kor": "반창고"
+      },
+      "kind": "card"
+    },
+    "Date": {
+      "texture": "res://JanusSpire2/images/cards/Date.png",
+      "label": {
+        "zhs": "约会",
+        "eng": "Date",
+        "jpn": "デート",
+        "kor": "데이트"
+      },
+      "kind": "card"
+    },
+    "SmokeEmitter": {
+      "texture": "res://JanusSpire2/images/cards/SmokeEmitter.png",
+      "label": {
+        "zhs": "烟雾发生器",
+        "eng": "Smoke Emitter",
+        "jpn": "煙幕発生器",
+        "kor": "연막 발생기"
+      },
+      "kind": "card"
+    },
+    "Opportunity": {
+      "texture": "res://JanusSpire2/images/cards/Opportunity.png",
+      "label": {
+        "zhs": "时机",
+        "eng": "Opportunity",
+        "jpn": "好機",
+        "kor": "기회"
+      },
+      "kind": "card"
+    },
+    "CatCatGathering": {
+      "texture": "res://JanusSpire2/images/cards/CatCatGathering.png",
+      "label": {
+        "zhs": "猫猫聚集",
+        "eng": "Kitty Gathering",
+        "jpn": "にゃんこ大集合",
+        "kor": "고양이 집회"
+      },
+      "kind": "card"
+    },
+    "DawnOath": {
+      "texture": "res://JanusSpire2/images/cards/DawnOath.png",
+      "label": {
+        "zhs": "曙色誓言",
+        "eng": "Oath under the Morning Sun",
+        "jpn": "朝焼けに輝く誓い",
+        "kor": "새벽빛 맹세"
+      },
+      "kind": "card"
+    },
+    "AngelPrayer": {
+      "texture": "res://JanusSpire2/images/cards/AngelPrayer.png",
+      "label": {
+        "zhs": "天使的祈愿",
+        "eng": "Angel's Prayer",
+        "jpn": "天使の祈り",
+        "kor": "천사의 기도"
+      },
+      "kind": "card"
+    },
+    "AdvanceHandInHand": {
+      "texture": "res://JanusSpire2/images/cards/AdvanceHandInHand.png",
+      "label": {
+        "zhs": "携手并进",
+        "eng": "Advance Hand in Hand",
+        "jpn": "手を取り合って",
+        "kor": "손잡고 전진"
+      },
+      "kind": "card"
+    },
+    "AngelGlory": {
+      "texture": "res://JanusSpire2/images/cards/AngelGlory.png",
+      "label": {
+        "zhs": "天使的辉光",
+        "eng": "Angel's Glory",
+        "jpn": "天使の輝き",
+        "kor": "천사의 광휘"
+      },
+      "kind": "card"
+    },
+    "ForYourHeartOnly": {
+      "texture": "res://JanusSpire2/images/cards/ForYourHeartOnly.png",
+      "label": {
+        "zhs": "真心为你",
+        "eng": "For Your Heart Only",
+        "jpn": "心からあなたへ",
+        "kor": "진심을 담아"
+      },
+      "kind": "card"
+    },
+    "Voucher": {
+      "texture": "res://JanusSpire2/images/relics/big/Voucher.png",
+      "label": {
+        "zhs": "兑换券",
+        "eng": "Voucher",
+        "jpn": "引換券",
+        "kor": "교환권"
+      },
+      "kind": "prop"
+    },
+    "DrinkCoupon": {
+      "texture": "res://JanusSpire2/images/relics/big/DrinkCoupon.png",
+      "label": {
+        "zhs": "畅饮券",
+        "eng": "Drink Coupon",
+        "jpn": "ドリンク券",
+        "kor": "음료 쿠폰"
+      },
+      "kind": "prop"
+    },
+    "BookAndPen": {
+      "texture": "res://JanusSpire2/images/relics/big/BookAndPen.png",
+      "label": {
+        "zhs": "书与笔",
+        "eng": "Book and Pen",
+        "jpn": "本とペン",
+        "kor": "책과 펜"
+      },
+      "kind": "prop"
+    },
+    "Diary": {
+      "texture": "res://JanusSpire2/images/piles/Diary.png",
+      "label": {
+        "zhs": "日记本",
+        "eng": "Diary",
+        "jpn": "日記帳",
+        "kor": "일기장"
+      },
+      "kind": "prop"
+    },
+    "TeaCup": {
+      "texture": "res://JanusSpire2/images/story/chapter02/tea_cup.png",
+      "label": {
+        "zhs": "晨雾柑橘红茶",
+        "eng": "Morning Mist Tea",
+        "jpn": "朝霧シトラス紅茶",
+        "kor": "아침 안개 홍차"
+      },
+      "kind": "prop"
+    },
+    "TeaSet": {
+      "texture": "res://JanusSpire2/images/story/chapter02/tea_set.png",
+      "label": {
+        "zhs": "配套茶杯",
+        "eng": "Matching Cups",
+        "jpn": "おそろいのカップ",
+        "kor": "짝을 맞춘 찻잔"
+      },
+      "kind": "prop"
+    },
+    "SeaGlass": {
+      "texture": "res://JanusSpire2/images/story/chapter03/sea_glass.png",
+      "label": {
+        "zhs": "碧波玻璃",
+        "eng": "Sea Glass",
+        "jpn": "シーグラス",
+        "kor": "바다 유리"
+      },
+      "kind": "prop"
+    },
+    "OathRing": {
+      "texture": "res://JanusSpire2/images/story/chapter05/ringbox_open.png",
+      "label": {
+        "zhs": "誓约之戒",
+        "eng": "Promise Ring",
+        "jpn": "誓いの指輪",
+        "kor": "서약의 반지"
+      },
+      "kind": "prop"
+    }
+  },
+  "opponents": {
+    "test_subject": {
+      "texture": "res://JanusSpire2/images/story/chapter04/test_subject.png",
+      "label": {
+        "zhs": "实验体",
+        "jpn": "実験体",
+        "eng": "Test Subject",
+        "kor": "실험체"
+      }
+    },
+    "architect": {
+      "texture": "res://JanusSpire2/images/story/chapter04/architect.png",
+      "label": {
+        "zhs": "建筑师",
+        "jpn": "建築士",
+        "eng": "The Architect",
+        "kor": "건축가"
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "ch04_001",
+      "speaker": "narrator",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "穿过第三层流淌着苍白金光的长廊，连空气都变得干燥而锋利。一路走来，从第一章最初的石廊，到营火旁的茶会，再到那间留着红茶香的小屋——我们终于站到了塔顶前的最后一道关卡。",
+        "eng": "Walking down the long hall of the third floor bathed in pale golden light, even the air grew dry and sharp. All the way from the first stone corridor of Chapter 1, to the tea party beside the campfire, and to that little room still lingering with the scent of black tea—we had finally reached the final gate before the Spire's summit.",
+        "jpn": "蒼白い金色の光が流れる第三層の長い回廊を抜けると、空気さえも乾いて鋭さを帯びてきた。第一章の最初の石廊から始まり、焚き火のそばのお茶会、そして紅茶の香りが残るあの小さな部屋を経て――私たちはついに、尖塔の頂を目前にした最後の関門へと辿り着いた。",
+        "kor": "창백한 금빛이 흐르는 제3층의 긴 회랑을 지나자 공기마저 메마르고 날카로워졌다. 제1장의 첫 돌 복도에서 시작해 모닥불 곁의 다과회, 그리고 홍차 향이 감돌던 그 작은 방을 지나――우리는 마침내 탑의 정상을 앞둔 마지막 관문 앞에 섰다."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch04_002",
+      "speaker": "narrator",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "挡在巨门面前的，是已经历经两次重构、步入第三阶段的巨型构装怪物——「实验体」。它周身缝合的骨甲裂开刺目的猩红缝隙，每一次咆哮都将滚烫的「灼伤」余烬洒满地面。",
+        "eng": "Blocking the colossal doors stood a towering construct that had already undergone two reconstructions and entered its third phase—the Test Subject. Blinding crimson fissures split the stitched bone armor across its frame, and every roar scattered scorching embers of Burn across the floor.",
+        "jpn": "巨大な扉の前に立ちはだかっていたのは、二度目の再構築を経て第三段階へ移行した巨大構造体――「実験体」だった。縫い合わされた骨の装甲には眩い深紅の亀裂が走り、咆哮するたびに灼熱の「火傷」の残り火が床一面に降り注ぐ。",
+        "kor": "거대한 문 앞을 가로막고 선 것은 이미 두 차례의 재구축을 거쳐 제3단계에 접어든 거대한 구조체 괴물――'실험체'였다. 기워 맞춘 뼈 갑주 사이로 눈부신 진홍빛 틈이 갈라졌고, 포효할 때마다 뜨거운 '화상'의 불씨가 바닥 가득 흩뿌려졌다."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "opponent": "test_subject:idle"
+    },
+    {
+      "id": "ch04_003",
+      "speaker": "narrator",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "狂暴的爪击撕裂空气，连地面厚重的白石都被犁出几道深痕。可这一次，站在火光前的雅努斯没有后退半步。",
+        "eng": "Frenzied claws tore through the air, gouging deep furrows into the heavy white flagstones. Yet this time, standing before the blaze, Janus did not yield a single step.",
+        "jpn": "荒れ狂う鉤爪が空気を切り裂き、分厚い白い石畳に深い傷跡を刻みつける。だが今度ばかりは、炎の前に立つジェーナスは一歩も退かなかった。",
+        "kor": "광폭한 발톱이 허공을 가르고, 두꺼운 흰 돌바닥마저 깊게 패어 나갔다. 하지만 이번만큼은 불길 앞에 선 제너스가 단 한 걸음도 물러서지 않았다."
+      },
+      "effect": "shake",
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_004",
+      "speaker": "janus",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "它身上的「无实体」雾气正在变淡……指挥官！就是下一回合！",
+        "jpn": "あの「無形」の霧が薄れてきています……指揮官！次のターンです！",
+        "eng": "The Intangible mist around it is thinning... Commander! Next turn is our chance!",
+        "kor": "저 녀석 몸의 '불가침' 안개가 옅어지고 있어요…… 지휘관님! 바로 다음 턴이에요!"
+      },
+      "expression": "normal",
+      "voice": "ch04_004.ogg",
+      "voice_style": "battle",
+      "caption": "内気でも大切な指揮官を守ろうとする若い女性。緊張しながらも最後まで明瞭に、決意を込めて。",
+      "voice_reference": "default",
+      "voice_seconds": 6.71
+    },
+    {
+      "id": "ch04_005",
+      "speaker": "commander",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "稳住呼吸。别用多余的技能牌触发它残留的反制，先撑过这一轮重扑。手里还有「烟雾」吗？",
+        "eng": "Steady your breathing. Don't trigger its remaining counterattacks with extra Skill cards—just weather this heavy lunge first. Do you still have Smoke in hand?",
+        "jpn": "呼吸を整えろ。余計なスキルカードで残りの反撃を誘発するな、まずはこの猛攻をしのぐんだ。手札に「煙幕」はまだあるか？",
+        "kor": "호흡을 가다듬어. 불필요한 스킬 카드로 남은 반격을 건드리지 말고, 우선 이번 거센 돌진부터 버텨내자. 손에 아직 '연막' 남아 있어?"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_006",
+      "speaker": "janus",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "有！烟雾发生器已经准备好了，格挡也够！雅努斯能接住这一击！",
+        "jpn": "はい！煙幕発生器、準備できています、ブロックも足ります！ジェーナス、この一撃を受け止めます！",
+        "eng": "Yes! The Smoke Emitter is ready, and we have enough Block too! Janus can take this blow!",
+        "kor": "네! 연막 발생기도 준비됐고, 방어도도 충분해요! 제너스, 이 일격 받아낼 수 있어요!"
+      },
+      "props": [
+        "SmokeEmitter"
+      ],
+      "expression": "normal",
+      "voice": "ch04_006.ogg",
+      "voice_style": "battle",
+      "caption": "内気でも大切な指揮官を守ろうとする若い女性。緊張しながらも最後まで明瞭に、決意を込めて。",
+      "voice_reference": "default",
+      "voice_seconds": 10.003
+    },
+    {
+      "id": "ch04_007",
+      "speaker": "narrator",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "沉闷的巨响震得石柱簌簌落灰。浓郁的白烟刹那间在雅努斯身前散开，将「实验体」势大力沉的猛扑生生削去近半力道；烟雾消散的一瞬，耀眼的「破隐一击」光芒随即亮起！",
+        "eng": "A dull, thunderous impact shook dust from the stone pillars. Thick white smoke billowed out before Janus in an instant, blunting nearly half the force of the Test Subject's crushing pounce; and the moment the smoke cleared, the dazzling flash of an Ambush Strike flared bright!",
+        "jpn": "重苦しい轟音が石柱を揺らし、ほこりがぱらぱらと舞い落ちる。濃い白煙が瞬時にジェーナスの前へ広がり、「実験体」の凄まじい飛びかかりの威力を半分近く削ぎ落とす。そして煙が晴れた瞬間、眩い「奇襲」の光が弾けた！",
+        "kor": "묵직한 굉음에 돌기둥에서 먼지가 후드득 떨어져 내렸다. 짙은 흰 연기가 찰나 사이에 제너스 앞으로 퍼져 나가며 '실험체'의 거센 덮치기를 절반 가까이 깎아내렸고, 연막이 걷히는 순간 눈부신 '기습의 일격' 빛이 번쩍였다!"
+      },
+      "effect": "shake",
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_008",
+      "speaker": "commander",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "漂亮！就是现在——手里的「灼伤」全用「碧波荡漾」清掉，然后引爆它身上叠满的「黑猫之印」！",
+        "eng": "Nicely done! Now—clear all the Burns in your hand with Rippling Blue Waves, then detonate the Black Cat Seals stacked across it!",
+        "jpn": "見事だ！今だ――手札の「火傷」をすべて「碧波のさざめき」で消し去り、奴に重ねた「黒猫の印」を一気に起爆しろ！",
+        "kor": "잘했어! 지금이야――손에 든 '화상'을 전부 '출렁이는 푸른 물결'로 털어내고, 저 녀석 몸에 쌓인 '검은 고양이의 인장'을 한꺼번에 터뜨려!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_009",
+      "speaker": "janus",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "明白！日记本里的「决心」，还有这张「时机」……全部一起！",
+        "jpn": "了解です！日記帳の「決意」と、この「好機」……ぜんぶ一緒に！",
+        "eng": "Understood! The Determination from our diary, and this Opportunity... all at once!",
+        "kor": "알겠어요! 일기장의 '결의'랑, 이 '기회'까지…… 전부 한꺼번에!"
+      },
+      "effect": "attack",
+      "props": [
+        "Opportunity"
+      ],
+      "expression": "normal",
+      "voice": "ch04_009.ogg",
+      "voice_style": "battle",
+      "caption": "内気でも大切な指揮官を守ろうとする若い女性。緊張しながらも最後まで明瞭に、決意を込めて。",
+      "voice_reference": "default",
+      "opponent": "test_subject:hurt",
+      "voice_seconds": 6.873
+    },
+    {
+      "id": "ch04_010",
+      "speaker": "janus",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "请退后吧——我们还有必须回去的地方！",
+        "jpn": "下がってくださいっ――私たちには、帰らなくちゃいけない場所があるんです！",
+        "eng": "Stand aside—we have a place we must return to!",
+        "kor": "물러서 주세요――우리에게는, 반드시 돌아가야 할 곳이 있단 말이에요!"
+      },
+      "effect": "flash",
+      "expression": "normal",
+      "voice": "ch04_010.ogg",
+      "voice_style": "battle",
+      "caption": "内気でも大切な指揮官を守ろうとする若い女性。緊張しながらも最後まで明瞭に、決意を込めて。",
+      "voice_reference": "default",
+      "voice_seconds": 5.864
+    },
+    {
+      "id": "ch04_011",
+      "speaker": "narrator",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "层层叠叠的黑色印记在实验体庞大的躯壳上同时绽放！伴随着一声逐渐低沉的金属嘶鸣，这头三度死而复生的守门怪物终于不再重组，轰然崩解成漫天熄灭的火星。",
+        "eng": "Layer upon layer of black seals bloomed simultaneously across the Test Subject's massive frame! With a fading metallic shriek, the thrice-reborn guardian finally stopped reconstructing, collapsing in a shower of dying sparks.",
+        "jpn": "幾重にも重なった黒い印が、実験体の巨大な躯体の上で一斉に花開く！次第にかすれていく金属の悲鳴とともに、三度蘇った門番はついに再構築を止め、無数の消えゆく火花となって崩れ落ちた。",
+        "kor": "겹겹이 쌓인 검은 인장이 실험체의 거대한 몸체 위에서 동시에 피어올랐다! 점차 잦아드는 금속성 비명과 함께, 세 번이나 되살아났던 수문장은 마침내 재구축을 멈추고 사위어 가는 불티가 되어 요란하게 무너져 내렸다."
+      },
+      "effect": "flash",
+      "expression": "normal",
+      "opponent": "test_subject:defeated"
+    },
+    {
+      "id": "ch04_012",
+      "speaker": "narrator",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "殿堂瞬间安静下来。雅努斯维持着举炮的姿势喘了两口气，随后轻轻放下手臂。她的脸颊沾了一点灰，发侧那枚歪耳朵的小黑猫发夹还牢牢别着，手腕上的碧波玻璃手绳轻轻晃动。",
+        "eng": "Silence fell over the hall at once. Janus held her cannon up for two heavy breaths before gently lowering her arms. A smudge of ash dusted her cheek, while the lop-eared black cat hairpin stayed clipped neatly in her hair and the Sea Glass bracelet swayed lightly at her wrist.",
+        "jpn": "殿堂は一瞬にして静まり返った。ジェーナスは砲を構えたまま二度ほど息を整えると、そっと腕を下ろした。頬にはわずかに灰がついていたが、片耳の折れた黒猫のヘアピンは髪にしっかりと留まり、手首のシーグラスのブレスレットが静かに揺れていた。",
+        "kor": "전당이 순식간에 고요해졌다. 제너스는 포신을 겨눈 자세 그대로 두어 번 숨을 고른 뒤, 조용히 팔을 내렸다. 뺨에는 재가 조금 묻어 있었지만, 한쪽 귀가 꺾인 작은 검은 고양이 머리핀은 여전히 단단히 꽂혀 있었고, 손목의 바다 유리 팔찌가 가볍게 흔들렸다."
+      },
+      "expression": "normal",
+      "props": []
+    },
+    {
+      "id": "ch04_013",
+      "speaker": "janus",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "呼……这次，它真的不会再爬起来了吧？指挥官，我们……打赢它了！",
+        "jpn": "ふぅ……今度こそ、もう起き上がってきませんよね？指揮官、私たち……勝ちました！",
+        "eng": "Phew... It really won't get back up this time, right? Commander, we... we defeated it!",
+        "kor": "휴우…… 이번에는 진짜로 다시 못 일어나겠죠? 지휘관님, 우리…… 이겼어요!"
+      },
+      "expression": "smile",
+      "voice": "ch04_013.ogg",
+      "voice_style": "gentle",
+      "caption": "柔らかい若い女性の声。指揮官に丁寧に話す。控えめで温かい、自然な会話。",
+      "voice_reference": "default",
+      "voice_seconds": 10.991
+    },
+    {
+      "id": "ch04_014",
+      "speaker": "commander",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "赢了，而且比我们预演的还漂亮。你的手都没怎么抖了。",
+        "eng": "We won—even cleaner than we rehearsed. Your hands barely shook at all.",
+        "jpn": "勝ったな。それも予行演習よりずっと見事だった。手もほとんど震えていなかったぞ。",
+        "kor": "이겼어, 그것도 우리가 연습했던 것보다 훨씬 깔끔하게. 네 손도 거의 떨리지 않았는걸."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_015",
+      "speaker": "janus",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "欸？啊……好像真的是这样！刚才那么可怕的扑击过来的时候，雅努斯脑子里想的竟然不是“怎么办”，而是“指挥官说下一轮可以反击”……",
+        "jpn": "えっ？あっ……本当にそうですね！あんなに怖い攻撃が来たのに、頭の中に浮かんだのは「どうしよう」じゃなくて、「指揮官が次のターンに反撃できるって言ってた」って……。",
+        "eng": "Eh? Ah... You're right! When that terrifying lunge came straight at me, the first thought in my head wasn't \"what do I do?\"—it was \"the Commander said we can counterattack next turn\"...",
+        "kor": "엣? 아…… 정말 그렇네요! 아까 그 무서운 돌진이 덮쳐 왔을 때도, 제너스 머릿속에 떠오른 건 '어떡하지'가 아니라 '지휘관님이 다음 턴에 반격할 수 있다고 했어'였어요……"
+      },
+      "expression": "shy",
+      "voice": "ch04_015.ogg",
+      "voice_style": "shy",
+      "caption": "内気な若い女性の柔らかい声。照れて声を小さくし、少しためらいながら話す。叫ばない。",
+      "voice_reference": "default",
+      "voice_seconds": 18.259
+    },
+    {
+      "id": "ch04_016",
+      "speaker": "janus",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "一路走来，从第一章连史莱姆都会吓一跳，到现在能够站在这里……雅努斯好像真的，稍微变勇敢了一点点呢。",
+        "jpn": "第一章でスライムにもびくびくしていたのに、ここまで来られて……ジェーナス、ほんの少しだけ、強くなれたのかもしれませんね。",
+        "eng": "Coming all this way—from getting startled by a slime in Chapter 1 to standing right here now... maybe Janus really has grown just a tiny bit braver.",
+        "kor": "제1장에서 슬라임만 봐도 깜짝 놀라던 때부터 지금 이 자리에 서기까지…… 제너스, 정말 아주 조금은 용감해진 걸까요."
+      },
+      "expression": "smile",
+      "voice": "ch04_016.ogg",
+      "voice_style": "gentle",
+      "caption": "柔らかい若い女性の声。指揮官に丁寧に話す。控えめで温かい、自然な会話。",
+      "voice_reference": "default",
+      "voice_seconds": 13.024
+    },
+    {
+      "id": "ch04_017",
+      "speaker": "commander",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "不是一点点。你已经走了很远。药水和伤势都确认一下，门后就是尖塔真正的顶点了。",
+        "eng": "Not just a tiny bit. You've come a very long way. Check your potions and your wounds—beyond that door lies the true summit of the Spire.",
+        "jpn": "ほんの少しなんかじゃない。お前はもうずいぶん遠くまで来た。ポーションと傷の具合を確かめておけ。この扉の先が、尖塔の本当の頂だ。",
+        "kor": "아주 조금이 아니야. 넌 이미 정말 먼 길을 걸어왔어. 포션이랑 상처 상태 확인해 두자. 이 문 너머가 바로 첨탑의 진짜 정상이야."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_018",
+      "speaker": "narrator",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "话音未落，前方那扇高达数十丈、刻满冷白几何线条的巨门发出一阵低沉的震鸣，缓缓向两侧滑开。门缝里没有火焰，也没有怪物咆哮，只有一片刺眼到近乎虚无的纯白光辉。",
+        "eng": "Scarcely had the words left my lips when the colossal gate ahead—towering tens of zhang high and etched with cold white geometric lines—let out a low resonance and slid smoothly apart. Beyond the widening seam there were no flames and no roaring beasts, only a pure white radiance so blinding it bordered on void.",
+        "jpn": "言葉が終わらぬうちに、前方にそびえる冷たい白の幾何学模様が刻まれた巨大な扉が低い響きを立て、左右へと滑らかに開いた。扉の隙間から見えたのは炎でも魔物の咆哮でもなく、虚無に近いほど眩い純白の輝きだけだった。",
+        "kor": "말이 채 끝나기도 전에, 앞쪽에 솟아 있던 차가운 흰색 기하학 선들이 새겨진 거대한 문이 낮은 진동음을 울리며 양옆으로 미끄러지듯 열렸다. 문틈 사이로는 불길도 괴물의 포효도 없이, 그저 허무에 가까울 만큼 눈부신 순백의 광휘만이 가득했다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_019",
+      "speaker": "janus",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "好安静……安静得跟第一天海面翻转前一样。门里面，就是那位建造了整座尖塔的人吗？",
+        "jpn": "すごく静かです……最初の日に海がひっくり返る前みたいに静かで。扉の向こうに、この塔を造った方がいるんでしょうか？",
+        "eng": "It's so quiet... just as quiet as the day the sea turned upside down. Is the person who built this entire Spire waiting inside?",
+        "kor": "너무 조용해요…… 첫날 바다가 뒤집히기 직전처럼 조용해요. 이 문 안에, 이 첨탑 전체를 만든 분이 계신 걸까요?"
+      },
+      "expression": "worried",
+      "voice": "ch04_019.ogg",
+      "voice_style": "uneasy",
+      "caption": "不安そうな柔らかい若い女性の声。少し緊張してためらいながらも、丁寧に話す。",
+      "voice_reference": "default",
+      "voice_seconds": 13.812
+    },
+    {
+      "id": "ch04_020",
+      "speaker": "commander",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "十有八九。所有的路线图到了这里都已经到头了——出口、或者把我们拉进来的真相，都在门后面。",
+        "eng": "Most likely. Every route map ends right here—either the exit, or the truth behind why we were pulled into this place, waits beyond that threshold.",
+        "jpn": "十中八九な。すべてのルート図がここで終わっている――出口か、あるいは俺たちがここへ引きずり込まれた真相か、どちらもこの扉の向こうにある。",
+        "kor": "십중팔구 그렇겠지. 모든 경로도 여기에서 끝이 나 있어――출구든, 아니면 우리를 이곳으로 끌어들인 진실이든, 전부 저 문 너머에 있을 거야."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_021",
+      "speaker": "narrator",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "雅努斯低头摸了摸贴身收好的《归航日记》。纸页已经写得厚厚的，夹着猫猫贴纸书签，边角虽然被旅途磨软，却依然干净整齐。",
+        "eng": "Janus lowered her gaze and gently touched the Homeward Diary tucked close to her chest. Its pages were now thick with writing, marked by a cat sticker bookmark; though the corners had softened from the journey, it remained neat and spotless.",
+        "jpn": "ジェーナスはうつむき、大切に懐へしまっていた『帰航日誌』にそっと触れた。ページはすでにびっしりと書き込まれ、猫のシールのしおりが挟まれている。旅の中で角こそ丸くなったものの、なおも清潔で整ったままだった。",
+        "kor": "제너스는 고개를 숙여 품에 소중히 간직한 《귀항 일기》를 가만히 어루만졌다. 종이는 이미 빼곡히 채워졌고, 고양이 스티커 책갈피가 꽂혀 있었다. 여정 동안 모서리는 조금 닳아 부드러워졌지만, 여전히 깨끗하고 단정했다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_022",
+      "speaker": "janus",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "小屋里的茶壶收好了，备用药水也都装齐了，卡牌也都整理到最顺手的样子……这一次，真的是准备万全了呢。",
+        "jpn": "お部屋のポットも片づけましたし、予備のポーションも揃えました。カードも一番使いやすい順番にして……今度こそ、本当に準備万端ですね。",
+        "eng": "I put the teapot in our little room away, packed all the spare potions, and arranged my cards in the order that feels best... This time, we're truly ready for anything.",
+        "kor": "작은 방의 찻주전자도 정리했고, 예비 포션도 다 챙겼고, 카드도 가장 손에 익은 순서대로 정리해 뒀어요…… 이번에는 정말 만반의 준비가 됐네요."
+      },
+      "expression": "normal",
+      "voice": "ch04_022.ogg",
+      "voice_style": "gentle",
+      "caption": "柔らかい若い女性の声。指揮官に丁寧に話す。控えめで温かい、自然な会話。",
+      "voice_reference": "default",
+      "voice_seconds": 14.956
+    },
+    {
+      "id": "ch04_023",
+      "speaker": "janus",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "如果门后面真的就是回家前的最后一道门……那等出去以后，一定要第一时间去向贾维斯报平安，然后把这本日记里标记后面的页数，慢慢讲给大家听。",
+        "jpn": "もしこの扉の向こうが、母港へ帰る最後の関門なら……出られたら一番にジャーヴィスちゃんへ無事を伝えて、それから日記のしおりより後ろのページを、みんなに聞かせてあげたいです。",
+        "eng": "If beyond this door really is the last step before going home... then once we get out, I want to tell Jervis we're safe first thing, and slowly read all the pages after the bookmark to everyone.",
+        "kor": "만약 이 문 너머가 정말 집으로 돌아가기 전 마지막 관문이라면…… 밖에 나가자마자 제일 먼저 저비스에게 무사하다고 알리고, 이 일기장에 꽂힌 책갈피 뒷부분 이야기를 모두에게 천천히 들려주고 싶어요."
+      },
+      "expression": "shy",
+      "voice": "ch04_023.ogg",
+      "voice_style": "shy",
+      "caption": "内気な若い女性の柔らかい声。照れて声を小さくし、少しためらいながら話す。叫ばない。",
+      "voice_reference": "default",
+      "voice_seconds": 18.122
+    },
+    {
+      "id": "ch04_024",
+      "speaker": "commander",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "前面那些页呢？",
+        "eng": "What about the pages before the bookmark?",
+        "jpn": "しおりより前のページはどうするんだ？",
+        "kor": "그 앞쪽 페이지들은 어쩌고?"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_025",
+      "speaker": "janus",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "欸？！前、前面那些当然不可以给别人看啦！……最多、最多等安全回到港区以后，悄悄只给指挥官看半页……呜！",
+        "jpn": "えっ！？ま、前のページは他の人には絶対だめですっ！……せいぜい、無事に母港へ帰れたら、こっそり指揮官にだけ半分くらい……うぅ！",
+        "eng": "Eh?! Th-those pages definitely can't be shown to anyone else! ...At most—at most, once we're safely back at port, I'll let only the Commander peek at half a page in secret... uuu!",
+        "kor": "엣?! 아, 앞쪽 페이지는 당연히 다른 사람들한테 보여 주면 안 되죠! ……기껏해야, 무사히 모항에 돌아간 뒤에 지휘관님한테만 몰래 반 페이지 정도만…… 우으!"
+      },
+      "expression": "shy",
+      "voice": "ch04_025.ogg",
+      "voice_style": "surprised",
+      "caption": "予想外の言葉に短く驚く若い女性。冒頭のえっを短く、その後は照れた小声。大声で叫ばない。",
+      "voice_reference": "default",
+      "voice_seconds": 15.84
+    },
+    {
+      "id": "ch04_026",
+      "speaker": "narrator",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "我忍不住轻笑了一声，原本紧绷到几乎凝固的战前空气也柔和了一分。我朝她伸出手，就像在第一章昏暗的壁龛前那样。",
+        "eng": "I couldn't help a quiet chuckle, softening the tense pre-battle air that had nearly frozen solid. I held out my hand to her, just as I had in front of that dim alcove back in Chapter 1.",
+        "jpn": "思わず小さく笑い声が漏れ、凍りつきそうだった戦闘前の張り詰めた空気もわずかに和らいだ。第一章の薄暗い壁龕の前でそうしたように、俺は彼女へ向けて手を差し出した。",
+        "kor": "나도 모르게 피식 웃음이 새어 나오자, 얼어붙을 듯 팽팽하던 전투 직전의 공기도 조금은 누그러졌다. 나는 제1장의 어스름한 벽감 앞에서 그랬던 것처럼 그녀에게 손을 내밀었다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_027",
+      "speaker": "commander",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "纯白的光辉从巨门后倾泻而出，照亮她微微扬起的脸。我握住她的手，轻声开口。",
+        "eng": "Pure white light poured from beyond the giant doors, illuminating her softly upturned face. I clasped her hand and spoke gently.",
+        "jpn": "巨扉の向こうから純白の光が溢れ出し、わずかに見上げる彼女の顔を照らし出す。俺はその手を握りしめ、静かに語りかけた。",
+        "kor": "거대한 문 너머에서 순백의 광휘가 쏟아져 나와 살짝 고개를 든 그녀의 얼굴을 비추었다. 나는 그녀의 손을 꼭 잡고 나지막이 입을 열었다."
+      },
+      "expression": "normal",
+      "choices": [
+        {
+          "zhs": "不论门后是谁，我们都一起面对，然后一起回家。",
+          "eng": "No matter who waits beyond this door, we'll face them together—and then go home together.",
+          "jpn": "扉の向こうに誰がいようと、二人で立ち向かって、そして一緒に帰ろう。",
+          "kor": "문 너머에 누가 있든 우리 둘이 함께 맞서고, 함께 집으로 돌아가자."
+        },
+        {
+          "zhs": "放心吧，准备万全的我们已经无所畏惧了。出发，雅努斯。",
+          "eng": "Don't worry. Prepared like this, we have nothing left to fear. Let's go, Janus.",
+          "jpn": "安心しろ。万全の俺たちに、もう恐れるものはない。行くぞ、ジェーナス。",
+          "kor": "걱정 마. 만반의 준비를 마친 우리에게 두려울 건 없어. 출발하자, 제너스."
+        }
+      ]
+    },
+    {
+      "id": "ch04_028",
+      "speaker": "janus",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "嗯！有指挥官握着我的手，雅努斯一点也不怕。我们进去吧！",
+        "jpn": "はい！指揮官が手を握っていてくれれば、ジェーナス、もう怖くありません。行きましょう！",
+        "eng": "Yes! As long as the Commander is holding my hand, Janus isn't afraid at all. Let's go inside!",
+        "kor": "네! 지휘관님이 제 손을 잡아 주시면, 제너스는 하나도 무섭지 않아요. 들어가요!"
+      },
+      "expression": "smile",
+      "voice": "ch04_028.ogg",
+      "voice_style": "gentle",
+      "caption": "柔らかい若い女性の声。指揮官に丁寧に話す。控えめで温かい、自然な会話。",
+      "voice_reference": "default",
+      "voice_seconds": 8.488
+    },
+    {
+      "id": "ch04_029",
+      "speaker": "narrator",
+      "scene": "glory_boss",
+      "text": {
+        "zhs": "腰间的深蓝怀表链随着脚步轻晃，发出一下清脆而温柔的铃响。我们肩并肩，迈步踏入了那片纯白无瑕的光海。",
+        "eng": "The deep blue pocket watch chain at her waist swayed with our steps, letting out a single crisp, gentle chime. Shoulder to shoulder, we stepped into that spotless sea of pure white light.",
+        "jpn": "腰元の深い青の懐中時計の鎖が歩調に合わせて揺れ、澄んで優しい鈴の音を一度だけ響かせた。肩を並べ、俺たちは一片の曇りもない純白の光海へと足を踏み入れた。",
+        "kor": "허리춤의 짙은 푸른빛 회중시계 사슬이 발걸음에 맞추어 가볍게 흔들리며 맑고 다정한 방울 소리를 한 번 울렸다. 우리는 어깨를 나란히 한 채, 티끌 하나 없는 순백의 빛의 바다 속으로 발을 내디뎠다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_030",
+      "speaker": "narrator",
+      "scene": "architect_hall",
+      "text": {
+        "zhs": "白光散去的刹那，脚下的石砖消失了，取而代之的是宛如镜面般倒映着星轨与几何线条的苍白平台。四周没有墙壁，只有无数缓慢旋转、精密到令人窒息的金色蓝图投影悬浮在虚空之中。",
+        "eng": "The instant the white light dispersed, the stone tiles beneath our feet vanished, replaced by a pale mirror-like platform reflecting star tracks and geometric lines. There were no walls around us—only countless slowly rotating golden blueprint projections, intricate to the point of suffocation, suspended in the void.",
+        "jpn": "白い光が晴れた瞬間、足元の石畳が消え去り、代わりに星軌と幾何学模様を映し出す鏡面のような蒼白い台座が広がっていた。周囲に壁はなく、息が詰まるほど精巧で無数の黄金の設計図の投影だけが、虚空にゆっくりと回転しながら浮かんでいた。",
+        "kor": "하얀 빛이 흩어지는 찰나, 발밑의 돌바닥은 사라지고 별의 궤적과 기하학 선이 거울처럼 비치는 창백한 단상이 펼쳐졌다. 사방에 벽은 없었고, 숨이 막힐 만큼 정교한 무수한 황금빛 청사진 투영만이 허공 속에서 천천히 회전하며 떠 있을 뿐이었다."
+      },
+      "effect": "flash",
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch04_031",
+      "speaker": "narrator",
+      "scene": "architect_hall",
+      "text": {
+        "zhs": "在平台尽头的光轮中央，一道高大而不可直视的身影正背对着我们。他周身流转着构成整座尖塔的规则纹路，仿佛每一块砖石、每一场战斗、每一次呼吸都在他的尺规之下。",
+        "eng": "At the center of a halo of light at the platform's far end, a tall figure too imposing to meet directly stood with his back turned to us. Around him flowed the very patterns of law that formed the entire Spire, as though every stone, every battle, and every breath fell under his compass and rule.",
+        "jpn": "台座の果てにある光輪の中央で、直視することすら憚られる長身の影が俺たちに背を向けて立っていた。その身には尖塔全体を構成する法則の紋様が流れ、まるで一塊の石も、一度の戦いも、一度の呼吸さえも彼の定規の下にあるかのようだった。",
+        "kor": "단상 끝의 빛고리 한가운데, 똑바로 바라보기조차 버거운 장신의 그림자가 우리에게 등을 돌린 채 서 있었다. 그의 온몸에는 첨탑 전체를 이루는 규칙의 문양이 흐르고 있었고, 마치 모든 돌과 모든 전투, 모든 숨결조차 그의 자와 콤파스 아래 놓여 있는 듯했다."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "opponent": "architect:idle"
+    },
+    {
+      "id": "ch04_032",
+      "speaker": "janus",
+      "scene": "architect_hall",
+      "text": {
+        "zhs": "这里……连风声都没有。那位就是……「建筑师」吗？光是站在这么远的地方，胸口就好像被什么压住一样……",
+        "jpn": "ここ……風の音さえしません。あの方が……「建築士」なんでしょうか？こんなに離れているのに、胸がぎゅっと押さえつけられるみたいです……。",
+        "eng": "There isn't... even the sound of wind here. Is that person... the Architect? Just standing this far away, my chest feels like something is crushing it...",
+        "kor": "여기는…… 바람 소리조차 들리지 않아요. 저분이…… '건축가'인 걸까요? 이렇게 멀리 서 있는데도, 가슴이 무언가에 짓눌리는 것 같아요……"
+      },
+      "expression": "worried",
+      "voice": "ch04_032.ogg",
+      "voice_style": "uneasy",
+      "caption": "不安そうな柔らかい若い女性の声。少し緊張してためらいながらも、丁寧に話す。",
+      "voice_reference": "default",
+      "voice_seconds": 15.836
+    },
+    {
+      "id": "ch04_033",
+      "speaker": "narrator",
+      "scene": "architect_hall",
+      "text": {
+        "zhs": "那道身影缓缓转过身来。没有怒意，也没有敌意，有的只是一种俯瞰草稿纸上两粒尘埃般的绝对冷静。",
+        "eng": "The figure slowly turned around. There was neither anger nor hostility in him—only the absolute detachment of someone looking down upon two specks of dust on a drafting sheet.",
+        "jpn": "その影がゆっくりと振り返った。怒りも敵意もない。あるのはただ、製図用紙の上の二粒の塵を見下ろすかのような、絶対的な冷静さだけだった。",
+        "kor": "그 그림자가 천천히 몸을 돌렸다. 노여움도 적의도 없었다. 그저 제도판 위의 먼지 두 톨을 내려다보는 듯한 절대적인 냉정함만이 서려 있었다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_034",
+      "speaker": "architect",
+      "scene": "architect_hall",
+      "text": {
+        "zhs": "停步吧，异乡的旅人。你们跨越了过度生长的林地、腐朽的巢穴，甚至击溃了三阶段的重构实验体。",
+        "eng": "Halt, travelers from another realm. You have crossed the Overgrowth, the decaying Hive, and even defeated the third-phase reconstructed Test Subject.",
+        "jpn": "歩みを止めよ、異郷の旅人よ。貴様らは過成長の林地と腐朽の巣を越え、第三段階の再構築を経た実験体すら撃破してみせた。",
+        "kor": "걸음을 멈춰라, 이방의 나그네들이여. 그대들은 과성장의 숲과 부패한 둥지를 건너고, 심지어 제3단계로 재구축된 실험체마저 쓰러뜨렸군."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_035",
+      "speaker": "architect",
+      "scene": "architect_hall",
+      "text": {
+        "zhs": "老实说，这份结果超出了我的预期。两个本不该出现在这枚坐标上的变量，竟走到了蓝图的最顶端。",
+        "eng": "Truthfully, that outcome exceeded my projections. Two variables that never belonged on these coordinates have reached the very apex of the blueprint.",
+        "jpn": "正直に言えば、この結果は私の予測を上回っている。この座標に存在するはずのなかった二つの変数が、設計図の最頂点にまで辿り着くとはな。",
+        "kor": "솔직히 말하자면, 이 결과는 내 예상을 벗어났다. 애초에 이 좌표에 존재해서는 안 될 두 변수가 청사진의 최상단까지 올라오다니."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_036",
+      "speaker": "commander",
+      "scene": "architect_hall",
+      "text": {
+        "zhs": "你就是这座尖塔的建筑师？既然你知道我们不属于这里，就把我们送回原本的海域。我们无意与你为敌，只是要回家。",
+        "eng": "So you're the Architect of this Spire? If you already know we don't belong here, send us back to our own sea. We have no wish to fight you—we just want to go home.",
+        "jpn": "お前がこの尖塔の建築士か？俺たちがここに属さないと知っているなら、元の海域へ返してくれ。戦うつもりはない、ただ帰りたいだけだ。",
+        "kor": "네가 이 첨탑의 건축가인가? 우리가 이곳 사람이 아니란 걸 이미 알고 있다면, 원래 있던 해역으로 돌려보내 줘. 너와 싸울 생각은 없어, 그저 집으로 돌아가고 싶을 뿐이야."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_037",
+      "speaker": "janus",
+      "scene": "architect_hall",
+      "text": {
+        "zhs": "是、是的！我们的同伴还在港区等着我们……请您告诉我们，怎样才能打开回去的门！",
+        "jpn": "は、はい！母港で仲間たちが待っているんです……どうか、元の場所へ帰る扉の開き方を教えてください！",
+        "eng": "Y-yes! Our friends are waiting for us back at port... Please, tell us how to open the door home!",
+        "kor": "마, 맞아요! 저희 동료들이 모항에서 기다리고 있단 말이에요…… 부디, 돌아가는 문을 여는 방법을 알려 주세요!"
+      },
+      "expression": "normal",
+      "voice": "ch04_037.ogg",
+      "voice_style": "battle",
+      "caption": "内気でも大切な指揮官を守ろうとする若い女性。緊張しながらも最後まで明瞭に、決意を込めて。",
+      "voice_reference": "default",
+      "voice_seconds": 11.842
+    },
+    {
+      "id": "ch04_038",
+      "speaker": "architect",
+      "scene": "architect_hall",
+      "text": {
+        "zhs": "回家？……你们似乎误解了这座塔存在的意义。",
+        "eng": "Go home? ...It seems you have misunderstood the purpose of this Spire's existence.",
+        "jpn": "帰るだと？……どうやら貴様らは、この塔が存在する意味を取り違えているようだな。",
+        "kor": "집으로 돌아간다? ……아무래도 그대들은 이 탑이 존재하는 의미를 오해하고 있는 모양이군."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_039",
+      "speaker": "architect",
+      "scene": "architect_hall",
+      "text": {
+        "zhs": "混沌毫无价值，唯有经过测算、筛选、一次次重塑的秩序才值得留存。既然浪潮把你们卷进了我的棋盘，你们就已是塔内的样本。",
+        "eng": "Chaos holds no value; only order that has been measured, sifted, and reshaped time and again deserves to endure. Since the tide swept you onto my board, you are already specimens within the Spire.",
+        "jpn": "混沌に価値はない。幾度もの計測と選別、再構築を経た秩序のみが残るに値する。波が貴様らを私の盤面へと巻き込んだ以上、貴様らはすでに塔内の標本なのだ。",
+        "kor": "혼돈에는 가치가 없다. 오직 헤아리고 걸러내며 거듭 재구축된 질서만이 남을 자격이 있지. 파도가 그대들을 내 반상 위로 끌어올린 이상, 그대들은 이미 탑 안의 표본이다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_040",
+      "speaker": "architect",
+      "scene": "architect_hall",
+      "text": {
+        "zhs": "外来的噪声，要么在攀登中被淘汰，要么……证明自己拥有改写蓝图的资格。没有第三条路。",
+        "eng": "Outside noise is either culled during the climb, or... proves it holds the right to rewrite the blueprint. There is no third path.",
+        "jpn": "外部の雑音は、登攀の中で淘汰されるか、さもなければ……設計図を書き換える資格があることを証明するか。第三の道など存在しない。",
+        "kor": "외부의 잡음은 오르는 과정에서 도태되거나, 아니면…… 청사진을 고쳐 쓸 자격이 있음을 증명하거나. 세 번째 길은 없다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_041",
+      "speaker": "commander",
+      "scene": "architect_hall",
+      "text": {
+        "zhs": "换句话说，想离开这里，就只能先打败你？",
+        "eng": "In other words, if we want to leave this place, our only choice is to defeat you first?",
+        "jpn": "言い換えれば、ここから出たければ、まずはお前を倒すしかないということか？",
+        "kor": "다르게 말하면, 이곳을 나가려면 먼저 너를 쓰러뜨리는 수밖에 없다는 거군?"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_042",
+      "speaker": "architect",
+      "scene": "architect_hall",
+      "text": {
+        "zhs": "准确地说，是让我亲眼看看，两个在误差中勉强走到终点的个体，究竟凭什么妄图推翻整座尖塔的法则。",
+        "eng": "More precisely, let me witness with my own eyes what two entities who stumbled to the end through sheer margin of error think gives them the right to overturn the laws of the entire Spire.",
+        "jpn": "正確に言えば、誤差の果てに辛うじて終点へ辿り着いた二つの個体が、一体何を根拠に尖塔の法則を覆そうというのか――この目で確かめさせてもらうということだ。",
+        "kor": "정확히 말하자면, 오차 속에서 간신히 종점까지 기어 올라온 두 개체가 대체 무엇을 믿고 첨탑 전체의 법칙을 뒤엎으려 드는지 내 두 눈으로 직접 확인하겠다는 뜻이다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_043",
+      "speaker": "narrator",
+      "scene": "architect_hall",
+      "text": {
+        "zhs": "建筑师轻轻抬起右手。悬浮在虚空中的所有金色蓝图骤然定格，化作千万道冰冷森严的几何锁链，朝我们的脚下合拢而来！",
+        "eng": "The Architect raised his right hand lightly. Every golden blueprint suspended in the void froze at once, morphing into ten thousand cold, merciless chains of geometry that converged toward our feet!",
+        "jpn": "建築士が右手を軽く持ち上げた。虚空に浮かんでいたすべての黄金の設計図が瞬時に静止し、幾千万もの冷酷で厳粛な幾何学の鎖と化して俺たちの足元へと迫り来る！",
+        "kor": "건축가가 오른손을 가볍게 들어 올렸다. 허공에 떠 있던 모든 황금빛 청사진이 일순간 정지하더니, 수천만 가닥의 차갑고 엄혹한 기하학 사슬로 변해 우리 발밑으로 죄어들어 왔다!"
+      },
+      "effect": "shake",
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_044",
+      "speaker": "janus",
+      "scene": "architect_hall",
+      "text": {
+        "zhs": "呀……！地面在亮起来——指挥官，小心！",
+        "jpn": "ひゃっ……！足元が光って――指揮官、危ないです！",
+        "eng": "Eek...! The floor is lighting up—Commander, watch out!",
+        "kor": "꺄악……! 바닥이 빛나고 있어요――지휘관님, 위험해요!"
+      },
+      "expression": "surprised",
+      "voice": "ch04_044.ogg",
+      "voice_style": "startled",
+      "caption": "突然の出来事にびくっとする若い女性。冒頭のひゃあっは一瞬高く跳ね、その後は急いで話す。",
+      "voice_reference": "default",
+      "voice_seconds": 6.248
+    },
+    {
+      "id": "ch04_045",
+      "speaker": "commander",
+      "scene": "architect_hall",
+      "text": {
+        "zhs": "看来谈判到此为止了。雅努斯，全员战斗配置！",
+        "eng": "Looks like negotiations are over. Janus—all hands, battle stations!",
+        "jpn": "どうやら交渉はここまでらしいな。ジェーナス、総員戦闘配置だ！",
+        "kor": "아무래도 협상은 여기까지인 모양이네. 제너스, 전원 전투 배치!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_046",
+      "speaker": "janus",
+      "scene": "architect_hall",
+      "text": {
+        "zhs": "明白！既然这是回家前的最后一道高墙……雅努斯，绝对不会逃跑！",
+        "jpn": "はいっ！ここが帰るための最後の壁なら……ジェーナス、絶対に逃げません！",
+        "eng": "Understood! If this is the final wall before we go home... Janus will never run away!",
+        "kor": "알겠어요! 여기가 집으로 돌아가기 전 마지막 높은 벽이라면…… 제너스, 절대 도망치지 않을 거예요!"
+      },
+      "expression": "normal",
+      "voice": "ch04_046.ogg",
+      "voice_style": "battle",
+      "caption": "内気でも大切な指揮官を守ろうとする若い女性。緊張しながらも最後まで明瞭に、決意を込めて。",
+      "voice_reference": "default",
+      "voice_seconds": 8.011
+    },
+    {
+      "id": "ch04_047",
+      "speaker": "narrator",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "战斗在瞬息间打响。我们使出了在尖塔三层磨合得滚瓜烂熟的开局阵型——烟幕掩护、贴纸铺垫、日记蓄力，行云流水，滴水不漏。",
+        "eng": "Battle erupted in a heartbeat. We opened with the formation we had drilled to perfection across the Spire's third floor—smoke screen cover, stickers set, diary charged—flowing smoothly without a single seam.",
+        "jpn": "戦いは瞬く間に始まった。俺たちは尖塔の第三層で練り上げた開幕の陣形――煙幕による援護、シールの布石、日誌の蓄力を、淀みなく完璧に繰り出した。",
+        "kor": "전투는 순식간에 막이 올랐다. 우리는 제3층에서 닳도록 손발을 맞춰 온 개막 진형――연막 엄호, 스티커 포석, 일기장 축력을 물 흐르듯 빈틈없이 펼쳐 보였다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_048",
+      "speaker": "janus",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "「猫猫聚集」！先把「黑猫之印」叠上去！",
+        "jpn": "「にゃんこ大集合」です！先に「黒猫の印」を重ねます！",
+        "eng": "Kitty Gathering! Let's stack Black Cat Seal on him first!",
+        "kor": "'고양이 집회'! 먼저 '검은 고양이의 인장'부터 쌓아 올릴게요!"
+      },
+      "effect": "attack",
+      "props": [
+        "CatCatGathering"
+      ],
+      "expression": "normal",
+      "voice": "ch04_048.ogg",
+      "voice_style": "battle",
+      "caption": "内気でも大切な指揮官を守ろうとする若い女性。緊張しながらも最後まで明瞭に、決意を込めて。",
+      "voice_reference": "default",
+      "voice_seconds": 5.377
+    },
+    {
+      "id": "ch04_049",
+      "speaker": "narrator",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "数道灵巧的贴纸流光呼啸着撞向建筑师身前。可就在触及那层淡金色几何光幕的一瞬间，那些本该附着在敌人身上的黑色印记，竟如同被橡皮抹去的铅笔痕一般，凭空化作零散的数字消散了！",
+        "eng": "Swift streams of sticker light whistled straight toward the Architect. Yet the instant they touched that pale golden geometric veil, the dark marks meant to cling to the foe dissolved into scattered digits and vanished into thin air, like pencil strokes wiped clean by an eraser!",
+        "jpn": "軽やかなシールの流光が風を切って建築士の目前へと突き進む。だが淡い金色の幾何学光幕に触れた瞬間、本来なら敵に刻まれるはずの黒い印は、消しゴムで払われた鉛筆の跡のように、虚空でバラバラの数字へと変わって霧散してしまった！",
+        "kor": "날렵한 스티커 유광들이 바람을 가르며 건축가 앞으로 쇄도했다. 하지만 옅은 금빛 기하학 광막에 닿는 찰나, 적의 몸에 새겨졌어야 할 검은 인장들은 지우개로 지운 연필 자국처럼 허공에서 흩어진 숫자로 변해 감쪽같이 사라져 버렸다!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_050",
+      "speaker": "janus",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "欸……？！印记……全部被消掉了？！怎么会这样……！",
+        "jpn": "えっ……！？印が……全部消されてしまいました！？そんな……！",
+        "eng": "Eh...?! Every mark... was erased?! How could that happen...!",
+        "kor": "엣……?! 인장이…… 전부 지워졌어요?! 어떻게 이런 일이……!"
+      },
+      "expression": "surprised",
+      "voice": "ch04_050.ogg",
+      "voice_style": "surprised",
+      "caption": "予想外の言葉に短く驚く若い女性。冒頭のえっを短く、その後は照れた小声。大声で叫ばない。",
+      "voice_reference": "default",
+      "voice_seconds": 6.869
+    },
+    {
+      "id": "ch04_051",
+      "speaker": "architect",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "拙劣的标记。在我的构图里，未被允许的负面变量无法成立。",
+        "eng": "Clumsy markings. Within my composition, unpermitted negative variables cannot take hold.",
+        "jpn": "拙い印だ。私の構図において、許可されざる負の変数は成立し得ない。",
+        "kor": "조잡한 표식이군. 내 구도 안에서는 허가되지 않은 부정적 변수가 성립할 수 없다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_052",
+      "speaker": "commander",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "常规减益不起效！改用「温浪」和「苍蓝十字星」强行打穿屏障，别停下节奏！",
+        "eng": "Standard debuffs won't stick! Switch to Warm Waves and Azure Cross Star and brute-force that barrier—don't break our rhythm!",
+        "jpn": "通常のデバフが通じない！『温かな波』と『蒼き十字星』で強引に障壁をぶち抜け、リズムを崩すな！",
+        "kor": "일반적인 약화 효과가 통하지 않아! '따뜻한 물결'이랑 '푸른 십자성'으로 전환해서 장벽을 정면으로 뚫어 버려, 템포 늦추지 마!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_053",
+      "speaker": "janus",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "是！请接招——！",
+        "jpn": "はいっ！これで――！",
+        "eng": "Yes! Take this—!",
+        "kor": "네! 이걸 받아 주세요――!"
+      },
+      "effect": "attack",
+      "expression": "normal",
+      "voice": "ch04_053.ogg",
+      "voice_style": "battle",
+      "caption": "内気でも大切な指揮官を守ろうとする若い女性。緊張しながらも最後まで明瞭に、決意を込めて。",
+      "voice_reference": "default",
+      "voice_seconds": 2.196
+    },
+    {
+      "id": "ch04_054",
+      "speaker": "narrator",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "接连不断的湛蓝光弹与剑气密集轰击在光幕上，炸开一团团耀眼的火花。然而硝烟还未落定，那面薄如蝉翼的几何光幕连一丝涟漪都没有泛起。",
+        "eng": "Salvo after salvo of deep azure bolts and blade arcs hammered into the light veil, bursting into dazzling clusters of sparks. Yet before the smoke could even settle, that gossamer-thin geometric barrier hadn't stirred by a single ripple.",
+        "jpn": "立て続けの蒼い光弾と剣気が光幕へ集中砲火を浴びせ、眩い火花を散らす。しかし硝煙が落ちきる前から、蝉の羽のように薄いその幾何学光幕には、さざ波一つ立っていなかった。",
+        "kor": "잇따른 짙은 푸른빛 광탄과 검기가 광막 위로 빗발치듯 쏟아지며 눈부신 불꽃을 터뜨렸다. 그러나 포연이 채 가라앉기도 전에, 매미 날개처럼 얇아 보이던 기하학 광막에는 잔물결 하나 일지 않았다."
+      },
+      "effect": "flash",
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_055",
+      "speaker": "janus",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "一点伤痕都没有……？刚刚击败实验体的火力，在这里竟然连划痕都留不下……",
+        "jpn": "傷一つ、ついていません……？さっき実験体を倒した火力なのに、かすり傷さえ……。",
+        "eng": "Not even a scratch...? The firepower that just defeated the Test Subject didn't leave so much as a mark here...",
+        "kor": "상처 하나 안 났어요……? 방금 실험체를 쓰러뜨린 화력인데도, 여기서는 생채기조차 못 내다니……"
+      },
+      "expression": "worried",
+      "voice": "ch04_055.ogg",
+      "voice_style": "uneasy",
+      "caption": "不安そうな柔らかい若い女性の声。少し緊張してためらいながらも、丁寧に話す。",
+      "voice_reference": "default",
+      "voice_seconds": 9.374
+    },
+    {
+      "id": "ch04_056",
+      "speaker": "architect",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "第一轮观测结束。节奏尚可，威力……不堪一击。轮到我了。",
+        "eng": "First observation cycle complete. Adequate rhythm; output... utterly beneath notice. Now it is my turn.",
+        "jpn": "第一段階の観測を終了する。リズムは悪くないが、威力は……取るに足らぬな。次は私の番だ。",
+        "kor": "제1차 관측을 마친다. 호흡은 나쁘지 않으나, 위력은…… 일고의 가치도 없군. 이제 내 차례다."
+      },
+      "expression": "normal",
+      "props": []
+    },
+    {
+      "id": "ch04_057",
+      "speaker": "narrator",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "建筑师甚至没有迈出一步，只是虚空向下一压。难以言喻的沉重重力瞬间降临，雅努斯周身刚刚升起的「烟雾」被一股无形的风墙生生拍散！",
+        "eng": "The Architect didn't even take a single step—he merely pressed downward upon empty space. An indescribable crushing gravity descended in an instant, and an unseen wall of wind slammed the Smoke rising around Janus flat into nothing!",
+        "jpn": "建築士は一歩すら踏み出さず、ただ虚空を下方へと押し下げただけだった。言葉にできぬほどの重圧が一瞬にして降り注ぎ、ジェーナスの周囲に立ち上ったばかりの「煙幕」が見えない風の壁に叩き潰されてかき消えた！",
+        "kor": "건축가는 단 한 걸음도 내딛지 않은 채 그저 허공을 아래로 지그시 눌렀을 뿐이었다. 말로 형용할 수 없는 육중한 중력이 순식간에 쏟아져 내리며, 제너스 주위에 막 피어오르던 '연막'이 보이지 않는 바람 벽에 그대로 짓눌려 흩어져 버렸다!"
+      },
+      "effect": "shake",
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_058",
+      "speaker": "narrator",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "紧接着，三道细如发丝却炽烈刺目的白金光束从蓝图折角迸发，撕裂空气，直指立足未稳的雅努斯！",
+        "eng": "Immediately after, three platinum beams—thin as hair yet searingly bright—erupted from the folds of his blueprints, slicing through the air straight toward an off-balance Janus!",
+        "jpn": "直後、設計図の折り目から髪の毛ほどに細くも熾烈に輝く三筋の白金の光線が放たれ、空気を引き裂いて体勢を崩したジェーナスへ一直線に迫った！",
+        "kor": "곧이어 머리카락처럼 가늘지만 눈이 시릴 만큼 맹렬한 세 줄기 백금빛 광선이 청사진의 모서리에서 터져 나와, 허공을 가르며 중심을 잃은 제너스를 향해 곧장 날아들었다!"
+      },
+      "effect": "flash",
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_059",
+      "speaker": "janus",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "呀啊——！身、身体动不了……！",
+        "jpn": "ひゃあっ――！か、体が動かなくて……！",
+        "eng": "Kyaa—! M-my body won't move...!",
+        "kor": "꺄악――! 모, 몸이 움직이질 않아요……!"
+      },
+      "effect": "shake",
+      "expression": "surprised",
+      "voice": "ch04_059.ogg",
+      "voice_style": "startled",
+      "caption": "突然の出来事にびくっとする若い女性。冒頭のひゃあっは一瞬高く跳ね、その後は急いで話す。",
+      "voice_reference": "default",
+      "voice_seconds": 3.748
+    },
+    {
+      "id": "ch04_060",
+      "speaker": "narrator",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "根本来不及思考。我一把攥住剩余的防御卡牌横身挡在她身前，格挡护盾在光束命中的零点一秒内发出一声刺耳的悲鸣，寸寸炸裂！",
+        "eng": "There was no time to think. I clutched the remaining defense cards and threw myself in front of her; within a tenth of a second of impact, our Block shield let out a shrill shriek and shattered inch by inch!",
+        "jpn": "考える暇などなかった。俺は残っていた防御カードを握りしめ、彼女の盾となるべく身を躍らせた。光線が命中してコンマ一秒も経たぬうちに、防御の障壁は耳を劈く悲鳴を上げて寸断され砕け散った！",
+        "kor": "생각할 겨를조차 없었다. 나는 남은 방어 카드를 움켜쥐고 그녀 앞으로 몸을 던져 막아섰지만, 광선이 닿은 지 0.1초도 안 되어 방어 보호막은 귀를 찢는 비명을 지르며 산산조각이 나 버렸다!"
+      },
+      "effect": "shake",
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_061",
+      "speaker": "narrator",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "滚烫的冲击波把我狠狠掀飞出去，后背重重撞在冷硬的光柱底座上。胸口一阵发闷，腰间的怀表链擦过石面，发出一下急促而令人揪心的“叮铃”声。",
+        "eng": "A scalding shockwave hurled me violently backward, slamming my spine against the cold base of a pillar of light. A dull ache gripped my chest, and the pocket watch chain at my waist scraped across the stone with a sharp, heart-wrenching chime.",
+        "jpn": "灼熱の衝撃波が俺を激しく吹き飛ばし、冷たく硬い光の柱の台座に背中を叩きつけた。胸の奥が苦しく締めつけられ、腰の懐中時計の鎖が石面を擦って、切迫した胸の張り裂けそうな「チリン」という音を立てた。",
+        "kor": "뜨거운 충격파가 나를 세차게 내동댕이쳤고, 등허리가 차갑고 단단한 빛기둥 받침대에 무겁게 부딪혔다. 가슴 한가운데가 묵직하게 죄어 오며, 허리춤의 회중시계 사슬이 돌바닥을 스쳐 애타고 급박한 '딸랑' 소리를 냈다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_062",
+      "speaker": "janus",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "指挥官——！！您没事吧？！不要紧吗？！",
+        "jpn": "指揮官――！！大丈夫ですか！？おけがは……っ！？",
+        "eng": "Commander—!! Are you all right?! Are you hurt?!",
+        "kor": "지휘관님――!! 괜찮으세요?! 다치신 데는 없나요?!"
+      },
+      "expression": "worried",
+      "voice": "ch04_062.ogg",
+      "voice_style": "startled",
+      "caption": "突然の出来事にびくっとする若い女性。冒頭のひゃあっは一瞬高く跳ね、その後は急いで話す。",
+      "voice_reference": "default",
+      "voice_seconds": 4.247
+    },
+    {
+      "id": "ch04_063",
+      "speaker": "narrator",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "雅努斯跌跌撞撞扑到我身边，双手发着抖想去扶我的肩膀，却又怕碰疼我的伤口，悬在半空不知所措。",
+        "eng": "Janus stumbled forward and threw herself beside me, her trembling hands reaching to support my shoulders—yet terrified of hurting my wounds, they hovered helplessly in midair.",
+        "jpn": "ジェーナスがよろめきながら俺のもとへ駆け寄り、震える両手で肩を支えようとしては、傷に触れるのを恐れて宙で迷うように手を止めた。",
+        "kor": "제너스가 비틀거리며 내 곁으로 달려와 떨리는 두 손으로 내 어깨를 부축하려 했지만, 혹시 상처를 건드릴까 겁이 나 허공에서 어쩔 줄 모른 채 멈칫거렸다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_064",
+      "speaker": "commander",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "咳……没事，撑得住。只是这家伙的攻击，比三层任何敌人都重得多……",
+        "eng": "Cough... I'm fine, I can still stand. It's just—this guy's attacks hit way harder than anything on the third floor...",
+        "jpn": "ゴホッ……大丈夫だ、まだ動ける。ただ、こいつの一撃は第三層のどんな敵よりも桁違いに重いな……",
+        "kor": "콜록…… 괜찮아, 버틸 만해. 다만 이 녀석 공격, 3층에 있던 어떤 적보다도 훨씬 묵직하네……"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_065",
+      "speaker": "narrator",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "刚才为了护住我，她贴身带着的《归航日记》也从卡袋里滑落出来，摊开在冰冷的地面上。风卷过纸页，哗啦啦翻过一页又一页的路线、小猫涂鸦和字迹。",
+        "eng": "When she had moved to shield me moments ago, the Homeward Diary kept close to her chest had slipped from her card pouch and fallen open onto the cold floor. A draft swept across its pages, fluttering past route after route, little cat doodles, and lines of handwriting.",
+        "jpn": "さきほど俺をかばおうとした拍子に、彼女が肌身離さず持っていた『帰航日誌』もカード袋から滑り落ち、冷たい床に開かれていた。風がページを捲り、何枚もの航路や子猫の落書き、文字の跡がぱらぱらと音を立てて過ぎていく。",
+        "kor": "아까 나를 감싸려다 품에 지니고 있던 《귀항 일기》까지 카드 주머니에서 미끄러져 차가운 바닥 위로 펼쳐져 있었다. 바람이 종이를 스치자 팔랑거리는 소리 속에 수많은 경로와 고양이 낙서, 손글씨들이 연달아 넘어갔다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_066",
+      "speaker": "janus",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "呜……怎么会这么强……牌也打不动，烟雾也挡不住，连指挥官都为了雅努斯受伤了……",
+        "jpn": "うぅ……どうしてこんなに強いんですか……カードも効かないし、煙幕も消されて、指揮官までジェーナスをかばって傷ついてしまって……。",
+        "eng": "Uuu... How can he be this strong... Our cards won't work, our Smoke can't hold him back, and now even the Commander got hurt because of Janus...",
+        "kor": "우으…… 어떻게 이렇게까지 강할 수가 있죠…… 카드도 안 통하고, 연막으로도 못 막고, 지휘관님까지 제너스 때문에 다치셨는데……"
+      },
+      "expression": "worried",
+      "voice": "ch04_066.ogg",
+      "voice_style": "teary",
+      "caption": "涙ぐんで少し震える若い女性の柔らかい声。心細さと申し訳なさで小さく詰まりながら話す。",
+      "voice_reference": "default",
+      "voice_seconds": 14.379
+    },
+    {
+      "id": "ch04_067",
+      "speaker": "janus",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "明明刚才还以为准备万全了……明明以为只要跨过那扇门，就能一起回港区了……果然，靠雅努斯的话，还是什么都做不到吗……",
+        "jpn": "さっきまで準備万端だと思っていたのに……この扉を越えれば母港へ帰れると思っていたのに……やっぱりジェーナスじゃ、なにもできないんでしょうか……。",
+        "eng": "Just a moment ago I thought we were completely ready... I thought as long as we stepped through that door, we could go back to port together... In the end, someone like Janus really can't do anything on her own, can she...",
+        "kor": "방금 전까지만 해도 만반의 준비가 됐다고 생각했는데…… 저 문만 넘어가면 함께 모항으로 돌아갈 수 있을 줄 알았는데…… 역시 제너스 같은 건, 아무것도 해낼 수 없는 걸까요……"
+      },
+      "expression": "worried",
+      "voice": "ch04_067.ogg",
+      "voice_style": "teary",
+      "caption": "涙ぐんで少し震える若い女性の柔らかい声。心細さと申し訳なさで小さく詰まりながら話す。",
+      "voice_reference": "default",
+      "voice_seconds": 15.33
+    },
+    {
+      "id": "ch04_068",
+      "speaker": "architect",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "答案已经很清楚了。你们的勇气、记忆、还有散落在脚边的那些纸页，在绝对的结构面前毫无重量。",
+        "eng": "The answer is already plain. Your courage, your memories, and those pages scattered at your feet carry zero weight before absolute structure.",
+        "jpn": "答えはすでに出ている。貴様らの勇気も、記憶も、足元に散らばるその紙片も、絶対的な構造の前では何の重みも持たぬ。",
+        "kor": "답은 이미 분명하다. 그대들의 용기도, 기억도, 발치에 나뒹구는 저 종잇장들도 절대적인 구조 앞에서는 티끌만 한 무게조차 없다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_069",
+      "speaker": "architect",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "放弃无谓的反抗吧。你们无法触及塔顶的法则——接受重置，回到原点。",
+        "eng": "Abandon this futile resistance. You cannot touch the laws of the Spire's summit—accept the reset, and return to the beginning.",
+        "jpn": "無意味な抵抗はやめることだ。貴様らは頂の法則に触れることすらできぬ――初期化を受け入れ、原点へと戻れ。",
+        "kor": "부질없는 저항은 그만두어라. 그대들은 정상의 법칙에 닿을 수조차 없다――초기화를 받아들이고, 원점으로 돌아가라."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_070",
+      "speaker": "narrator",
+      "scene": "architect_battle_despair",
+      "text": {
+        "zhs": "冰冷的几何光阵再次在半空缓缓聚拢，威压大得几乎要将整座殿堂的空气抽空。雅努斯紧紧护在我身前，肩膀却抑制不住地剧烈发抖。",
+        "eng": "Cold geometric light arrays began gathering once more in midair, their oppressive weight nearly draining every breath of air from the hall. Janus stood tightly in front of me to shield me, though her shoulders trembled uncontrollably.",
+        "jpn": "冷たい幾何学光陣が再び宙に集束を始め、その威圧感は殿堂の空気をすべて吸い尽くさんばかりだった。ジェーナスは俺を庇うように前に立ちはだかったが、その肩は抑えきれないほど激しく震えていた。",
+        "kor": "차가운 기하학 빛의 진이 다시 허공에 서서히 모여들며, 전당 안의 공기를 모조리 빨아들일 듯한 위압감을 내뿜었다. 제너스는 내 앞을 굳게 가로막고 섰지만, 그녀의 어깨는 주체할 수 없을 만큼 세차게 떨리고 있었다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_071",
+      "speaker": "narrator",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "看着半空压下来的冰冷光阵，又看着怀里发抖却仍死死挡在我面前的雅努斯，我深吸一口气，用手撑住石柱，一寸一寸重新站了起来。",
+        "eng": "Looking at the freezing array bearing down from above, and at Janus trembling in my shadow yet refusing to yield an inch before me, I drew a deep breath, braced my hand against the stone pillar, and pushed myself back upright inch by inch.",
+        "jpn": "宙から迫る冷たい光陣を見上げ、そして震えながらも必死に俺の前を守り続けるジェーナスを見つめ、俺は深く息を吸い込んで石柱に手をつき、一寸ずつ体を起こして再び立ち上がった。",
+        "kor": "허공에서 내려누르는 차가운 빛의 진과, 온몸을 떨면서도 끝내 내 앞을 비키지 않고 막아선 제너스를 바라보며 나는 깊이 숨을 들이마셨다. 돌기둥을 짚은 채 한 치씩 힘을 주며 다시 몸을 일으켜 세웠다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_072",
+      "speaker": "commander",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "毫无重量？……建筑师，你大概从来没翻开过一页真正属于别人的日记。",
+        "eng": "Zero weight? ...Architect, I doubt you've ever opened a single page of someone else's real diary.",
+        "jpn": "何の重みもない、だと？……建築士、お前はきっと誰かの本当の言葉が綴られた日記など、一ページも開いたことがないのだろうな。",
+        "kor": "무게가 없다고? ……건축가, 넌 아마 누군가의 진심이 담긴 일기장 따윈 단 한 페이지도 펼쳐 본 적이 없겠지."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_073",
+      "speaker": "narrator",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "我弯下腰，替雅努斯捡起脚边摊开的那本《归航日记》。纸页恰好停在夹着猫猫书签的地方——前面是第一章写下的“两个人都平安”，后面是营火旁的茶会，和玻璃花廊里听见的海声。",
+        "eng": "I stooped down and picked up the Homeward Diary lying open beside Janus's feet. Its pages happened to fall right at the cat bookmark—before it was the line from Chapter 1, \"we're both safe,\" and after it were the campfire tea party and the sound of the sea heard in the Glass Arbor.",
+        "jpn": "俺は腰をかがめ、ジェーナスの足元に開かれていた『帰航日誌』を拾い上げた。ページはちょうど猫のしおりが挟まれた箇所で止まっていた――その前には第一章に記された「二人とも無事」、その後ろには焚き火のそばのお茶会と、ガラスの回廊で聞いた海の音が綴られていた。",
+        "kor": "나는 허리를 굽혀 제너스 발치에 펼쳐져 있던 《귀항 일기》를 집어 들었다. 책장은 마침 고양이 책갈피가 꽂힌 부분에 멈춰 있었다――앞장에는 제1장에 적었던 '두 사람 모두 무사함'이, 뒷장에는 모닥불 곁의 다과회와 유리 회랑에서 들었던 바다 소리가 남아 있었다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_074",
+      "speaker": "commander",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "我把日记本放回雅努斯微微颤抖的掌心，手掌稳稳覆在她的手背上，目光迎向高悬在光轮中的建筑师。",
+        "eng": "I placed the diary back into Janus's faintly trembling palms, covered the back of her hand steadily with mine, and raised my gaze to meet the Architect hovering inside his halo of light.",
+        "jpn": "俺は微かに震えるジェーナスの手のひらへ日誌を戻し、その手の甲に自分の手をしっかりと重ねて、光輪の中に浮かぶ建築士へと視線を向けた。",
+        "kor": "나는 가늘게 떨리는 제너스의 손바닥 위에 일기장을 돌려놓고, 그녀의 손등 위로 내 손바닥을 든든히 포갠 채 빛고리 속에 떠 있는 건축가를 똑바로 올려다보았다."
+      },
+      "expression": "normal",
+      "choices": [
+        {
+          "zhs": "你算得清整座塔的砖石，却算不到我们走到这里花了多少勇气。雅努斯，再相信我一次！",
+          "eng": "You can calculate every stone in this Spire, yet you could never calculate how much courage it took us to reach this place. Janus—believe in me one more time!",
+          "jpn": "お前はこの塔の石の一つ一つを計算できても、俺たちがここまで辿り着くのにどれほどの勇気を注いだかは測れない。ジェーナス、もう一度だけ俺を信じてくれ！",
+          "kor": "네가 이 탑의 돌 하나하나를 다 계산해 낼 순 있어도, 우리가 여기까지 걸어오는 데 쏟은 용기만큼은 계산할 수 없어. 제너스, 한 번만 더 나를 믿어 줘!"
+        },
+        {
+          "zhs": "这本日记里记的不是“误差”，是我们绝不会输给任何规则的证明。站起来，雅努斯！",
+          "eng": "What's written in this diary isn't an \"error\"—it's proof we will never bow to any rule. Stand up, Janus!",
+          "jpn": "この日誌に記されているのは「誤差」などではない、俺たちがどんな法則にも決して屈しないという証明だ。立て、ジェーナス！",
+          "kor": "이 일기장에 적힌 건 '오차' 따위가 아니야. 우리가 어떤 규칙에도 절대 굴복하지 않는다는 증거지. 일어서자, 제너스!"
+        }
+      ]
+    },
+    {
+      "id": "ch04_075",
+      "speaker": "janus",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "……指挥官的手，还是这么稳、这么暖和……",
+        "jpn": "……指揮官の手、やっぱりすごくしっかりしていて、温かいです……。",
+        "eng": "...The Commander's hand is still so steady... and so warm...",
+        "kor": "……지휘관님 손은, 역시 이렇게 든든하고 따뜻하네요……"
+      },
+      "expression": "surprised",
+      "voice": "ch04_075.ogg",
+      "voice_style": "shy",
+      "caption": "内気な若い女性の柔らかい声。照れて声を小さくし、少しためらいながら話す。叫ばない。",
+      "voice_reference": "default",
+      "voice_seconds": 7.051
+    },
+    {
+      "id": "ch04_076",
+      "speaker": "narrator",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "就在两只手重迭的刹那，奇妙的变化发生了——我们手腕上那两枚一深一浅的「碧波玻璃」手绳，竟同时泛起了一圈清澈而灼热的海蓝色微光！",
+        "eng": "At the exact instant our hands overlapped, a wondrous change took place—the two Sea Glass bracelets on our wrists, one deep and one pale, simultaneously bloomed with a clear, incandescent sea-blue glow!",
+        "jpn": "二つの手が重なったその瞬間、不思議な変化が起きた――俺たちの手首にある、濃淡一対の「シーグラス」のブレスレットが、同時に澄みきった灼熱の海青色の微光を放ち始めたのだ！",
+        "kor": "두 손이 맞닿아 포개지는 찰나, 기이한 변화가 일어났다――우리 손목에 감긴 짙고 옅은 한 쌍의 '바다 유리' 팔찌에서 동시에 맑고도 뜨거운 바닷빛 푸른 미광이 피어오른 것이다!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_077",
+      "speaker": "narrator",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "那光顺着掌心流入翻开的日记本。原本沾了灰尘的纸页无风自动，一页接着一页飞快翻动起来，每一页上记录的战斗、笑容、约定和心跳，全都化作点点星光腾空而起！",
+        "eng": "That radiance flowed down our palms into the open diary. Dust-stained pages began turning swiftly on their own without a breath of wind, and every battle, smile, promise, and heartbeat recorded on each page soared skyward as specks of starlight!",
+        "jpn": "その光は掌を伝って開かれた日誌へと流れ込む。埃を被ったページが風もないのに自ら激しく捲れ上がり、各ページに記された戦いも、笑顔も、約束も、鼓動も、すべてが星々の光となって宙へと舞い上がった！",
+        "kor": "그 빛이 손바닥을 타고 펼쳐진 일기장 속으로 스며들었다. 먼지가 묻었던 책장들이 바람도 없이 스스로 빠르게 넘어가더니, 한 장 한 장에 새겨진 전투와 미소, 약속과 심장 박동이 모두 별빛이 되어 허공으로 날아올랐다!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_078",
+      "speaker": "janus",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "……建筑师先生说错了！",
+        "jpn": "……建築士さんの言うことは、間違っていますっ！",
+        "eng": "...Mr. Architect, what you said is wrong!",
+        "kor": "……건축가님이 하신 말씀은, 틀렸어요!"
+      },
+      "expression": "normal",
+      "voice": "ch04_078.ogg",
+      "voice_style": "climax",
+      "caption": "恐れを乗り越えて指揮官と並び立つ若い女性。澄んだ声に強い決意と希望を込めて、はっきりと。",
+      "voice_reference": "default",
+      "voice_seconds": 3.836
+    },
+    {
+      "id": "ch04_079",
+      "speaker": "narrator",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "她的肩膀不再发抖。原本总是低垂躲避目光的女孩，第一次直直抬起头，迎着神明般冰冷的威压，清亮的声音响彻了整座纯白殿堂！",
+        "eng": "Her shoulders stopped trembling. The girl who had always kept her head lowered, shying away from every gaze, lifted her chin straight up for the very first time to meet that godlike, icy pressure—and her clear voice rang out across the entire white hall!",
+        "jpn": "彼女の肩から震えが消えた。いつも俯いて視線を逸らしていた少女が、初めて真っ直ぐに顔を上げ、神のごとき冷たい威圧を正面から見据えた――その澄みきった声が、純白の殿堂全体に響き渡った！",
+        "kor": "그녀의 어깨에서 떨림이 멎었다. 늘 고개를 숙인 채 시선을 피하던 소녀가 난생처음으로 고개를 똑바로 들어 신처럼 차가운 위압감을 정면으로 마주 보았고, 그녀의 맑고 또렷한 목소리가 순백의 전당 전체에 울려 퍼졌다!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_080",
+      "speaker": "janus",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "雅努斯一个人的话，确实很胆小、很弱小，连走夜路和站在高处都会怕得发抖！可是……",
+        "jpn": "ジェーナスひとりなら、たしかに怖がりで弱くて、夜道も高い所も震えてばかりです！でも……っ！",
+        "eng": "If Janus were all by herself, then yes—I really am timid and weak, terrified even of dark roads and high places! But...!",
+        "kor": "제너스 혼자였다면, 분명 겁도 많고 약해서 밤길도 높은 곳도 무서워서 떨기만 했을 거예요! 하지만……!"
+      },
+      "expression": "normal",
+      "voice": "ch04_080.ogg",
+      "voice_style": "climax",
+      "caption": "恐れを乗り越えて指揮官と並び立つ若い女性。澄んだ声に強い決意と希望を込めて、はっきりと。",
+      "voice_reference": "default",
+      "voice_seconds": 9.988
+    },
+    {
+      "id": "ch04_081",
+      "speaker": "janus",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "从第一层到现在，是指挥官牵着雅努斯的手，教会我怎么一边害怕、一边往前走！这本日记里的每一天、每一次约会、每一句约定，都不是什么“噪点”！",
+        "jpn": "一階からここまで、指揮官がずっと手をつないで、怖くても前へ進む方法を教えてくれました！この日記の毎日も、デートも、約束も、ノイズなんかじゃありません！",
+        "eng": "From the first floor all the way here, it was the Commander who held Janus's hand and taught me how to keep walking forward even while I'm scared! Every single day, every date, and every promise in this diary is NOT some \"noise\"!",
+        "kor": "제1층에서 여기까지, 지휘관님이 계속 제너스의 손을 잡아 주시면서 무서워도 앞으로 나아가는 법을 가르쳐 주셨어요! 이 일기장 속의 하루하루도, 데이트도, 약속도, 전부 '잡음' 따위가 아니에요!"
+      },
+      "expression": "normal",
+      "voice": "ch04_081.ogg",
+      "voice_style": "climax",
+      "caption": "恐れを乗り越えて指揮官と並び立つ若い女性。澄んだ声に強い決意と希望を込めて、はっきりと。",
+      "voice_reference": "default",
+      "voice_seconds": 16.511
+    },
+    {
+      "id": "ch04_082",
+      "speaker": "janus",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "只要指挥官还在我身边，雅努斯就——「不再害怕！」",
+        "jpn": "指揮官が隣にいてくれるなら、ジェーナスはもう――「怖くないですっ！」",
+        "eng": "As long as the Commander is right here beside me, Janus is—\"Not Afraid!\"",
+        "kor": "지휘관님이 곁에 계셔 주신다면, 제너스는 이제――\"두렵지 않아!\""
+      },
+      "effect": "flash",
+      "props": [
+        "DawnOath"
+      ],
+      "expression": "smile",
+      "voice": "ch04_082.ogg",
+      "voice_style": "climax",
+      "caption": "恐れを乗り越えて指揮官と並び立つ若い女性。澄んだ声に強い決意と希望を込めて、はっきりと。",
+      "voice_reference": "default",
+      "voice_seconds": 5.833
+    },
+    {
+      "id": "ch04_083",
+      "speaker": "narrator",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "磅礴的碧蓝辉光轰然绽放，硬生生将建筑师压下的几何重力顶开！悬浮在半空的日记纸页化作一道璀璨的流光长河，源源不断地涌入雅努斯的舰装与牌组！",
+        "eng": "A surging torrent of azure radiance erupted outward, forcefully pushing back the geometric gravity the Architect was pressing down! The floating pages of the diary merged into a dazzling river of light, streaming endlessly into Janus's rigging and deck!",
+        "jpn": "凄まじい碧藍の輝きが轟然と花開き、建築士が押し下げていた幾何学の重力を真っ向から押し返した！宙に浮かんでいた日誌のページが眩い光の川と化し、ジェーナスの艤装とデッキへと絶え間なく流れ込んでいく！",
+        "kor": "웅장한 푸른 광휘가 요란하게 터져 나와, 건축가가 내리누르던 기하학 중력을 정면으로 밀어냈다! 허공에 떠 있던 일기장 페이지들이 찬란한 빛의 강물이 되어 제너스의 의장과 덱 속으로 쉼 없이 흘러들었다!"
+      },
+      "effect": "flash",
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_084",
+      "speaker": "narrator",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "「曙色誓言」共鸣了整本日记里的全部珍藏，「天使的祈愿」在虚空中划出一道炽白的羽翼轨迹，将建筑师即将落下的规则锁链强行截停在半空！",
+        "eng": "Dawn's Oath resonated with every Keepsake treasured within the diary, while Angel's Prayer carved a blazing white arc of feathered wings across the void, halting the Architect's descending chains of law dead in midair!",
+        "jpn": "『朝焼けの誓い』が日誌に秘められたすべての思い出と共鳴し、『天使の祈り』が虚空に熾白の翼の軌跡を描き出して、振り下ろされようとしていた建築士の法則の鎖を宙で強引に食い止めた！",
+        "kor": "'새벽빛의 서약'이 일기장에 소중히 간직된 모든 기록과 공명했고, '천사의 기원'이 허공에 눈부신 순백의 날개 궤적을 그으며 떨어지려던 건축가의 규칙 사슬을 공중에서 힘껏 가로막았다!"
+      },
+      "props": [
+        "AngelPrayer"
+      ],
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_085",
+      "speaker": "architect",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "……什么？规则锁链被强行中断了？不对——能量读数正在超出三层上限，我的蓝图里没有这项参数！",
+        "eng": "...What? The chains of law were forcefully interrupted? No—the energy readings are exceeding the third-floor ceiling; this parameter does not exist in my blueprint!",
+        "jpn": "……何だと？法則の鎖が強制的に中断されたのか？いや――エネルギー数値が第三層の上限を超えている。私の設計図にこのようなパラメータは存在しないはずだ！",
+        "kor": "……무엇이라? 규칙의 사슬이 강제로 끊겼다고? 아니――에너지 수치가 제3층 상한을 넘어서고 있다. 내 청사진에는 이런 변수가 존재하지 않는데!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_086",
+      "speaker": "commander",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "现在是我们的回合了！雅努斯，把日记本里所有的回忆都接起来——「携手并进」！",
+        "eng": "Now it's our turn! Janus, link every memory in the diary together—Advance Hand in Hand!",
+        "jpn": "今度はこちらのターンだ！ジェーナス、日誌のすべての思い出を繋ぎ合わせろ――『手を取り合って』！",
+        "kor": "이제 우리 차례야! 제너스, 일기장 속의 모든 추억을 하나로 이어――'손을 맞잡고'!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_087",
+      "speaker": "janus",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "是！这一次，换雅努斯来为您开辟归航的路！",
+        "jpn": "はいっ！今度こそ、ジェーナスが指揮官の帰り道を切り開きます！",
+        "eng": "Yes! This time, it's Janus's turn to carve open the road home for you!",
+        "kor": "네! 이번에는 제너스가 지휘관님의 귀향길을 열어 드릴게요!"
+      },
+      "effect": "attack",
+      "props": [
+        "AdvanceHandInHand"
+      ],
+      "expression": "normal",
+      "voice": "ch04_087.ogg",
+      "voice_style": "climax",
+      "caption": "恐れを乗り越えて指揮官と並び立つ若い女性。澄んだ声に強い決意と希望を込めて、はっきりと。",
+      "voice_reference": "default",
+      "voice_seconds": 6.035
+    },
+    {
+      "id": "ch04_088",
+      "speaker": "narrator",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "漫天纸页化作海浪般的湛蓝弹幕呼啸而出！这一次，建筑师身前那面原本坚不可摧的金色几何光幕发出了刺耳的龟裂声——“咔嚓”一声，赫然碎开了一道长长的豁口！",
+        "eng": "Countless pages transformed into a tidal barrage of deep azure light roaring forward! This time, the once-indestructible golden geometric veil before the Architect let out a shrill crack—splitting wide open with a loud snap into a gaping breach!",
+        "jpn": "無数のページが波濤のごとき蒼き弾幕となって轟然と突き進む！今度ばかりは、かつて難攻不落だった建築士の前に広がる黄金の幾何学光幕が甲高い亀裂音を立て――「バキン」という音とともに、大きな裂け目となって砕け散った！",
+        "kor": "온 하늘의 책장들이 파도 같은 짙은 푸른빛 탄막이 되어 몰아쳤다! 이번에는 난공불락이던 건축가 앞의 황금빛 기하학 광막에서 귀를 찌르는 균열음이 터져 나오더니――'쩍' 하는 소리와 함께 길다란 틈이 쩍 벌어지고 말았다!"
+      },
+      "effect": "flash",
+      "expression": "normal",
+      "opponent": "architect:hurt"
+    },
+    {
+      "id": "ch04_089",
+      "speaker": "janus",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "打穿了！指挥官，他的屏障裂开了！",
+        "jpn": "効きました！指揮官、バリアにひびが入りましたっ！",
+        "eng": "It broke through! Commander, his barrier cracked!",
+        "kor": "뚫렸어요! 지휘관님, 저 사람의 장벽에 금이 갔어요!"
+      },
+      "expression": "surprised",
+      "voice": "ch04_089.ogg",
+      "voice_style": "climax",
+      "caption": "恐れを乗り越えて指揮官と並び立つ若い女性。澄んだ声に強い決意と希望を込めて、はっきりと。",
+      "voice_reference": "default",
+      "voice_seconds": 4.775
+    },
+    {
+      "id": "ch04_090",
+      "speaker": "commander",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "别给他修补蓝图的时间！贴纸、烟雾、黑猫之印全部压上去——用「厚重的回忆」一口气扩大缺口！",
+        "eng": "Don't give him a second to patch his blueprint! Pour everything on—stickers, Smoke, Black Cat Seals—widen that breach in one burst with Heavy Memories!",
+        "jpn": "設計図を修復する隙を与えるな！シールも、煙幕も、黒猫の印もすべて叩き込め――『重い思い出』で一気に裂け目を押し広げろ！",
+        "kor": "청사진을 수선할 틈을 주지 마! 스티커, 연막, 검은 고양이의 인장까지 전부 쏟아부어――'무거운 추억'으로 단숨에 틈을 벌려 버려!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_091",
+      "speaker": "janus",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "交给我吧！这是我们在尖塔里一起走过的全部回忆——接住吧！",
+        "jpn": "任せてください！塔の中で二人で歩いてきた、すべての思い出です――受け止めてくださいっ！",
+        "eng": "Leave it to me! These are all the memories we walked together inside the Spire—take this!",
+        "kor": "맡겨 주세요! 우리가 이 첨탑에서 함께 걸어온 모든 추억이에요――받아 내세요!"
+      },
+      "effect": "attack",
+      "expression": "normal",
+      "voice": "ch04_091.ogg",
+      "voice_style": "climax",
+      "caption": "恐れを乗り越えて指揮官と並び立つ若い女性。澄んだ声に強い決意と希望を込めて、はっきりと。",
+      "voice_reference": "default",
+      "voice_seconds": 8.911
+    },
+    {
+      "id": "ch04_092",
+      "speaker": "narrator",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "前所未有的密集轰鸣在纯白殿堂中炸开！以往被抹除的「黑猫之印」在碧蓝辉光的裹挟下竟然牢牢烙印在了光轮边缘，紧接着在「时机」的引爆下连环炸裂！",
+        "eng": "An unprecedented storm of thunderous impacts erupted across the pure white hall! The Black Cat Seals that had been erased before now branded themselves firmly along the edge of the halo within the azure radiance, detonating one after another at Opportunity's trigger!",
+        "jpn": "かつてないほどの連続轟音が純白の殿堂に鳴り響く！以前は抹消された「黒猫の印」も、碧藍の輝きに包まれて光輪の縁へと深く刻み込まれ、直後に「好機」の引き金によって連鎖爆発を起こした！",
+        "kor": "전례 없는 빗발치는 굉음이 순백의 전당에 울려 퍼졌다! 아까는 지워졌던 '검은 고양이의 인장'도 푸른 광휘에 실려 빛고리 가장자리에 선명히 새겨졌고, 뒤이어 '기회'의 기폭에 맞추어 연쇄 폭발을 일으켰다!"
+      },
+      "effect": "shake",
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_093",
+      "speaker": "narrator",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "建筑师周身旋转的几何环剧烈摇晃起来，几道由纯粹法则编织的光带崩散成火花。那道一直纹丝不动的宏伟身影，竟然第一次被冲击波逼得向后退了一步！",
+        "eng": "The geometric rings spinning around the Architect shuddered violently, several ribbons of pure law shattering into sparks. For the very first time, that imposing, immovable figure was forced backward a full step by the shockwave!",
+        "jpn": "建築士の周囲で回転していた幾何学の環が激しく揺らぎ、純粋な法則で編まれた光の帯が幾筋も火花となって砕け散った。それまで微動だにしなかった偉大な影が、衝撃波に押されて初めて一歩後ろへと退いたのだ！",
+        "kor": "건축가의 주위를 돌던 기하학 고리들이 세차게 흔들리며, 순수한 법칙으로 짜인 빛의 띠 몇 줄기가 불꽃이 되어 부서져 내렸다. 그때까지 미동조차 없던 거대한 그림자가 충격파에 밀려 난생처음 뒤로 한 걸음 물러섰다!"
+      },
+      "effect": "flash",
+      "expression": "normal",
+      "opponent": "architect:hurt"
+    },
+    {
+      "id": "ch04_094",
+      "speaker": "architect",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "……不可能。区区两个异乡的误差，仅凭所谓的信赖与记忆，竟能连续击穿两重外层构装？",
+        "eng": "...Impossible. Two mere anomalies from beyond this world, relying solely on what you call trust and memory, managed to shatter two outer structural layers in succession?",
+        "jpn": "……あり得ぬ。たかが異郷の誤差に過ぎぬ二人が、信頼や記憶などというものを頼りに、二層の外殻構造を連続で撃ち抜いたというのか？",
+        "kor": "……불가능하다. 일개 이방의 오차 둘이서 고작 신뢰와 기억 따위에 기대어 외곽 구조 두 겹을 연달아 꿰뚫었단 말인가?"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_095",
+      "speaker": "commander",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "乘胜追击！左边光轮的节奏乱了，雅努斯，从侧翼切入！",
+        "eng": "Keep pressing the advantage! The left halo's rhythm is breaking—Janus, cut in from the flank!",
+        "jpn": "畳みかけるぞ！左の光輪のリズムが乱れている。ジェーナス、側面から斬り込め！",
+        "kor": "승기를 놓치지 마! 왼쪽 빛고리의 리듬이 흐트러졌어. 제너스, 측면으로 파고들어!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_096",
+      "speaker": "janus",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "明白！指挥官，跟着我的烟雾往前走——「苍蓝十字星」！",
+        "jpn": "はい！指揮官、ジェーナスの煙幕に合わせて前へ――「アズール・クロススター」！",
+        "eng": "Got it! Commander, advance right behind my smoke—Azure Cross Star!",
+        "kor": "알겠어요! 지휘관님, 제 연막을 따라 앞으로 나가 주세요――'푸른 십자성'!"
+      },
+      "effect": "attack",
+      "expression": "normal",
+      "voice": "ch04_096.ogg",
+      "voice_style": "climax",
+      "caption": "恐れを乗り越えて指揮官と並び立つ若い女性。澄んだ声に強い決意と希望を込めて、はっきりと。",
+      "voice_reference": "default",
+      "voice_seconds": 7.378
+    },
+    {
+      "id": "ch04_097",
+      "speaker": "narrator",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "白烟在苍白平台上拉出一道优雅的弧线，紧接着星辰般的交错斩光凌空劈落！建筑师抬手凝出第三道几何盾牌格挡，却在清脆的崩鸣声中再次被震退两步，脚步在镜面地板上划出刺目的电弧！",
+        "eng": "White smoke traced a graceful arc across the pale platform, followed at once by intersecting starlight slashes cleaving downward through the air! The Architect raised a hand to conjure a third geometric shield, only to be knocked back two more steps amid a crisp shatter, his boots carving blinding arcs of electricity across the mirror floor!",
+        "jpn": "蒼白い台座の上に白煙が優雅な弧を描き、直後に星辰のごとき交差する斬撃の光が宙を切り裂いて降り注ぐ！建築士は手を挙げて第三の幾何学盾を凝縮させて防ごうとしたが、澄んだ崩壊音とともに再び二歩後退させられ、その足元が鏡面の床に眩い電弧を走らせた！",
+        "kor": "흰 연기가 창백한 단상 위로 우아한 호를 그리자마자, 별빛처럼 교차하는 참격의 빛이 허공을 가르며 내리꽂혔다! 건축가는 손을 들어 세 번째 기하학 방패를 빚어 막아섰지만, 맑은 파열음과 함께 또다시 두 걸음 밀려났고 그의 발걸음이 거울 바닥 위에 눈부신 전격을 그어 냈다!"
+      },
+      "effect": "shake",
+      "expression": "normal",
+      "opponent": "architect:hurt"
+    },
+    {
+      "id": "ch04_098",
+      "speaker": "narrator",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "一步、两步、三步——高不可攀的尖塔主宰，此刻竟在两人的默契连携下显得节节败退，周身流转的金色蓝图忽明忽暗，仿佛随时都会彻底崩塌！",
+        "eng": "One step, two steps, three steps—the unreachable sovereign of the Spire was now being driven steadily backward under their seamless coordination, the golden blueprints swirling around him flickering erratically as though ready to collapse at any second!",
+        "jpn": "一歩、二歩、三歩――手の届かぬはずだった尖塔の主宰者は、今や二人の息の合った連係の前にじりじりと後退を重ね、周囲に巡る黄金の設計図も明滅を繰り返し、今にも完全に崩れ落ちそうに見えた！",
+        "kor": "한 걸음, 두 걸음, 세 걸음――감히 닿을 수 없던 첨탑의 지배자가 지금 두 사람의 완벽한 호흡 앞에 속수무책으로 뒷걸음질 치고 있었고, 주위를 감싸던 황금빛 청사진마저 금방이라도 무너질 듯 위태롭게 명멸하고 있었다!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_099",
+      "speaker": "janus",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "指挥官，您看见了吗？！我们真的把他逼退了！只要再往前一步，就能推开回家的门了！",
+        "jpn": "指揮官、見えましたか！？本当に押し返しています！あと一歩だけ進めば、母港へ帰る扉が開きますっ！",
+        "eng": "Commander, did you see that?! We really are pushing him back! Just one more step, and we can open the door back home!",
+        "kor": "지휘관님, 보셨어요?! 우리 정말 저 사람을 밀어내고 있어요! 이제 딱 한 걸음만 더 나아가면 집으로 돌아가는 문이 열릴 거예요!"
+      },
+      "expression": "smile",
+      "voice": "ch04_099.ogg",
+      "voice_style": "climax",
+      "caption": "恐れを乗り越えて指揮官と並び立つ若い女性。澄んだ声に強い決意と希望を込めて、はっきりと。",
+      "voice_reference": "default",
+      "voice_seconds": 10.411
+    },
+    {
+      "id": "ch04_100",
+      "speaker": "commander",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "还差最后一下！他身前的核心光环已经彻底敞开了——把我们最后留着的牌全用上！",
+        "eng": "Just one last blow! The core halo in front of him is wide open—put every last card we saved into this!",
+        "jpn": "あと一撃だ！奴の目の前の中核光輪が完全に開いている――最後に残しておいたカードをすべて叩き込め！",
+        "kor": "이제 마지막 한 방 남았어! 녀석 앞의 핵심 빛고리가 완전히 열렸어――우리가 마지막까지 아껴 둔 카드를 전부 쏟아부어!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_101",
+      "speaker": "narrator",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "漫天飘浮的日记星光朝着雅努斯掌心疯狂汇聚。三倍增幅的「天使的辉光」在她身后展开一对澄澈如破晓晴空的纯白光翼，手中那张「真心为你」发出了近乎灼目的海蓝光芒！",
+        "eng": "Starlight from the diary drifting across the sky surged wildly into Janus's palms. Triple-amplified Angel's Glory unfurled a pair of pure white wings behind her, clear as a dawn sky, while For Your Heart Only blazed in her hand with a nearly blinding ocean-blue glow!",
+        "jpn": "宙を舞っていた日誌の星光がジェーナスの掌へと狂おしいほどに集束する。三倍に増幅された『天使の輝き』が彼女の背後に夜明けの晴空のように澄みきった純白の光翼を広げ、その手に握られた『真心込めて、あなたへ』が眩いばかりの海青色の光を放った！",
+        "kor": "온 하늘을 떠돌던 일기장의 별빛이 제너스의 손바닥으로 미친 듯이 모여들었다. 세 배로 증폭된 '천사의 광휘'가 그녀의 등 뒤로 새벽녘 맑은 하늘처럼 티 없는 순백의 빛날개를 펼쳤고, 손에 쥔 '오직 그대 마음을 위해'는 눈이 부실 만큼 찬란한 바닷빛 광채를 내뿜었다!"
+      },
+      "props": [
+        "AngelGlory",
+        "ForYourHeartOnly"
+      ],
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_102",
+      "speaker": "narrator",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "空气仿佛沸腾了一般，隐约间甚至能听见遥远北海掀起的滚滚涛声。雅努斯侧过头看向身旁的我，眼中满是毫无保留的信赖，朝我伸出了空闲的那只手。",
+        "eng": "The air itself seemed to boil, carrying the faint, distant thunder of rolling North Sea waves. Janus turned her head toward me beside her, eyes brimming with unreserved trust, and held out her free hand.",
+        "jpn": "空気さえも沸騰するかのようで、はるか遠い北海から轟く波濤の響きさえ微かに聞こえてきそうだった。ジェーナスは隣の俺へと横顔を向け、一点の曇りもない信頼を湛えた瞳のまま、空いていた方の手を差し出した。",
+        "kor": "공기마저 끓어오르는 듯했고, 아득한 북해에서 밀려오는 거센 파도 소리까지 희미하게 들려오는 것만 같았다. 제너스는 곁에 선 나를 돌아보며 일말의 망설임도 없는 신뢰가 담긴 눈빛으로 빈 손을 내밀었다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_103",
+      "speaker": "janus",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "指挥官！这一次，雅努斯不会再一个人发抖了……请和我一起，把这一击送出去吧！",
+        "jpn": "指揮官！今度こそ、ジェーナスはもう一人で震えたりしません……私と一緒に、最後の一撃を放ってください！",
+        "eng": "Commander! This time, Janus won't tremble by herself anymore... Please, send this final blow out together with me!",
+        "kor": "지휘관님! 이번에는 제너스, 더 이상 혼자 떨지 않을 거예요…… 저와 함께, 이 일격을 날려 주세요!"
+      },
+      "expression": "smile",
+      "voice": "ch04_103.ogg",
+      "voice_style": "climax",
+      "caption": "恐れを乗り越えて指揮官と並び立つ若い女性。澄んだ声に強い決意と希望を込めて、はっきりと。",
+      "voice_reference": "default",
+      "voice_seconds": 11.199
+    },
+    {
+      "id": "ch04_104",
+      "speaker": "commander",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "我毫不犹豫地反握住她的手，将全身仅剩的力气与所有信念尽数交付给她。",
+        "eng": "Without a moment's hesitation, I clasped her hand back, pouring every ounce of remaining strength and every shred of my conviction into her.",
+        "jpn": "俺は迷うことなくその手を握り返し、全身に残された最後の力とすべての信念を彼女へと託した。",
+        "kor": "나는 일말의 망설임도 없이 그녀의 손을 맞잡고, 온몸에 남은 마지막 힘과 모든 신념을 고스란히 그녀에게 건넸다."
+      },
+      "expression": "normal",
+      "choices": [
+        {
+          "zhs": "好！用我们两个人的羁绊，彻底击穿这座尖塔！",
+          "eng": "Let's do it! With the bond between the two of us, shatter this Spire completely!",
+          "jpn": "よし！俺たち二人の絆で、この尖塔を完全に打ち砕け！",
+          "kor": "좋아! 우리 둘의 유대로, 이 첨탑을 완전히 꿰뚫어 버리자!"
+        },
+        {
+          "zhs": "一切都托付给你了，雅努斯——我们一起回家！",
+          "eng": "Everything is in your hands, Janus—let's go home together!",
+          "jpn": "すべてはお前に託したぞ、ジェーナス――一緒に帰ろう！",
+          "kor": "모든 걸 네게 맡길게, 제너스――우리 함께 집으로 돌아가자!"
+        }
+      ]
+    },
+    {
+      "id": "ch04_105",
+      "speaker": "janus",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "嗯——！！这一击，为了港区的大家，也为了和指挥官的约定——「真心为你」！！",
+        "jpn": "はいっ――！！この一撃は、母港のみんなと、指揮官との約束のために――「真心込めて、あなたへ」！！",
+        "eng": "Yes—!! This blow is for everyone at port, and for our promise together—For Your Heart Only!!",
+        "kor": "네――!! 이 일격은 모항의 모두를 위해, 그리고 지휘관님과의 약속을 위해――'오직 그대 마음을 위해'!!"
+      },
+      "effect": "flash",
+      "expression": "smile",
+      "voice": "ch04_105.ogg",
+      "voice_style": "climax",
+      "caption": "恐れを乗り越えて指揮官と並び立つ若い女性。澄んだ声に強い決意と希望を込めて、はっきりと。",
+      "voice_reference": "default",
+      "voice_seconds": 10.189
+    },
+    {
+      "id": "ch04_106",
+      "speaker": "narrator",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "白金的羽翼与碧蓝的涛光融为一体！宛如黎明刺破永夜、怒涛冲垮堤坝，一道超越之前所有攻击的璀璨光柱笔直轰出，将节节败退的建筑师连同他身后摇摇欲坠的蓝图光轮彻底吞没！",
+        "eng": "Platinum wings and azure sea-light fused into one! Like dawn cleaving endless night, like a storm surge breaking every levee, a blinding pillar of light surpassing every attack before it blasted straight ahead, engulfing the retreating Architect along with the faltering blueprint halos behind him!",
+        "jpn": "白金の翼と碧藍の波光が一つに溶け合う！永夜を切り裂く黎明のごとく、堤防を押し流す怒濤のごとく、これまでのあらゆる一撃を凌駕する眩い光の柱が一直線に放たれ、後退を重ねる建築士を背後の揺らぐ設計図の光輪ごと完全に飲み込んだ！",
+        "kor": "백금빛 날개와 푸른 파도의 빛이 하나로 녹아들었다! 영겁의 밤을 가르는 여명처럼, 둑을 무너뜨리는 성난 파도처럼, 이제까지의 모든 공격을 아득히 뛰어넘는 찬란한 빛기둥이 곧장 쏘아져 뒷걸음치던 건축가를 등 뒤의 위태로운 청사진 빛고리째 집어삼켰다!"
+      },
+      "effect": "flash",
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_107",
+      "speaker": "narrator",
+      "scene": "architect_battle_bond",
+      "text": {
+        "zhs": "震耳欲聋的轰鸣撼动了整座尖塔的穹顶。炫目的强光瞬间填满了每一寸视野，紧接着是铺天盖地翻涌而起的炽热硝烟与碎裂的光尘——",
+        "eng": "A deafening roar shook the very vault of the Spire. Blinding brilliance filled every inch of our vision, followed at once by surging waves of scorching smoke and shattered motes of light—",
+        "jpn": "耳を聾する轟音が尖塔の天蓋を揺るがした。眩い閃光が一瞬で視界の隅々までを埋め尽くし、すぐさま天地を覆うほどの灼熱の硝煙と砕け散った光の塵が湧き上がった――",
+        "kor": "고막을 찢는 듯한 굉음이 첨탑의 천장을 뒤흔들었다. 눈이 멀 것 같은 섬광이 순식간에 시야를 가득 메웠고, 곧이어 온 사방을 뒤덮으며 치솟는 뜨거운 포연과 부서진 빛의 티끌이――"
+      },
+      "effect": "shake",
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_108",
+      "speaker": "narrator",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "一秒。两秒。三秒。",
+        "eng": "One second. Two seconds. Three seconds.",
+        "jpn": "一秒。二秒。三秒。",
+        "kor": "1초. 2초. 3초."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "props": []
+    },
+    {
+      "id": "ch04_109",
+      "speaker": "narrator",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "震天的轰鸣忽然止息了。纯白殿堂陷入一片近乎真空的死寂，只剩下零星光尘飘落时极细微的噼啪声。",
+        "eng": "The earth-shattering roar abruptly ceased. The pure white hall sank into a near-vacuum stillness, broken only by the faint, delicate crackle of stray motes of light drifting down.",
+        "jpn": "天地を揺るがす轟音が唐突に止んだ。純白の殿堂は真空に近い死の静寂に包まれ、ただまばらに舞い落ちる光の塵がかすかにパチパチと音を立てるだけだった。",
+        "kor": "천지를 울리던 굉음이 거짓말처럼 뚝 그쳤다. 순백의 전당은 진공에 가까운 적막 속에 가라앉았고, 오직 흩날리며 떨어지는 성긴 빛의 가루들이 내는 미세한 파지직 소리만이 남았다."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch04_110",
+      "speaker": "janus",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "呼……呼……刚才的光，好亮啊……指挥官……我们……做到了吗……？",
+        "jpn": "はぁ……はぁ……今の光、すごく眩しかったです……指揮官……私たち……やり遂げたんでしょうか……？",
+        "eng": "Hah... hah... That light just now was so bright... Commander... did we... manage to do it...?",
+        "kor": "하아…… 하아…… 방금 빛, 정말 눈부셨어요…… 지휘관님…… 우리…… 해낸 걸까요……?"
+      },
+      "expression": "smile",
+      "voice": "ch04_110.ogg",
+      "voice_style": "weak",
+      "caption": "力を使い果たした若い女性の、か細く弱々しい息混じりの声。途切れがちに優しく。",
+      "voice_reference": "default",
+      "voice_seconds": 16.602
+    },
+    {
+      "id": "ch04_111",
+      "speaker": "commander",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "……别放松警惕。看前面，烟雾要散了——",
+        "eng": "...Don't drop your guard yet. Look ahead—the smoke is clearing—",
+        "jpn": "……気を抜くな。前を見ろ、煙が晴れるぞ――",
+        "kor": "……방심하지 마. 앞을 봐, 연기가 걷히고 있어――"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_112",
+      "speaker": "narrator",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "话音还未落地，一阵冰冷得刺骨的微风拂过平台，将浓稠的白雾与硝烟一寸寸吹散。",
+        "eng": "Before the words had finished falling, a bone-chilling breeze swept across the platform, peeling away the thick white mist and smoke inch by inch.",
+        "jpn": "言い終わらぬうちに、骨の髄まで凍えるような冷たい微風が台座を吹き抜け、濃い白霧と硝煙を一寸ずつ吹き払っていく。",
+        "kor": "말이 끝나기도 전에 뼛속까지 에이는 듯한 서늘한 바람이 단상을 스쳐 지나가며 짙은 흰 안개와 포연을 한 치씩 걷어 내기 시작했다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_113",
+      "speaker": "narrator",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "——没有响起胜利的凯歌。相反，一股仿佛源自空间本身、根本来不及反应的恐怖反震力骤然降临，压垮了我们的双膝！",
+        "eng": "—No anthem of victory sounded. Instead, a terrifying recoil that felt born from space itself—impossible to react to—crashed down without warning and buckled our knees!",
+        "jpn": "――勝利の凱歌は響かなかった。それどころか、まるで空間そのものから放たれたかのような、反応する間もない凄まじい反発力が突如降り注ぎ、俺たちの膝を容赦なく打ち砕いた！",
+        "kor": "――승리의 개가는 울리지 않았다. 오히려 공간 그 자체에서 뿜어져 나오는 듯한, 도저히 반응할 수조차 없는 끔찍한 반동력이 갑작스레 내리꽂혀 우리의 두 무릎을 꺾어 버렸다!"
+      },
+      "effect": "shake",
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_114",
+      "speaker": "janus",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "呜啊——？！身、身体突然使不上力气……！",
+        "jpn": "うあっ――！？か、体に急に力が入らなくて……！",
+        "eng": "Ngh—?! M-my body suddenly lost all its strength...!",
+        "kor": "으앗――?! 모, 몸에 갑자기 힘이 안 들어가요……!"
+      },
+      "expression": "surprised",
+      "voice": "ch04_114.ogg",
+      "voice_style": "startled",
+      "caption": "突然の出来事にびくっとする若い女性。冒頭のひゃあっは一瞬高く跳ね、その後は急いで話す。",
+      "voice_reference": "default",
+      "voice_seconds": 5.442
+    },
+    {
+      "id": "ch04_115",
+      "speaker": "narrator",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "“砰”的一声闷响。硝烟彻底散尽的瞬间，重重倒在龟裂焦黑的镜面石砖上、彼此相拥着再也站不起来的——竟然是我和雅努斯两人。",
+        "eng": "A heavy thud echoed. The instant the smoke cleared completely, the ones lying battered on the cracked, scorched mirror tiles, clinging to each other and unable to rise again—were Janus and I.",
+        "jpn": "「ドン」という鈍い音が響いた。硝煙が完全に晴れ渡った瞬間、亀裂が走り黒く焦げた鏡面の石畳の上に叩きつけられ、互いを抱きしめたまま二度と立ち上がれずにいたのは――他でもない俺とジェーナスだった。",
+        "kor": "'쿵' 하는 둔탁한 소리가 울렸다. 포연이 완전히 걷힌 순간, 금이 가고 검게 그을린 거울 돌바닥 위에 무겁게 쓰러져 서로를 부둥켜안은 채 다시는 일어서지 못한 것은――다름 아닌 나와 제너스였다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_116",
+      "speaker": "narrator",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "飘在空中的日记纸页骤然失去光芒，纷纷扬扬地无力坠落。我挣扎着抬起沉重如铅的眼皮，透过弥漫的余烟望向前方，心脏猛地一沉。",
+        "eng": "The diary pages suspended in midair abruptly lost their glow and fluttered limply downward. Struggling to lift eyelids heavy as lead, I peered ahead through the lingering haze—and my heart sank like stone.",
+        "jpn": "宙に浮かんでいた日誌のページから突如光が失われ、力をなくしてひらひらと舞い落ちていく。鉛のように重い瞼を必死に持ち上げ、立ち込める余煙の向こうを見やった瞬間、俺の心臓は凍りついたように沈み込んだ。",
+        "kor": "허공에 떠 있던 일기장 종이들이 일제히 빛을 잃고 힘없이 팔랑거리며 떨어져 내렸다. 납덩이처럼 무거운 눈꺼풀을 억지로 들어 올려 자욱한 잔연 너머를 바라본 순간, 내 심장은 철렁하고 바닥으로 내려앉았다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_117",
+      "speaker": "narrator",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "在废墟般的平台另一端，建筑师毫发无伤地静静伫立在原地。",
+        "eng": "At the far end of the ruined platform, the Architect stood silently in his exact place, without a single scratch.",
+        "jpn": "廃墟と化した台座の反対側で、建築士は傷一つ負うことなく、元の場所に静かに佇んでいた。",
+        "kor": "폐허처럼 변한 단상 반대편에, 건축가는 티끌만 한 상처도 없이 그 자리에 고요히 서 있었다."
+      },
+      "expression": "normal",
+      "opponent": "architect:idle"
+    },
+    {
+      "id": "ch04_118",
+      "speaker": "narrator",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "刚才在我们眼中“碎裂崩塌”的金色光轮、被迫后退的脚步、剧烈颤抖的蓝图——此刻全都在一息之间悄无声息地拼合归位，严丝合缝，连他衣摆的一缕光丝都未曾凌乱半分。",
+        "eng": "The golden halos we had seen \"shatter and collapse,\" the steps forced backward, the violently trembling blueprints—all of it slid silently back into alignment in the span of a single breath, fitting together without a seam, not even a single thread of light along his hem out of place.",
+        "jpn": "さきほど俺たちの目に「砕け散った」と映った黄金の光輪も、後退させられた足取りも、激しく震えていた設計図も――今やひと息の間に音もなく元通りに組み上がり、隙間ひとつなく収まって、その衣の裾の光の糸一本すら乱れていなかった。",
+        "kor": "방금 전 우리 눈앞에서 '산산조각 나 무너졌던' 황금빛 고리도, 뒤로 밀려났던 발걸음도, 세차게 떨리던 청사진도――지금은 단 한 호흡 사이에 소리도 없이 제자리로 맞물려 들어가 빈틈 하나 없었고, 그의 옷자락 끝 빛실 한 올조차 흐트러지지 않았다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_119",
+      "speaker": "janus",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "欸……？怎么会……明明刚才、明明已经击中他了……为什么一点事都没有……？",
+        "jpn": "えっ……？どうして……さっき確かに、確かに当たったのに……どうして傷一つ……。",
+        "eng": "Eh...? How can that be... Just now, we really hit him... Why isn't there even a scratch...?",
+        "kor": "엣……? 어떻게 이런…… 분명 방금, 분명 맞췄는데…… 왜 상처 하나 없는 거죠……?"
+      },
+      "expression": "surprised",
+      "voice": "ch04_119.ogg",
+      "voice_style": "weak",
+      "caption": "力を使い果たした若い女性の、か細く弱々しい息混じりの声。途切れがちに優しく。",
+      "voice_reference": "default",
+      "voice_seconds": 10.847
+    },
+    {
+      "id": "ch04_120",
+      "speaker": "commander",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "……刚才的节节败退，全都是……假的吗？不对……",
+        "eng": "...That retreat just now... was all of it fake? No...",
+        "jpn": "……さっきの防戦一方の後退は、すべて……演技だったというのか？いや……",
+        "kor": "……방금 전 밀려난 건 전부…… 가짜였던 건가? 아니……"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_121",
+      "speaker": "narrator",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "建筑师缓缓低垂下目光，俯视着倒在地上浑身颤抖的我们。那双冷漠的眼眸里，第一次多了一丝极淡、几乎难以察觉的兴味。",
+        "eng": "The Architect slowly lowered his gaze, looking down at the two of us trembling upon the floor. Within those indifferent eyes, for the very first time, flickered a faint, barely perceptible trace of interest.",
+        "jpn": "建築士はゆっくりと視線を落とし、床に倒れて全身を震わせる俺たちを見下ろした。その冷ややかな瞳の奥に、初めてごく淡い、ほとんど見分けがつかないほどの興味の色が浮かんだ。",
+        "kor": "건축가는 천천히 시선을 내리깔아 바닥에 쓰러진 채 온몸을 떠는 우리를 내려다보았다. 그 냉담한 눈동자 속에 처음으로 아주 옅고 거의 알아차리기 힘든 흥미의 빛이 스쳤다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_122",
+      "speaker": "architect",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "并非虚构。你们刚才确实击穿了我为观测而降下的第一层外壳。",
+        "eng": "Not fabricated. You did indeed pierce the first outer shell I lowered for observation.",
+        "jpn": "虚構ではない。貴様らは確かに、私が観測のために降ろした第一層の外殻を撃ち抜いてみせた。",
+        "kor": "거짓은 아니다. 그대들은 분명 내가 관측을 위해 내려 둔 첫 번째 외곽 껍질을 꿰뚫었다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_123",
+      "speaker": "architect",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "倘若我不主动收敛核心威压、放开外层蓝图供你们撞击，又怎能测算出，你们口中名为“羁绊”的异常变量，究竟能燃烧到何种程度？",
+        "eng": "Had I not intentionally suppressed my core pressure and left the outer blueprints open to your strike, how else could I have measured just how fiercely this anomalous variable you call a \"bond\" could burn?",
+        "jpn": "私が意図的に中核の威圧を収め、外層の設計図を開放して貴様らにぶつけさせなければ、「絆」とやら呼ばれるその異常変数が一体どこまで燃え上がるか、どうやって計測できようか？",
+        "kor": "내가 스스로 핵심 위압을 거두고 외곽 청사진을 내주어 부딪히게 하지 않았다면, 그대들이 입에 올리는 '유대'라는 이름의 이상 변수가 대체 어디까지 타오를 수 있는지 어찌 계측할 수 있었겠나?"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_124",
+      "speaker": "janus",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "测算……？我们拼尽全力的那一击……在您眼里，只是……一次测试吗……",
+        "jpn": "計測……？私たちが全力を懸けたあの一撃が……あなたにとっては、ただの……テストだったんですか……。",
+        "eng": "Measured...? That strike we poured everything into... to you, it was just... a test...?",
+        "kor": "계측……? 우리가 온 힘을 다해 날린 그 일격이…… 당신 눈에는 그저…… 한 번의 테스트였단 말인가요……?"
+      },
+      "expression": "worried",
+      "voice": "ch04_124.ogg",
+      "voice_style": "teary",
+      "caption": "涙ぐんで少し震える若い女性の柔らかい声。心細さと申し訳なさで小さく詰まりながら話す。",
+      "voice_reference": "default",
+      "voice_seconds": 11.271
+    },
+    {
+      "id": "ch04_125",
+      "speaker": "architect",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "令人惊叹的火花。超越常规棋子数倍的共鸣强度——你们已经证明了自己值得被记录在尖塔的观测日志里。",
+        "eng": "A remarkable spark. Resonance intensity several times beyond ordinary pieces—you have proven yourselves worthy of entry in the Spire's observation log.",
+        "jpn": "驚嘆に値する火花だ。通常の駒を数倍も上回る共鳴強度――貴様らは尖塔の観測日誌に記録される価値を証明した。",
+        "kor": "놀라운 불꽃이군. 평범한 장기말을 몇 배나 웃도는 공명 강도――그대들은 첨탑의 관측 일지에 기록될 가치를 스스로 증명했다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_126",
+      "speaker": "architect",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "可惜，火花终究只是火花。在绝对的构造与位格面前，你们此刻的力量，甚至还没触及真正的门槛。",
+        "eng": "Pity, however, that a spark remains only a spark. Before absolute architecture and rank, your present strength has not even brushed the true threshold.",
+        "jpn": "だが惜しいことに、火花は所詮火花に過ぎぬ。絶対的な構造と位階の前にあっては、今の貴様らの力など、真の敷居にすら届いていないのだ。",
+        "kor": "허나 애석하게도 불꽃은 결국 불꽃일 뿐. 절대적인 구조와 위계 앞에서 지금 그대들의 힘은 진정한 문턱에조차 닿지 못했다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_127",
+      "speaker": "commander",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "可恶……！雅努斯，抓紧我——！",
+        "eng": "Damn it...! Janus, hold onto me—!",
+        "jpn": "くそっ……！ジェーナス、しっかり掴まれ――！",
+        "kor": "젠장……! 제너스, 내 손 꽉 잡아――!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_128",
+      "speaker": "architect",
+      "scene": "architect_aftermath",
+      "text": {
+        "zhs": "样本收集完毕。等你们真正具备改写蓝图的资格之前——先回到你们最初醒来的地方去吧。",
+        "eng": "Specimen collection complete. Until you truly possess the qualification to rewrite the blueprint—return first to the place where you first awoke.",
+        "jpn": "標本の収集を完了する。貴様らが真に設計図を書き換える資格を得るその時まで――まずは、最初に目覚めた場所へと戻るがいい。",
+        "kor": "표본 수집을 완료했다. 그대들이 진정 청사진을 고쳐 쓸 자격을 갖추기 전까지는――우선 처음 눈을 떴던 곳으로 돌아가거라."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_129",
+      "speaker": "narrator",
+      "scene": "abyss_fall",
+      "text": {
+        "zhs": "建筑师轻轻合拢五指。没有任何惊天动地的轰鸣，却有一股无法违抗、凌驾于一切物理与卡牌规则之上的绝对力量轰然压下！",
+        "eng": "The Architect gently closed his five fingers. Without any earth-shaking roar, an irresistible, absolute force—standing high above all laws of physics and cards alike—came crashing down!",
+        "jpn": "建築士が五本の指を静かに閉じた。天地を揺るがす轟音ひとつなく、しかし物理もカードの法則もすべてを超越した抗い難い絶対の力が、轟然と押し寄せた！",
+        "kor": "건축가가 다섯 손가락을 조용히 오므렸다. 천지를 뒤흔드는 굉음 하나 없었지만, 모든 물리 법칙과 카드의 규칙 위에 군림하는 거역할 수 없는 절대적인 힘이 묵직하게 내리꽂혔다!"
+      },
+      "effect": "flash",
+      "expression": "normal",
+      "opponent": "none"
+    },
+    {
+      "id": "ch04_130",
+      "speaker": "narrator",
+      "scene": "abyss_fall",
+      "text": {
+        "zhs": "脚下的镜面平台瞬间如第一章翻转的海面般彻底倒扣！天地颠倒，纯白的穹顶碎裂成漫天向下倾泻的星河，无数层塔楼的虚影在视野两侧疯狂倒退！",
+        "eng": "The mirror platform beneath us flipped completely upside down, just like the sea back in Chapter 1! Heaven and earth inverted; the pure white dome shattered into a downward torrent of stars, while phantoms of countless Spire floors blurred wildly upward past our eyes!",
+        "jpn": "足元の鏡面台座が、第一章で反転した海面のように一瞬で裏返った！天地が逆転し、純白の天蓋は降り注ぐ無数の星河となって砕け散り、無数の塔の階層の残像が視界の両脇を猛烈な勢いで逆流し始めた！",
+        "kor": "발밑의 거울 단상이 제1장에서 뒤집혔던 바다처럼 순식간에 거꾸로 뒤집혔다! 천지가 전복되고 순백의 천장은 아래로 쏟아지는 은하수처럼 부서져 내렸으며, 무수한 탑의 층계 환영들이 시야 양옆으로 미친 듯이 거꾸로 스쳐 지나갔다!"
+      },
+      "effect": "shake",
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_131",
+      "speaker": "janus",
+      "scene": "abyss_fall",
+      "text": {
+        "zhs": "呀啊……！又在往下掉……视野越来越黑了……指挥官……您在……哪里……？",
+        "jpn": "ひゃっ……！また落ちていく……目が真っ暗になって……指揮官……どこに……？",
+        "eng": "Kyaa...! We're falling again... Everything's going dark... Commander... where... are you...?",
+        "kor": "꺄악……! 또 떨어지고 있어요…… 앞이 점점 깜깜해져서…… 지휘관님…… 어디에…… 계세요……?"
+      },
+      "expression": "worried",
+      "voice": "ch04_131.ogg",
+      "voice_style": "weak",
+      "caption": "力を使い果たした若い女性の、か細く弱々しい息混じりの声。途切れがちに優しく。",
+      "voice_reference": "default",
+      "voice_seconds": 10.817
+    },
+    {
+      "id": "ch04_132",
+      "speaker": "commander",
+      "scene": "abyss_fall",
+      "text": {
+        "zhs": "我在这里！抓住我的手，别松开！",
+        "eng": "I'm right here! Grab my hand—don't let go!",
+        "jpn": "ここにいる！俺の手を掴め、絶対に離すな！",
+        "kor": "나 여기 있어! 내 손 잡아, 절대 놓지 마!"
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_133",
+      "speaker": "narrator",
+      "scene": "abyss_fall",
+      "text": {
+        "zhs": "在失重与剧痛撕扯意识的黑暗漩涡里，一只沾满灰尘、却拼命伸过来的小手准确无误地扣住了我的手腕——恰好按在彼此腕间那枚依旧冰凉完整的「碧波玻璃」上。",
+        "eng": "Inside that dark vortex tearing at consciousness with weightlessness and agony, a small, dust-smudged hand reaching out desperately locked unerringly onto my wrist—pressing right over the still-intact, cool Sea Glass between us.",
+        "jpn": "無重力と激痛が意識を引き裂く闇の渦の中で、埃にまみれながらも必死に伸ばされた小さな手が、寸分の狂いもなく俺の手首を掴み取った――ちょうどお互いの手首にある、なおも冷たく無傷のままの「シーグラス」の上を強く押さえつけるように。",
+        "kor": "무중력과 극심한 고통이 의식을 찢어 발기는 어둠의 소용돌이 속에서, 먼지 묻은 작은 손 하나가 필사적으로 뻗어 나와 어김없이 내 손목을 움켜쥐었다――마침 서로의 손목에 온전하고 서늘하게 남아 있던 '바다 유리' 위로 꼭 겹쳐지듯이."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_134",
+      "speaker": "janus",
+      "scene": "abyss_fall",
+      "text": {
+        "zhs": "对不起……明明只差一点点……对不起，雅努斯还是没能保护好指挥官……",
+        "jpn": "ごめんなさい……あと少しだったのに……ごめんなさい、ジェーナス、やっぱり指揮官を守りきれなくて……。",
+        "eng": "I'm sorry... Even though we were so close... I'm sorry, Janus still couldn't protect the Commander...",
+        "kor": "죄송해요…… 정말 조금만 더 가면 됐는데…… 죄송해요, 제너스가 또 지휘관님을 제대로 지켜 드리지 못해서……"
+      },
+      "expression": "worried",
+      "voice": "ch04_134.ogg",
+      "voice_style": "weak",
+      "caption": "力を使い果たした若い女性の、か細く弱々しい息混じりの声。途切れがちに優しく。",
+      "voice_reference": "default",
+      "voice_seconds": 12.155
+    },
+    {
+      "id": "ch04_135",
+      "speaker": "commander",
+      "scene": "abyss_fall",
+      "text": {
+        "zhs": "别道歉……你已经做得比谁都好了。只要我们两个都还在，就不算输。",
+        "eng": "Don't apologize... You already did better than anyone else could. As long as the two of us are still here, we haven't lost.",
+        "jpn": "謝るな……お前はもう誰よりもよくやった。俺たち二人が生きている限り、まだ負けちゃいない。",
+        "kor": "사과하지 마…… 넌 이미 누구보다도 잘 싸웠어. 우리 둘 다 아직 무사한 한, 진 게 아니야."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_136",
+      "speaker": "janus",
+      "scene": "abyss_fall",
+      "text": {
+        "zhs": "……嗯……这一次……手没有松开……太好了……",
+        "jpn": "……はい……今度も……手は離れませんでしたね……よかった……。",
+        "eng": "...Yes... This time... our hands didn't let go... thank goodness...",
+        "kor": "……네…… 이번에는…… 손을 놓지 않았네요…… 다행이에요……"
+      },
+      "expression": "smile",
+      "voice": "ch04_136.ogg",
+      "voice_style": "weak",
+      "caption": "力を使い果たした若い女性の、か細く弱々しい息混じりの声。途切れがちに優しく。",
+      "voice_reference": "default",
+      "voice_seconds": 8.67
+    },
+    {
+      "id": "ch04_137",
+      "speaker": "narrator",
+      "scene": "abyss_fall",
+      "text": {
+        "zhs": "她的声音渐渐轻得像一缕海风，紧攥着我袖口的手指却始终没有放松一分。随后，无边无际的黑暗彻底吞没了我们的意识。",
+        "eng": "Her voice faded until it was light as a sea breeze, yet the fingers gripping my sleeve never loosened by a fraction. Then, boundless darkness swallowed our consciousness whole.",
+        "jpn": "彼女の声は一筋の海風のようにかすかになっていったが、俺の袖口を握りしめる指先の力だけは一分も緩むことがなかった。やがて、果てしない闇が俺たちの意識を完全に飲み込んだ。",
+        "kor": "그녀의 목소리는 한 줄기 바닷바람처럼 옅어져 갔지만, 내 소맷자락을 꼭 쥔 손가락만큼은 끝내 조금도 풀리지 않았다. 뒤이어 끝없는 어둠이 우리의 의식을 완전히 삼켜 버렸다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_138",
+      "speaker": "narrator",
+      "scene": "bottom_return",
+      "text": {
+        "zhs": "……不知过了多久。",
+        "eng": "...Who knows how much time had passed.",
+        "jpn": "……どれほどの時が過ぎたのか。",
+        "kor": "……얼마나 시간이 흘렀을까."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch04_139",
+      "speaker": "narrator",
+      "scene": "bottom_return",
+      "text": {
+        "zhs": "失重感消失了。背下重新传来冰冷坚硬的触感，湿漉漉的青苔气味钻进鼻腔，远处石廊深处隐约响起黏液拖行的细微声响。",
+        "eng": "The weightlessness was gone. Cold, hard stone pressed against my back once more; the damp scent of moss crept into my nostrils, and somewhere deep down the stone corridor came the faint wet scraping of something dragging.",
+        "jpn": "無重力感は消えていた。背中の下には再び冷たく硬い感触が戻り、湿った苔の匂いが鼻腔をくすぐり、遠く石廊の奥からは粘液を引きずるような微かな音が響いてくる。",
+        "kor": "무중력감은 사라져 있었다. 등 뒤로 다시 차갑고 단단한 감촉이 전해졌고, 눅눅한 이끼 냄새가 코끝을 찔렀으며, 저 멀리 돌 복도 안쪽에서 점액질이 끌리는 듯한 희미한 소리가 들려왔다."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch04_140",
+      "speaker": "narrator",
+      "scene": "bottom_return",
+      "text": {
+        "zhs": "这里不是第三层的荣耀之殿，也不是温暖的小屋，更不是纯白的绝顶。——我们又回到了第一天睁开眼时的那座塔底壁龛旁。",
+        "eng": "This wasn't the third floor's Hall of Glory, nor the warm little room, much less the pure white summit. —We were back beside that same alcove at the bottom of the Spire where we had first opened our eyes.",
+        "jpn": "ここは第三層の栄光の殿堂でも、あの温かい小部屋でも、ましてや純白の頂でもない。――俺たちは、最初の日に目を開けたあの塔底の壁龕のそばへと戻ってきていたのだ。",
+        "kor": "이곳은 제3층의 영광의 전당도, 따스한 작은 방도, 하물며 순백의 정상도 아니었다. ――우리는 첫날 눈을 떴던 바로 그 탑 바닥의 벽감 곁으로 다시 돌아와 있었다."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch04_141",
+      "speaker": "narrator",
+      "scene": "bottom_return",
+      "text": {
+        "zhs": "昏迷中的两人彼此依偎在冰冷的石壁边，十指依然紧紧相扣。腕间的两枚碧波玻璃完好无损，发侧的小黑猫发夹和腰间的铜铃也静静留在原处。",
+        "eng": "Unconscious, the two of us leaned together against the cold stone wall, our fingers still tightly intertwined. Both Sea Glass bracelets on our wrists remained unscathed, while the little black cat hairpin at her temple and the brass bell at her waist stayed quietly in place.",
+        "jpn": "意識を失ったままの二人は冷たい石壁に寄り添い、十本の指はなおも固く絡み合っていた。手首の二つのシーグラスは無傷のままで、髪元の小さな黒猫のヘアピンと腰の銅鈴も静かに元の場所に残っていた。",
+        "kor": "의식을 잃은 두 사람은 차가운 돌벽 곁에 서로 기댄 채, 여전히 열 손가락을 꼭 깍지 끼고 있었다. 손목의 두 바다 유리는 흠집 하나 없었고, 머리의 작은 검은 고양이 머리핀과 허리춤의 구리 방울도 고요히 제자리에 남아 있었다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_142",
+      "speaker": "narrator",
+      "scene": "bottom_return",
+      "text": {
+        "zhs": "在他们身旁，那本已经写满大半的《归航日记》静静摊开在青苔上。经历了建筑师的绝对力量，所有卡牌皆已归零沉寂，唯独这本日记一页未损。",
+        "eng": "Beside them, that Homeward Diary already more than half-filled lay quietly open upon the moss. Having endured the Architect's absolute power, every card had reset to zero and fallen silent—yet not a single page of this diary had been harmed.",
+        "jpn": "二人のそばでは、すでに半分以上が書き込まれた『帰航日誌』が苔の上に静かに開かれていた。建築士の絶対的な力を経て、すべてのカードは零へと還り沈黙したにもかかわらず、この日誌だけは一ページたりとも損なわれていなかった。",
+        "kor": "두 사람 곁에는 이미 절반 이상이 채워진 《귀항 일기》가 이끼 위에 조용히 펼쳐져 있었다. 건축가의 절대적인 힘을 겪고 모든 카드는 영점으로 돌아가 침묵했으나, 오직 이 일기장만큼은 단 한 장도 상하지 않았다."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_143",
+      "speaker": "narrator",
+      "scene": "bottom_return",
+      "text": {
+        "zhs": "而在无人看见的千丈之上，纯白殿堂的蓝图光轮重新恢复了亘古不变的运转。",
+        "eng": "Meanwhile, ten thousand zhang above where no eye could see, the blueprint halos of the pure white hall resumed their eternal, unchanging rotation.",
+        "jpn": "そして人知れぬ千丈のはるか上空では、純白の殿堂の設計図の光輪が再び永遠不変の運行を取り戻していた。",
+        "kor": "한편 아무도 보지 않는 천 길 위에서는, 순백의 전당에 걸린 청사진 빛고리들이 다시 영겁토록 변치 않는 운행을 재개하고 있었다."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch04_144",
+      "speaker": "narrator",
+      "scene": "bottom_return",
+      "text": {
+        "zhs": "唯有建筑师独自停在原地，低头看着自己胸口最内侧的一缕规则光带——那里不知何时竟留下了一道极细、极淡、无论蓝图如何自动演算都无法立刻抹平的海蓝色焦痕。",
+        "eng": "Only the Architect paused alone where he stood, lowering his head to gaze at the innermost ribbon of law across his own chest—where, at some unknown moment, an exceedingly thin, faint sea-blue scorch mark had been left behind, one that no automatic calculation of the blueprints could immediately erase.",
+        "jpn": "ただ建築士だけは一人その場に立ち止まり、自らの胸元の最も内側に巡る法則の光の帯を見下ろしていた――そこにはいつの間にか、どれほど設計図が自動演算を行おうともすぐには消し去れない、ごく細く淡い海青色の焦げ跡が残されていたのだ。",
+        "kor": "오직 건축가만이 홀로 그 자리에 멈춰 서서, 자신의 가슴 가장 안쪽에 흐르는 규칙의 빛띠를 내려다보았다――그곳에는 어느새 청사진이 아무리 자동 연산을 돌려도 당장 지워지지 않는, 극도로 가늘고 옅은 바닷빛 그을음 자국 하나가 남아 있었다."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "opponent": "architect:idle"
+    },
+    {
+      "id": "ch04_145",
+      "speaker": "architect",
+      "scene": "bottom_return",
+      "text": {
+        "zhs": "……奇怪。外层外壳已全部重构，为何这道由“记忆”烧出的划痕，没有随之归零？",
+        "eng": "...Strange. The outer shell has been entirely reconstructed; why did this scratch burned by \"memory\" not reset to zero along with it?",
+        "jpn": "……奇妙だな。外殻はすべて再構築されたというのに、なぜ「記憶」によって焼き付けられたこの傷跡だけは、ともに零へと戻らぬのだ？",
+        "kor": "……기이하군. 외곽 껍질은 전부 재구축되었거늘, 어째서 '기억'이 태워 남긴 이 생채기만큼은 함께 영점으로 돌아가지 않은 것이지?"
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch04_146",
+      "speaker": "narrator",
+      "scene": "bottom_return",
+      "text": {
+        "zhs": "绝顶之上陷入了短暂而深沉的沉默。与此同时，在漆黑潮湿的塔底，摊开的日记本最末一页忽然泛起了一星极微弱、却无比倔强的淡蓝微光。",
+        "eng": "A brief, profound silence settled over the summit. At that very same moment, at the dark, damp bottom of the Spire, the final page of the open diary suddenly kindled with a single faint yet fiercely stubborn spark of pale blue light.",
+        "jpn": "頂の上には短くも深い沈黙が訪れた。それと同時に、暗く湿った塔の底では、開かれた日誌の最後のページに突如としてごく微かでありながら、何よりも頑強な淡い青の微光が一筋灯った。",
+        "kor": "정상 위에는 짧지만 깊은 침묵이 내려앉았다. 그와 동시에 어둡고 축축한 탑 바닥에서는, 펼쳐진 일기장의 맨 끝장에 문득 아주 미약하지만 누구보다도 완강한 옅은 푸른 미광이 한 점 피어올랐다."
+      },
+      "expression": "normal",
+      "portrait": false,
+      "opponent": "none"
+    },
+    {
+      "id": "ch04_147",
+      "speaker": "narrator",
+      "scene": "bottom_return",
+      "text": {
+        "zhs": "微光映着第一章最初写下的那行字——“两个人，都平安。”",
+        "eng": "That faint glow illuminated the line first written back in Chapter 1—\"We're both safe.\"",
+        "jpn": "その微かな光は、第一章で最初に書き記されたあの言葉――「二人とも、無事。」を静かに照らし出していた。",
+        "kor": "희미한 불빛은 제1장에서 처음 적었던 그 한 줄――\"두 사람 모두, 무사함.\"을 조용히 비추고 있었다."
+      },
+      "expression": "normal",
+      "portrait": false
+    },
+    {
+      "id": "ch04_148",
+      "speaker": "narrator",
+      "scene": "bottom_return",
+      "text": {
+        "zhs": "雅努斯的睫毛轻轻颤动了一下，仿佛在沉睡中听见了遥远的海浪。",
+        "eng": "Janus's eyelashes fluttered lightly, as though she had heard distant ocean waves in her sleep.",
+        "jpn": "ジェーナスのまつ毛がかすかに震えた。まるで眠りの中で、遠い海の波音を聞いたかのように。",
+        "kor": "제너스의 속눈썹이 가볍게 파르르 떨렸다. 마치 깊은 잠 속에서 아득한 파도 소리라도 들은 것처럼."
+      },
+      "expression": "normal"
+    },
+    {
+      "id": "ch04_149",
+      "speaker": "janus",
+      "scene": "bottom_return",
+      "text": {
+        "zhs": "……指挥官……？下次……我们再一起……往上走吧……",
+        "jpn": "……指揮官……？次も……また一緒に……登りましょうね……。",
+        "eng": "...Commander...? Next time... let's climb up... together again...",
+        "kor": "……지휘관님……? 다음에도…… 우리 다시 같이…… 올라가요……"
+      },
+      "expression": "worried",
+      "voice": "ch04_149.ogg",
+      "voice_style": "weak",
+      "caption": "力を使い果たした若い女性の、か細く弱々しい息混じりの声。途切れがちに優しく。",
+      "voice_reference": "default",
+      "voice_seconds": 8.439
+    },
+    {
+      "id": "ch04_150",
+      "speaker": "narrator",
+      "scene": "bottom_return",
+      "text": {
+        "zhs": "第四章 · 完",
+        "eng": "End of Chapter 4",
+        "jpn": "第四章・完",
+        "kor": "제4장 끝"
+      },
+      "end_chapter": true,
+      "expression": "normal",
+      "portrait": false,
+      "props": []
+    }
+  ]
+}

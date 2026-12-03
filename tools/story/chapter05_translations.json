@@ -1,0 +1,1135 @@
+{
+  "lines": {
+    "ch05_001": {
+      "eng": "The towering doors slid open slowly, and that familiar pure-white radiance spilled through the gap once more, illuminating the dust-speckled tips of our shoes.",
+      "jpn": "巨大な扉がゆっくりと滑り開き、見慣れた純白の輝きが隙間から再びあふれ出して、微かな埃をかぶった私たちの靴先を照らした。",
+      "kor": "거대한 문이 천천히 열리며 익숙한 순백의 빛이 문틈 사이로 다시금 흘러나와, 먼지가 내려앉은 우리 두 사람의 구두 끝을 비추었다."
+    },
+    "ch05_002": {
+      "eng": "Since the first time an absolute force cast us back to the bottom of the Spire, we had lost count of how many days and nights had passed. The second climb, the third, the fifth, the seventh... Every time we started again, we rested in that corridor cabin, wrote in the diary, and honed our deck a little sharper.",
+      "jpn": "絶対的な力によって塔の底へ送り返されたあの日から、どれだけの昼夜が過ぎたのかもう数えきれない。二度目、三度目、五度目、七度目……登り直すたびに、私たちはあの回廊の小部屋で息を整え、日記を綴り、デッキをさらに鋭く磨き上げてきた。",
+      "kor": "절대적인 힘에 의해 탑의 바닥으로 되돌려진 첫 번째 날 이후로, 그사이에 몇 번의 밤낮이 흘렀는지조차 잊어버렸다. 두 번째, 세 번째, 다섯 번째, 일곱 번째…… 다시 올라올 때마다 우리는 그 회랑의 작은 방에서 숨을 고르고, 일기를 쓰고, 덱을 더욱 날카롭게 다듬어 왔다."
+    },
+    "ch05_003": {
+      "eng": "Today was our eighth time standing before these doors. Even the Test Subject on the third floor had barely managed to slow us down; when the fight ended, we were in better condition than on any of our seven previous climbs.",
+      "jpn": "今日で、この扉の前に立つのは八度目になる。三階の実験体さえ、もはや私たちの足を長く止めることはできなかった。戦闘が終わった時点で、私たちの状態はこれまでの七回の中で最も万全だった。",
+      "kor": "오늘은 우리가 이 문 앞에 서는 여덟 번째 날이다. 3층의 실험체조차 우리의 발목을 오래 붙잡지 못했고, 전투가 끝났을 때의 상태는 앞선 일곱 번 중 그 어느 때보다도 온전했다."
+    },
+    "ch05_004": {
+      "eng": "Our potions are full, and our draw order is lined up. This time, we should really be able to push him to his limit. Ready, Janus?",
+      "jpn": "ポーションは満タン、手札の順番も完璧に整えてある。今度こそ、あいつを本気にさせられるはずだ。……ジェーナス？",
+      "kor": "포션도 가득 채웠고, 손패 순서도 다 맞췄어. 이번에는 정말 저 녀석의 한계를 끌어낼 수 있을 거야. 제너스?"
+    },
+    "ch05_005": {
+      "eng": "A beat passed before any movement came from beside me. Turning my head, I saw Janus gazing abstractedly at the cold, pale light seeping through the doors, her fingers unconsciously clutching the worn, dog-eared Homeward Diary kept close against her chest.",
+      "jpn": "隣から返事があるまで、ほんの一拍の間があった。顔を向けると、ジェーナスは扉の隙間から漏れる冷たいほど白い光を見つめたまま呆然と立ち尽くし、手には使い込まれて端の毛羽立った『帰航日誌』を無意識にぎゅっと握りしめていた。",
+      "kor": "곁에서 한 박자 늦게서야 움직임이 전해졌다. 고개를 돌리자, 제너스가 문틈으로 새어 나오는 차가울 만큼 하얀 빛을 멍하니 바라본 채, 손으로는 어느새 가장자리가 닳아 해진 《귀항 일기》를 무의식중에 꼭 쥐고 있었다."
+    },
+    "ch05_006": {
+      "eng": "I wasn't sure which climb it had started on, but whenever we stood before these doors again, her movements would lag half a beat behind how lively she was in the cabin below—yet the moment I called her name, she always hid that brief daze away.",
+      "jpn": "何回目からだったか、この扉の前に戻ってくるたび、彼女の動きは下の階の小部屋にいる時より半拍ほど遅れるようになっていた――それでも私が名前を呼ぶと、彼女はその一瞬の迷いをすぐに隠してしまうのだ。",
+      "kor": "언제부터였을까, 다시 이 문 앞에 설 때마다 그녀의 움직임은 아래층 작은 방에 있을 때보다 반 박자씩 느려지곤 했다. 하지만 내가 이름을 부르기만 하면, 그녀는 언제나 그 짧은 멍함을 금세 감추어 버렸다."
+    },
+    "ch05_007": {
+      "eng": "Ah... I'm sorry! Janus just spaced out for a second... Yes! This time, we're definitely going to be okay!",
+      "kor": "아…… 죄송해요! 제너스가 잠깐 딴생각을 해서…… 네! 이번에는 틀림없이 괜찮을 거예요!"
+    },
+    "ch05_008": {
+      "eng": "She gave a determined nod, yet the instant her hand slipped into mine, her fingertips felt noticeably colder than they had right after defeating the Test Subject. Thinking it was only pre-battle nerves, I gave the back of her hand a gentle squeeze and stepped into the sea of light beside her.",
+      "jpn": "彼女は力強く頷いた。だが、私の手のひらを握り返したその瞬間、彼女の指先は先ほど実験体を倒した直後よりもずっと冷たくなっていた。戦う前の緊張だろうと思い込み、私はそっと彼女の手の甲を包み込んで、並んで光の海へと踏み出した。",
+      "kor": "그녀는 힘차게 고개를 끄덕였지만, 내 손을 맞잡은 그 순간 손끝은 방금 실험체를 쓰러뜨렸을 때보다도 훨씬 차가워져 있었다. 나는 그저 결전을 앞둔 긴장감 때문이라 여기며 그녀의 손등을 가만히 감싸 쥔 채, 나란히 빛의 바다로 발을 내디뎠다."
+    },
+    "ch05_009": {
+      "eng": "The blinding white cleared. A boundless mirrored platform, suspended golden blueprints spinning slowly in the air, and the figure standing at the center of the halos—cold and unyielding as a divine straightedge. For the eighth time, The Architect was waiting right where he promised.",
+      "jpn": "白い光が晴れる。果てしない鏡面の足場、宙に浮かび回転する黄金の設計図、そして光輪の中央に神の定規のように冷徹に佇む影――八度目もまた、建築士はそこに待ち構えていた。",
+      "kor": "하얀 빛이 걷혔다. 끝없는 거울 바닥, 공중에 떠서 회전하는 황금빛 청사진, 그리고 빛의 고리 한가운데 신의 자처럼 차갑게 서 있는 실루엣――여덟 번째에도, 건축가는 어김없이 그 자리에서 우리를 기다리고 있었다."
+    },
+    "ch05_010": {
+      "eng": "The eighth time. Even your footsteps upon entering were one point four seconds shorter than the seventh. You truly are the most persistent set of variables.",
+      "jpn": "八度目か。入場の足音すら七度目より一・四秒短縮されている。実に最も執着心の強い変数群だ。",
+      "kor": "여덟 번째군. 입장하는 발소리마저 일곱 번째보다 1.4초 빨라졌다. 참으로 지독하리만치 집요한 변수들이로군."
+    },
+    "ch05_011": {
+      "eng": "Save the small talk. Everything you taught us across the last seven tries, we're paying back in full right now. —Go, Janus!",
+      "jpn": "無駄口はそこまでだ。これまでの七回でお前が教えてくれたすべてを、今回まとめて返してやる。――行こう、ジェーナス！",
+      "kor": "쓸데없는 소리는 집어치워. 앞선 일곱 번 동안 네가 가르쳐 준 걸 이번엔 전부 되돌려 주마. ――가자, 제너스!"
+    },
+    "ch05_012": {
+      "eng": "Yes! The left halo shifted half a beat earlier than last time—\"Escape into Smoke\"! Commander, now!",
+      "kor": "네! 왼쪽 빛의 고리가 지난번보다 반 박자 빨라요――「연막 속으로」! 지휘관님, 지금이에요!"
+    },
+    "ch05_013": {
+      "eng": "Our offense and defense had long since settled into a rhythm as natural as breathing. The Architect's three opening platinum beams were cleanly severed by a precisely timed wall of dense white smoke; in the same breath, a flurry of stickers chained seamlessly into \"Ambush Strike,\" slamming thunderously into the geometric barrier!",
+      "jpn": "私たちの攻防はもはや呼吸のように噛み合っていた。建築士が放った初手の白銀の光条三本を、的確に立ち昇らせた濃密な白煙が見事に断ち切る。間髪入れず舞い散るステッカーと「奇襲」が継ぎ目なく繋がり、幾何学の光幕へ轟音とともに叩き込まれた！",
+      "kor": "우리의 공방은 이미 호흡처럼 자연스럽게 맞물려 있었다. 건축가가 처음 쏘아낸 세 줄기 백금 광선은 정확한 타이밍에 피어오른 짙은 하얀 연막에 그대로 꺾였고, 곧바로 쏟아진 스티커와 「기습의 일격」이 빈틈없이 이어지며 기하학적인 빛의 장막을 거세게 강타했다!"
+    },
+    "ch05_014": {
+      "eng": "While his outer rules are still shifting—use \"Dawn's Oath\" to call out every single card in the diary!",
+      "jpn": "外側のルールが切り替わるこの隙に、「朝焼けの誓い」で日誌の中のカードをすべて呼び出すんだ！",
+      "kor": "바깥쪽 규칙이 전환되는 지금 틈을 노려! 「새벽빛의 서약」으로 일기 속 카드를 전부 불러내자!"
+    },
+    "ch05_015": {
+      "eng": "\"Dawn's Oath\"! ...Please answer us, diary!",
+      "kor": "「새벽빛의 서약」……! 부디 저희의 부름에 응답해 주세요, 일기장!"
+    },
+    "ch05_016": {
+      "eng": "Hundreds of azure streams of light surged roaring out of the pages, brighter and more disciplined than on our fourth, sixth, or seventh attempts! A clean fracture cracked across the outer blueprint, exposing that faint blue hairline scar over The Architect's chest—the one that had never quite healed since our very first clash!",
+      "jpn": "幾百もの碧い光の奔流がページから轟々と溢れ出し、四度目や六度目、七度目よりもはるかに澄み渡り整然と駆け抜けた！外層の設計図が音を立てて裂け、最初の激突以来ずっと消えずに残っていた、建築士の胸の淡い青い亀裂が露わになる！",
+      "kor": "수백 갈래의 푸른 빛줄기가 책장 사이에서 굉음을 내며 뿜어져 나왔다. 네 번째도, 여섯 번째도, 일곱 번째도 뛰어넘는 눈부시고 정갈한 빛이었다! 외곽의 청사진이 쩌적 갈라지며, 첫 번째 격돌 이후 단 한 번도 완전히 지워지지 않았던 건축가의 가슴 위 옅은 푸른 실금이 마침내 드러났다!"
+    },
+    "ch05_017": {
+      "eng": "Right there! That fracture is finally wide open—pour every last drop of resonance into it! This time we'll break straight through!",
+      "jpn": "そこだ！あの亀裂がついに完全に露出した――残りの共鳴をすべて叩き込め、今度こそ貫ける！",
+      "kor": "바로 거기야! 저 실금이 마침내 완전히 드러났어――마지막 공명을 전부 쏟아붓자, 이번엔 틀림없이 뚫을 수 있어!"
+    },
+    "ch05_018": {
+      "eng": "Understood! Once we pierce right through there... the door home will open... As long as we win...!",
+      "kor": "알겠어요! 저곳을 꿰뚫기만 하면…… 돌아가는 문이 열릴 거예요…… 이기기만 하면……!"
+    },
+    "ch05_019": {
+      "eng": "In the tenth of a second when every azure starlight converged to its peak, poised to crash down upon that hairline scar—",
+      "jpn": "すべての碧い星光が頂点へと収束し、その細い亀裂へ向けて轟然と降り注ごうとした、ほんの〇・一秒の刹那――",
+      "kor": "모든 푸른 별빛이 정점으로 모여들어, 그 가느다란 실금을 향해 쏟아져 내리기 직전의 0.1초――"
+    },
+    "ch05_020": {
+      "eng": "That resonance, which should have surged forward unstoppable and razor-sharp, trembled faintly in midair without the slightest warning.",
+      "jpn": "何ものにも阻まれず鋭く突き進むはずだった共鳴の光が、何の前触れもなく宙でわずかに揺らいだのだ。",
+      "kor": "거침없이 벼려져 날아가야 할 공명의 빛이, 아무런 예고도 없이 허공에서 미세하게 흔들렸다."
+    },
+    "ch05_021": {
+      "eng": "It wasn't exhaustion, nor a misplayed card. It felt more like a bowstring drawn to its utmost limit—until, at the exact instant of release, the archer's fingertips hesitated for an imperceptible fraction of a heartbeat, as though afraid that once that arrow struck true, everything would turn to the next page.",
+      "jpn": "体力の限界でも、カードの出し間違いでもない。それはまるで極限まで引き絞った弓弦を放つ瞬間、射手の指先がわずかに躊躇ったかのようだった――その一矢が本当に的を射抜いてしまえば、すべてが終わってしまうと恐れているかのように。",
+      "kor": "체력이 다한 것도, 카드를 잘못 낸 것도 아니었다. 그것은 마치 끝까지 당긴 활시위를 놓는 순간, 시위를 잡은 손끝이 알아채기 힘들 만큼 미세하게 망설인 듯한 감각――마치 그 화살이 정말로 명중해 버리면 모든 것이 다음 장으로 넘어가 버릴까 두려워하는 것처럼."
+    },
+    "ch05_022": {
+      "eng": "Huh...? What happened... The light suddenly dimmed...?! Even though it was shining so brightly just a second ago...!",
+      "kor": "어……? 왜 이러지…… 빛이 갑자기 약해졌어요……?! 방금 전까지 저렇게 밝았는데……!"
+    },
+    "ch05_023": {
+      "eng": "To the master of the Spire's summit, that half-beat of hesitation was enough to decide the entire battle. The cold white geometric barrier snapped shut in an instant, effortlessly swallowing the suddenly dulled azure torrent and hurling it back!",
+      "jpn": "頂点に君臨する者の目には、その半拍の迷いだけで勝敗を決するに十分だった。冷たい純白の幾何学光幕が瞬時に収束し、鋭さを失った碧の奔流を造作もなく呑み込み、跳ね返してくる！",
+      "kor": "정상의 주인 눈에는 그 반 박자의 지체만으로도 승부를 결정짓기에 충분했다. 차가운 순백의 기하학 장막이 순식간에 오므라들며, 순식간에 예리함을 잃은 푸른 격류를 대수롭지 않게 삼키고 되받아쳐 왔다!"
+    },
+    "ch05_024": {
+      "eng": "Watch out—fall back! Defensive formation!",
+      "jpn": "まずい――下がれ！防御陣形だ！",
+      "kor": "위험해――물러서! 방어 진형!"
+    },
+    "ch05_025": {
+      "eng": "Kyah...! My block shattered... ugh!",
+      "kor": "꺄악……! 방어도가 부서져서…… 윽!"
+    },
+    "ch05_026": {
+      "eng": "That familiar, suffocating shockwave swept across the platform once more. We skidded back over a dozen paces, our knees slamming hard onto the mirrored floor as the cards in our hands dimmed and scattered, leaving a raw, burning ache in our chests.",
+      "jpn": "見覚えのある息苦しい衝撃波が、再び鏡面の舞台をなぎ払った。私たちは十数歩も後ろへ弾き飛ばされ、鏡の床に強く膝を打ちつけた。手の中のカードが次々と光を失って散らばり、胸の奥が焼けるように軋む。",
+      "kor": "익숙하고 숨이 막히는 반동의 충격파가 다시 한번 무대를 휩쓸었다. 우리는 열 걸음 넘게 뒤로 밀려나 거울 바닥에 무릎을 세게 찧었고, 손에 들었던 카드들이 빛을 잃은 채 흩어지며 가슴속이 쓰라리게 조여 왔다."
+    },
+    "ch05_027": {
+      "eng": "The eighth time. The exact same ending. We were immeasurably stronger than on our very first climb, yet still deadlocked right before the final step.",
+      "jpn": "八度目。まったく同じ結末だった。最初とは比べものにならないほど強くなったはずなのに、最後の最後でどうしても一歩届かない。",
+      "kor": "여덟 번째. 토씨 하나 다르지 않은 똑같은 결말이었다. 첫 번째보다 헤아릴 수 없을 만큼 강해졌는데도, 여전히 마지막 한 걸음 앞에서 꽉 막혀 버렸다."
+    },
+    "ch05_028": {
+      "eng": "Khh... Damn it. Our route, card order, shields—everything was pushed to perfection... Why does our resonance fall short by a single breath every single time at the final strike?",
+      "jpn": "くっ……ちくしょう。ルートも、カードの順番も、シールドも完璧だったはずだ……なのにどうして最後の一撃で、毎回あと一息のところで共鳴が途切れるんだ？",
+      "kor": "콜록…… 젠장. 경로도, 카드 순서도, 방어도도 극한까지 끌어올렸는데…… 왜 매번 마지막 일격에서만 공명이 한 끗 부족한 거지?"
+    },
+    "ch05_029": {
+      "eng": "I-I'm sorry, Commander... Janus couldn't hold out at the end again... Next time, on the ninth try, I'll steady my breathing even better...",
+      "kor": "죄, 죄송해요, 지휘관님…… 또 제너스가 마지막에 버티지 못해서…… 다음엔, 아홉 번째에는 꼭 호흡을 더 안정적으로 가다듬을게요……"
+    },
+    "ch05_030": {
+      "eng": "Bracing herself against the floor to stand, she instinctively gripped my sleeve, bracing for another sickening inversion of space and endless fall.",
+      "jpn": "彼女は床に手をついて立ち上がろうとしながら、いつものように私の袖をぎゅっと掴み、また始まる吐き気のするような空間の反転と底なしの墜落に身構えた。",
+      "kor": "그녀는 바닥을 짚고 일어나려다 습관처럼 내 소매를 꽉 움켜쥐며, 또다시 찾아올 역겨운 공간의 반전과 끝없는 추락을 맞이할 준비를 했다."
+    },
+    "ch05_031": {
+      "eng": "Yet this time, no hum of converging laws echoed from ahead.",
+      "jpn": "だが今回ばかりは、前方から規則が収束するあの低い唸り声はすぐには響かなかった。",
+      "kor": "하지만 이번에는, 앞쪽에서 규칙이 모여드는 그 낮은 웅명 소리가 곧바로 울려 오지 않았다."
+    },
+    "ch05_032": {
+      "eng": "The Architect halted his raised right hand. Standing quietly within his restored golden halos, he lowered his gaze to examine that faint blue hairline scar across his chest—unchanged by half a millimeter across seven tries—before slowly turning his cold stare back to us.",
+      "jpn": "建築士は掲げた右手を止めた。元の平穏を取り戻した黄金の光輪の中で静かに佇み、七回を経ても半ミリたりとも広がらなかった胸元の淡い青い亀裂を見下ろしてから、その冷たい視線をゆっくりと私たちへ向け直した。",
+      "kor": "건축가가 들어 올렸던 오른손을 멈추었다. 본래의 평온을 되찾은 황금빛 고리 안에 고요히 선 채, 일곱 번을 지나도록 0.5밀리미터조차 넓어지지 않은 가슴 위 옅은 푸른 실금을 내려다보던 그는, 이윽고 차가운 시선을 천천히 우리에게로 돌렸다."
+    },
+    "ch05_033": {
+      "eng": "Hold on.",
+      "jpn": "待て。",
+      "kor": "잠시 멈춰라."
+    },
+    "ch05_034": {
+      "eng": "Eight times now. Frankly speaking, as the constructor of this place, what I feel right now is not caution, but perplexity.",
+      "jpn": "八度目だ。率直に言おう。構築者として、私が今感じているのは警戒ではなく困惑だ。",
+      "kor": "여덟 번째다. 솔직히 말하자면, 구축자로서 내가 지금 느끼는 감정은 경계가 아니라 당혹감이다."
+    },
+    "ch05_035": {
+      "eng": "Your technique grows more precise with every attempt, your tactics more ruthless. Extrapolating from the scorch mark you left on your very first climb, you should have torn straight through my core defenses as early as the sixth.",
+      "jpn": "君たちの技術は回を追うごとに精密になり、戦術は冷徹さを増している。初回の交戦で残したあの焦げ跡を基準に演算すれば、遅くとも六度目には私の核心防衛線を突破していたはずなのだ。",
+      "kor": "너희의 기술은 매번 더 정밀해지고, 전술은 갈수록 냉혹해지고 있다. 첫 번째 교전 때 남긴 그 그을림을 기준으로 연산해 보면, 늦어도 여섯 번째에는 이미 내 핵심 방어선을 뚫었어야 옳다."
+    },
+    "ch05_036": {
+      "eng": "...What are you trying to say?",
+      "jpn": "……何が言いたいんだ？",
+      "kor": "……대체 무슨 말을 하고 싶은 거지?"
+    },
+    "ch05_037": {
+      "eng": "I just compared the waveform of your first climb with this eighth one. The first time you stood here, you were full of openings, yet your resolve was as pure as freshly quenched steel—single-mindedly set on shattering this wall and returning to your sea.",
+      "jpn": "先ほど、初回と八度目の波形を再照合してみた。初めてここに立った時、君たちは隙だらけだったにもかかわらず、その決意は焼き入れしたばかりの刃のように純粋だった――ただひたすら高い壁を砕き、あの海へ帰ることだけを見据えていた。",
+      "kor": "방금 첫 번째와 여덟 번째의 파형을 다시 대조해 보았다. 처음 이곳에 섰을 때 너희는 허점투성이였지만, 그 결의만큼은 방금 담금질한 칼날처럼 순수했다――오직 높은 벽을 부수고 저 바다로 돌아가겠다는 일념뿐이었지."
+    },
+    "ch05_038": {
+      "eng": "Yet ever since the third climb, whenever you genuinely close in on the threshold of the exit, an opposing drag appears out of nowhere inside that resonance you call your \"bond.\"",
+      "jpn": "だが三度目以降、本当に出口の敷居へ迫るたび、君たちが『絆』と呼ぶその共鳴の内部から、逆向きの引き戻す力が唐突に生じているのだ。",
+      "kor": "하지만 세 번째 이후부터, 정말로 출구의 문턱에 다다를 때마다 너희가 ‘유대’라 부르는 그 공명 안에서 정반대 방향으로 끌어당기는 힘이 뜬금없이 발생하고 있다."
+    },
+    "ch05_039": {
+      "eng": "The pure-white hall fell into a deathly silence. Without thinking, I turned to look at Janus beside me—and at that very moment, I felt her fingertips resting on the back of my hand go ice-cold, stiffening completely as if splashed with freezing water.",
+      "jpn": "純白の殿堂に死のような静寂が落ちた。私は思わず隣のジェーナスを振り返った――まさにその瞬間、私の手の甲に添えられていた彼女の指先が凍りついたように冷たくなり、氷水を浴びたかのように硬直するのがはっきり伝わってきた。",
+      "kor": "순백의 전당에 죽음 같은 정적이 내려앉았다. 나는 무의식중에 곁에 있는 제너스를 돌아보았다――바로 그 순간, 내 손등 위에 얹혀 있던 그녀의 손끝이 얼음물을 뒤집어쓴 것처럼 차갑게 식으며 완전히 굳어 버리는 것이 또렷하게 느껴졌다."
+    },
+    "ch05_040": {
+      "eng": "A fascinating paradox. With your mouths you cry out to leave the Spire and return to your comrades at port, while in the deepest recess of the heart, one of you is desperately holding back—quietly praying that this moment might never have to end.",
+      "jpn": "実に興味深い逆説だ。口では尖塔を出て母港の仲間の元へ帰ると言いながら、心の最も深い場所では、足を必死に引き止め、この時間が永遠に終わらないよう密かに祈っている者がいる。",
+      "kor": "흥미로운 역설이군. 입으로는 첨탑을 벗어나 모항의 동료들 곁으로 돌아가겠다고 외치면서, 마음속 가장 깊은 곳에서는 필사적으로 발걸음을 붙잡고 이 순간이 영원히 끝나지 않기를 몰래 기도하고 있는 자가 있으니."
+    },
+    "ch05_041": {
+      "eng": "It seems to me that one of you doesn't actually want to leave this place at all.",
+      "jpn": "見たところ、君たちのうちには、本当はここから離れたくないと思っている者がいるようだな。",
+      "kor": "내가 보기에, 너희 중에는 실은 이곳을 떠나고 싶지 않아 하는 자가 있는 것 같군."
+    },
+    "ch05_042": {
+      "eng": "When even your own heart clings to this Spire—with such half-hearted longing, of course you could never defeat me.",
+      "jpn": "己の心すらこの尖塔を引き止めているのだ――そんな半端な渇望を抱えたまま、私に勝てるはずがなかろう。",
+      "kor": "스스로의 마음마저 이 첨탑을 붙잡고 있는데――그런 반쪽짜리 갈망으로는 나를 이길 수 있을 리가 없지."
+    },
+    "ch05_043": {
+      "eng": "...! N-no... I don't... How could I ever...",
+      "kor": "……! 아, 아니에요…… 그런 게…… 제가 그럴 리가……"
+    },
+    "ch05_044": {
+      "eng": "Her protest was so faint the air nearly swallowed it whole, the last syllables trembling violently. Under the stark white glow, every trace of color drained from her face in an instant, leaving even her lips quivering.",
+      "jpn": "彼女の弁明は空気に呑み込まれそうなほど小さく、語尾が激しく震えていた。純白の光に照らされたその顔から一瞬にして血の気が引き、唇まで小刻みに震えている。",
+      "kor": "그녀의 변명은 공기에 삼켜질 듯 작았고, 끝음절이 격렬하게 떨리고 있었다. 순백의 빛을 받은 그녀의 얼굴에서 순식간에 핏기가 가셨고, 입술마저 잘게 떨리고 있었다."
+    },
+    "ch05_045": {
+      "eng": "Janus...?",
+      "jpn": "ジェーナス……？",
+      "kor": "제너스……?"
+    },
+    "ch05_046": {
+      "eng": "That is all the unnecessary counsel I will offer. As an observer, I have no wish to watch a sample that ought to have been brilliant ruin itself through laughable self-deception.",
+      "jpn": "余計な助言はここまでだ。観測者として、本来見事であるはずの検体が、滑稽な自己欺瞞で自滅する様は見たくないものでね。",
+      "kor": "쓸데없는 조언은 여기까지다. 관측자로서, 본래 훌륭해야 할 표본이 우스꽝스러운 자기기만으로 망가지는 꼴은 보고 싶지 않거든."
+    },
+    "ch05_047": {
+      "eng": "Return to the bottom of the Spire first, and untangle the knot still bound inside your hearts. Until the two of you truly wish with one mind to step outside this tower, even eighty more climbs will end the exact same way.",
+      "jpn": "まずは塔の底へ戻り、胸の内に結ばれたままのわだかまりを解きほぐすことだ。君たちが心から一つになってこの塔を出たいと望むその日まで、あと八十回登ったところで結果は同じだ。",
+      "kor": "일단 탑의 바닥으로 돌아가서, 너희 마음속에 풀리지 않은 매듭부터 정리하고 와라. 두 사람이 진정으로 한마음이 되어 이 탑을 나서길 원하기 전까지는, 여든 번을 더 올라와도 결과는 똑같을 테니까."
+    },
+    "ch05_048": {
+      "eng": "The Architect lightly closed his five fingers. Irresistible spatial pressure crashed down once more, and the pure-white mirrored platform overturned with a deafening roar like a collapsing tide!",
+      "jpn": "建築士が五本の指を軽く閉じた。抗いがたい空間の重圧が再び降り注ぎ、純白の鏡面がまるで崩れる潮のように轟音とともに裏返っていく！",
+      "kor": "건축가가 다섯 손가락을 가볍게 오므렸다. 거역할 수 없는 공간의 중압이 다시 한번 쏟아져 내리며, 순백의 거울 바닥이 거대한 해일처럼 굉음과 함께 뒤집혔다!"
+    },
+    "ch05_049": {
+      "eng": "Darkness and weightlessness engulfed us in an instant. This fall felt agonizingly long; through the howling wind in our ears, The Architect's cold verdict pierced the silence like a fine needle, again and again.",
+      "jpn": "闇と無重力が一瞬で私たちを呑み込んだ。今回の落下はいつになく長く感じられ、耳元を吹き抜ける風音の中で、建築士の冷たい宣告が細い針のように何度も静寂を突き刺した。",
+      "kor": "어둠과 무중력이 순식간에 우리를 집어삼켰다. 이번 추락은 유난히 길게만 느껴졌고, 귓가를 스치는 세찬 바람 소리 속에서 건축가의 차가운 판결이 가는 바늘처럼 정적을 몇 번이고 찔러 댔다."
+    },
+    "ch05_050": {
+      "eng": "Janus, hold onto me tight! Don't let go!",
+      "jpn": "ジェーナス、しっかり掴まっていろ！離すなよ！",
+      "kor": "제너스, 날 꽉 잡아! 절대 놓치지 마!"
+    },
+    "ch05_051": {
+      "eng": "In the dark, she did grip my hand tight—yet her fingers were frighteningly cold, and the force with which she clutched my sleeve carried an almost desperate panic, like a child whose secret had just been laid bare before the world with nowhere left to hide.",
+      "jpn": "闇の中で、彼女は確かに私の手を握りしめた――だがその指は恐ろしいほど冷たく、袖を掴む力にはほとんど絶望に近い狼狽が滲んでいた。衆目の前で秘密を暴かれ、もうどこにも逃げ場のない子どものように。",
+      "kor": "어둠 속에서 그녀는 분명 내 손을 꼭 붙잡았다――하지만 그 손가락은 소름이 돋을 만큼 차가웠고, 내 소매를 움켜쥔 힘에는 마치 사람들 앞에서 비밀을 들켜 버려 더는 숨을 곳이 없는 아이처럼 절박할 정도의 당황이 배어 있었다."
+    },
+    "ch05_052": {
+      "eng": "...I'm sorry... Commander... I'm truly sorry...",
+      "kor": "……죄송해요…… 지휘관님…… 정말, 죄송해요……"
+    },
+    "ch05_053": {
+      "eng": "A second later, the darkness closed in completely.",
+      "jpn": "次の瞬間、闇は完全に閉ざされた。",
+      "kor": "다음 순간, 어둠이 완전히 닫혔다."
+    },
+    "ch05_054": {
+      "eng": "When I opened my eyes again, beneath me lay the all-too-familiar damp moss and cold stone tiles. Far down the corridor, droplets of water hit puddles—drip, drip—at a sluggish pace that weighed heavily on the chest.",
+      "jpn": "再び目を開けると、身体の下には見慣れすぎた湿った苔と冷たい石畳があった。遠くの回廊で水たまりに落ちる水滴の音が、一滴、また一滴と、胸が重くなるほどゆっくりと響いている。",
+      "kor": "다시 눈을 떴을 때, 몸 아래에는 너무나도 익숙한 축축한 이끼와 차가운 돌바닥이 닿아 있었다. 저 멀리 회랑에서 물웅덩이로 떨어지는 물방울의 ‘똑, 똑’ 소리가 가슴이 답답해질 만큼 느릿하게 이어졌다."
+    },
+    "ch05_055": {
+      "eng": "Seven cycles had long since made us familiar with every inch of stone at the bottom of the Spire. Pushing myself up despite aching shoulders, I first checked that Janus's breathing was steady and she had no serious injuries, then lit the small lantern and gathered a small pile of dry twigs in a sheltered corner of the alcove to start a fire.",
+      "jpn": "七度の輪廻で、塔の底の石壁の隅々まで私たちはすでに知り尽くしていた。少し痛む肩を起こして座り直し、まずジェーナスの呼吸が落ち着いていて大きな怪我がないのを確かめてから、小さなランタンを灯し、風を避けられる壁龕の隅に乾いた小枝を集めて火を起こした。",
+      "kor": "일곱 번의 윤회를 거치며 우리는 이미 탑 바닥의 돌벽 구석구석을 손금 보듯 꿰고 있었다. 욱신거리는 어깨를 짚고 일어나 먼저 제너스의 호흡이 고르고 큰 상처가 없는지 확인한 뒤, 작은 랜턴에 불을 밝히고 바람을 피할 수 있는 벽감 구석에 마른 나뭇가지를 모아 불을 피웠다."
+    },
+    "ch05_056": {
+      "eng": "Every other time, before the amber flames had even fully caught, Janus would scramble up blushing to apologize, hastily flip open the Homeward Diary to review what happened, and softly cheer us on by saying, \"Next time I'll definitely fix that step.\"",
+      "jpn": "これまでのどの回でも、オレンジ色の炎が完全に燃え上がる前から、ジェーナスは顔を赤らめながら起き上がって謝り、急いで『帰航日誌』を開いて振り返りを書き、そして「次はきっとあの動きを直しますから」と小声で気合を入れ直していたものだった。",
+      "kor": "예전 같았으면 주황빛 불길이 채 다 피어오르기도 전에 제너스가 얼굴을 붉히며 일어나 사과하고, 서둘러 《귀항 일기》를 펼쳐 복기를 적으며 “다음에는 꼭 그 부분을 고칠게요”라고 조용히 다짐하곤 했을 것이다."
+    },
+    "ch05_057": {
+      "eng": "Yet today, even after the campfire crackled and warmed the whole alcove, she hadn't made a single sound.",
+      "jpn": "けれど今日は、焚き火がパチパチと音を立てて壁龕全体を温めても、彼女からはひと声も聞こえてこなかった。",
+      "kor": "하지만 오늘은, 모닥불이 타닥거리며 벽감 전체를 데웠는데도 그녀에게서는 아무런 소리도 들려오지 않았다."
+    },
+    "ch05_058": {
+      "eng": "She sat curled up with her knees drawn tight in the farthest shadow of the firelight, her back pressed against the cold stone wall, head bowed low so her bangs hid half her cheek. The Homeward Diary she never parted with lay tightly shut on her lap, her fingertips mechanically rubbing the rough edges of its cover over and over.",
+      "jpn": "彼女は火明かりの届く一番端の影の中で膝を抱えて小さく丸くなり、冷たい石壁に背を預けて深くうつむいていた。垂れた前髪が頬の半分を隠している。片時も離さない『帰航日誌』は膝の上で固く閉じられたままで、その指先がざらついた表紙の角を機械的に何度も何度も撫でていた。",
+      "kor": "그녀는 불빛의 가장자리 그늘 속에 무릎을 감싸 안고 웅크린 채, 차가운 돌벽에 등을 기대고 고개를 깊숙이 숙이고 있었다. 흘러내린 앞머리가 뺨의 절반을 가리고 있었다. 잠시도 몸에서 떼어 놓지 않던 《귀항 일기》는 무릎 위에 굳게 닫혀 있었고, 그녀의 손끝이 거친 표지 모서리를 기계적으로 몇 번이고 쓸어내리고 있었다."
+    },
+    "ch05_059": {
+      "eng": "She hadn't even noticed that during the fall, she had scraped a small patch of skin off the back of her right hand, and faint beads of blood were welling up.",
+      "jpn": "さっき落下した時に右手の甲を少し擦りむいて、淡い血が滲んでいることさえ、彼女は気づいていないようだった。",
+      "kor": "방금 추락할 때 오른손 손등의 살갗이 조금 까져 옅은 핏방울이 배어 나오고 있다는 것조차 알아차리지 못한 듯했다."
+    },
+    "ch05_060": {
+      "eng": "Janus, hold out your hand for a moment. The back of your hand is scraped—we need to clean it first.",
+      "jpn": "ジェーナス、少し手を貸してくれるか。手の甲を擦りむいている、先に手当てしよう。",
+      "kor": "제너스, 잠깐 손 좀 이리 줘 봐. 손등이 까졌네, 먼저 치료부터 해야지."
+    },
+    "ch05_061": {
+      "eng": "She gave a small start, as if abruptly pulled back from deep, heavy thoughts, and stiffly extended her right hand into the firelight.",
+      "jpn": "彼女はびくりと小さく震え、まるで深く沈んだ思考から急に引き戻されたかのように、少しぎこちない仕草で右手を火明かりの中へ差し出した。",
+      "kor": "그녀는 흠칫 떨더니, 아주 깊고 무거운 생각 속에서 갑자기 불려 나온 사람처럼 조금 뻣뻣한 동작으로 오른손을 불빛 속으로 내밀었다."
+    },
+    "ch05_062": {
+      "eng": "Ah... thank you, Commander. I'm causing you trouble again, I'm sorry...",
+      "kor": "아…… 고맙습니다, 지휘관님. 또 폐를 끼쳐서 죄송해요……"
+    },
+    "ch05_063": {
+      "eng": "I unscrewed my canteen, dampened a clean handkerchief with warm water, gently wiped the dust from the back of her hand, and carefully smoothed a small bandage over the scrape.",
+      "jpn": "水筒の蓋を開け、清潔なハンカチにぬるま湯を浸して、彼女の手の甲の埃をそっと拭き取り、小さな絆創膏を丁寧に貼り付けた。",
+      "kor": "나는 수통 마개를 열어 깨끗한 손수건에 미지근한 물을 적신 뒤, 그녀의 손등에 묻은 먼지를 살며시 닦아 내고 작은 반창고를 조심스럽게 붙여 주었다."
+    },
+    "ch05_064": {
+      "eng": "Throughout it all, she kept her eyes lowered on the dancing shadows of the fire across the floor, her long lashes casting uneasy dark shadows over her cheeks. She didn't pull away blushing at the ears the way she usually did, nor did she raise her eyes to look at me once.",
+      "jpn": "その間ずっと、彼女は伏し目がちに床で揺れる火影を見つめており、長いまつ毛が頬に不安げな影を落としていた。いつものように恥ずかしそうに耳を赤らめて引っ込めることもなく、一度も顔を上げて私を見ることもなかった。",
+      "kor": "그 모든 과정 내내 그녀는 시선을 내린 채 바닥에서 일렁이는 불 그림자만 바라보고 있었고, 긴 속눈썹이 뺨 위에 불안한 어둠을 드리우고 있었다. 평소처럼 수줍어하며 귓불을 붉힌 채 손을 빼지도 않았고, 고개를 들어 나를 한 번 쳐다보지도 않았다."
+    },
+    "ch05_065": {
+      "eng": "There's still some warm water left in the canteen. Drink a couple of sips to warm up. Falling from that height left your hands as cold as if you'd just touched seawater.",
+      "jpn": "水筒にまだぬるま湯が残っている。少し飲んで体を温めなよ。あんな高い所から落ちて、君の手、海の水に触れたみたいに冷たくなっている。",
+      "kor": "수통에 아직 따뜻한 물이 조금 남아 있어. 몇 모금 마셔서 몸 좀 녹여. 그렇게 높은 곳에서 떨어져서인지, 네 손이 방금 바닷물을 만진 것처럼 차갑잖아."
+    },
+    "ch05_066": {
+      "eng": "...Yes. Thank you.",
+      "kor": "……네. 고맙습니다."
+    },
+    "ch05_067": {
+      "eng": "She cupped the metal mug in both hands and took a tiny sip, yet her knuckles turned faintly white from gripping the rim so tightly. A dry twig in the fire gave a soft pop, sending tiny sparks leaping upward before vanishing swiftly into the damp air.",
+      "jpn": "彼女は両手で金属のカップを包み込み、小さくひと口含んだ。だが、カップを握りしめる指の節は白く強張っていた。焚き火の枯れ枝が「ぱちん」と小さく弾け、細かな火の粉が舞い上がっては、湿った空気の中へすぐに消えていった。",
+      "kor": "그녀는 두 손으로 금속 컵을 감싸 쥐고 조심스레 한 모금 머금었지만, 컵을 꽉 쥔 손마디는 가늘게 하얘져 있었다. 모닥불 속 마른 가지가 ‘탁’ 하고 작게 터지며 가느다란 불티가 튀어 올랐다가, 이내 축축한 공기 속으로 사그라들었다."
+    },
+    "ch05_068": {
+      "eng": "The silence stretched on for well over a minute. It was a stillness wholly unlike our usual quiet—heavy and taut, as if a single thread hung suspended in the air, ready to snap at the lightest touch.",
+      "jpn": "沈黙は優に一分以上続いた。それは普段の穏やかな静けさとはまったく違う――重く張り詰めて、触れれば今にも切れてしまいそうな細い糸が空気中にピンと張られているような静寂だった。",
+      "kor": "침묵은 1분 넘게 이어졌다. 평소와는 전혀 다른 종류의 고요함――무겁고 팽팽해서, 공기 중에 건드리기만 해도 끊어져 버릴 것 같은 가는 실이 걸려 있는 듯한 적막이었다."
+    },
+    "ch05_069": {
+      "eng": "Um... Commander. For this next route map, should we... start reorganizing it right now? Our card timing on the first turn earlier was already very steady, and if we just save one more potion on the third floor...",
+      "kor": "저기…… 지휘관님. 이번 경로도는 지금 바로…… 다시 정리해 둘까요? 아까 첫 턴에 카드를 내는 타이밍은 아주 안정적이었으니까, 3층에서 포션을 한 병만 더 아껴 두면……"
+    },
+    "ch05_070": {
+      "eng": "She spoke noticeably faster than usual, a forced urgency threaded through her voice—as if plunging straight into preparations for a ninth climb could lock the words we heard at the summit far outside the door.",
+      "jpn": "彼女の口調はいつもよりずっと早口で、無理に作り出した焦りが滲んでいた――まるで今すぐ九度目の登頂準備に没頭してしまえば、頂上で聞いたあの言葉を扉の外に遠く閉め出せるとでも思っているかのように。",
+      "kor": "그녀의 말속도는 평소보다 훨씬 빨랐고, 목소리에는 애써 지어낸 다급함이 배어 있었다――마치 곧바로 아홉 번째 등반 준비에 매달리기만 하면, 정상에서 들었던 그 말을 문밖에 멀찍이 가두어 둘 수 있다는 듯이."
+    },
+    "ch05_071": {
+      "eng": "Instead of taking the pen she offered, I reached out and gently laid my hand over hers as she moved to open the diary.",
+      "jpn": "私は彼女が差し出したペンを受け取らず、手を伸ばして、日誌を開こうとする彼女の手の甲をそっと押さえた。",
+      "kor": "나는 그녀가 내민 펜을 받지 않고 손을 뻗어, 일기장을 펼치려던 그녀의 손등을 살며시 눌러 멈추었다."
+    },
+    "ch05_072": {
+      "eng": "No rush. Today we're not drawing route maps, and we're not reviewing the battle.",
+      "jpn": "急がなくていい。今日はルート図も書かないし、戦闘の振り返りもしないよ。",
+      "kor": "서두르지 마. 오늘은 경로도도 그리지 않을 거고, 전투 복기도 안 할 거야."
+    },
+    "ch05_073": {
+      "eng": "Huh...? B-but if we don't set out soon, it'll delay us for so many more days... Everyone at port is still waiting for us to come back...",
+      "kor": "어……? 하, 하지만 일찍 출발하지 않으면 또 며칠이나 늦어질 텐데…… 모항의 모두가 저희가 돌아오기를 기다리고 있잖아요……"
+    },
+    "ch05_074": {
+      "eng": "When she said \"everyone at port is still waiting for us,\" her voice faltered by the tiniest fraction. Those eyes—usually so clear and incapable of hiding a single thought—refused to meet mine.",
+      "jpn": "「母港のみんなが帰りを待っている」と言った時、その語尾がほんのわずかに詰まった。いつもは澄み切っていて隠し事ひとつできないはずの瞳が、今は必死に私の視線を避けている。",
+      "kor": "그녀가 “모항의 모두가 기다리고 있다”고 말했을 때, 끝음절이 극도로 미세하게 걸렸다. 늘 맑고 속마음을 조금도 숨기지 못하던 그 두 눈이, 지금만큼은 필사적으로 내 시선을 피하고 있었다."
+    },
+    "ch05_075": {
+      "eng": "Janus, look at me.",
+      "jpn": "ジェーナス、こっちを見て。",
+      "kor": "제너스, 나를 봐."
+    },
+    "ch05_076": {
+      "eng": "I shifted half a step closer and slowly crouched down, bringing our eyes to the exact same level as in that first alcove back in Chapter One.",
+      "jpn": "私は彼女の前へ半歩にじり寄り、ゆっくりとしゃがみ込んで、第一章で最初に出会った壁龕の時とまったく同じ高さに視線を合わせた。",
+      "kor": "나는 그녀 앞으로 반 걸음 다가가 천천히 무릎을 굽혀, 제1장에서 처음 만났던 그 벽감에서처럼 두 사람의 눈높이를 똑같이 맞추었다."
+    },
+    "ch05_077": {
+      "eng": "Amber firelight flickered in her trembling pupils. I softened my voice, afraid of startling a fledgling already pulling back into its shell.",
+      "jpn": "オレンジ色の火明かりが、かすかに震える彼女の瞳に映っていた。私は殻に閉じこもりかけている小鳥を驚かせないよう、そっと声を和らげた。",
+      "kor": "주황빛 불꽃이 가늘게 흔들리는 그녀의 눈동자에 어렸다. 나는 껍질 속으로 움츠러들려 하는 어린 새를 놀라게 할까 조심스레 목소리를 낮추었다.",
+      "choices": [
+        {
+          "eng": "What The Architect said earlier—it's been weighing on you, hasn't it? You don't have to bottle it up all by yourself.",
+          "jpn": "さっき建築士が言ったこと、ずっと気になっているんだろう？一人で抱え込まなくていいんだ。",
+          "kor": "아까 건축가가 한 말, 계속 마음에 걸렸던 거지? 혼자서 꾹 참고 있지 않아도 돼."
+        },
+        {
+          "eng": "That pause right before the final strike—I felt it too. Tell me, Janus, what are you really afraid of inside?",
+          "jpn": "最後の一撃が止まったあの一瞬、私にも伝わっていたよ。教えてくれ、ジェーナス、君の心は何をそんなに恐れているんだ？",
+          "kor": "아까 마지막 일격에서 멈칫한 그 순간, 나도 느꼈어. 말해 줘, 제너스. 마음속으로 대체 무엇이 그렇게 두려운 거야?"
+        }
+      ]
+    },
+    "ch05_078": {
+      "eng": "The alcove fell so silent you could have heard a pin drop. Janus's fingers tightened abruptly around the mug, sending jagged ripples shivering across the warm water inside.",
+      "jpn": "壁龕は針が落ちる音さえ聞こえそうなほど静まり返った。カップを包むジェーナスの指にぐっと力が入り、ぬるま湯の水面が細かく激しく揺れた。",
+      "kor": "벽감 안은 바늘 떨어지는 소리마저 들릴 만큼 고요해졌다. 컵을 감싸 쥔 제너스의 손가락에 불쑥 힘이 들어가며, 따뜻한 수면 위로 잔물결이 거세게 일렁였다."
+    },
+    "ch05_079": {
+      "eng": "...Ugh...",
+      "kor": "……으윽……"
+    },
+    "ch05_080": {
+      "eng": "Th-that's not true... The Architect was only trying to provoke us and shake our resolve! Janus fights so hard every single day, and writes down the way home in her diary every day—how could I ever not want to go back to port...?",
+      "kor": "그, 그런 게 아니에요…… 건축가 씨가 일부러 이간질해서 저희를 흔들려고 하는 것뿐이에요! 제너스는 매일 이렇게 열심히 싸우고, 매일 돌아가는 길을 일기에 적어 왔는데…… 모항으로 돌아가고 싶지 않을 리가 없잖아요……"
+    },
+    "ch05_081": {
+      "eng": "Janus, do you know what you look like whenever you force yourself to tell a lie?",
+      "jpn": "ジェーナス、君が無理して嘘をつく時、どんなふうになるか知っているか？",
+      "kor": "제너스, 네가 억지로 거짓말을 할 때마다 어떤 모습이 되는지 알고 있어?"
+    },
+    "ch05_082": {
+      "eng": "Your ear tips don't turn red the way they do when you're shy. Instead, your shoulders hunch inward bit by bit, you talk faster and faster, and your hands cling tightly to whatever is closest to you.",
+      "jpn": "照れている時みたいに耳の先が赤くなるんじゃなくて、逆に肩が少しずつすくんで、話すのがどんどん早くなって、一番近くにあるものをぎゅっと握りしめてしまうんだ。",
+      "kor": "부끄러울 때처럼 귓불이 빨개지는 게 아니라, 오히려 어깨가 조금씩 안으로 말리고, 말이 점점 빨라지고, 가장 가까이 있는 걸 꼭 붙잡게 되잖아."
+    },
+    "ch05_083": {
+      "eng": "You were like that on the blue-hooded Merchant's rug when you secretly bought the pocket-watch chain, and like that this morning when you hid your scraped finger with a bandage behind your back. —If I could see straight through every little white lie before, do you really think you can hide this one from me?",
+      "jpn": "青い帽子の商人の絨毯の前でこっそり懐中時計のチェーンを買った時もそうだったし、今朝、指を擦りむいて絆創膏を貼ったのを後ろに隠した時もそうだった。――今までの小さな嘘だって全部お見通しだったのに、今度ばかりは私を騙せると思うかい？",
+      "kor": "파란 모자 상인의 양탄자 앞에서 몰래 회중시계 줄을 살 때도 그랬고, 오늘 아침 손가락이 까져서 반창고를 붙이고 등 뒤로 감췄을 때도 그랬어. ――예전의 작은 거짓말도 다 한눈에 알아봤는데, 이번 걸 나한테 숨길 수 있을 거라 생각해?"
+    },
+    "ch05_084": {
+      "eng": "She froze completely. Her rigid shoulders seemed to lose their last prop, sagging downward an inch.",
+      "jpn": "彼女は完全に固まってしまった。張り詰めていた肩から最後の支えが抜けたように、その背中がすとんとわずかに落ちた。",
+      "kor": "그녀는 온몸이 굳어 버렸다. 팽팽하게 긴장해 있던 어깨에서 마지막 버팀목이 빠져나간 듯, 한 치쯤 천천히 내려앉았다."
+    },
+    "ch05_085": {
+      "eng": "I'm not blaming you, and I'm not interrogating you. We made a promise long ago—no matter what scares you, we can hold hands and talk through it slowly. Even if it's something you feel you \"can never say out loud,\" I still want to hear it.",
+      "jpn": "責めているわけでも、問い詰めているわけでもないんだ。ずっと前に約束しただろう。どんなに怖いことでも、手を繋いだままゆっくり話せばいいって。たとえ君が「絶対に口にしてはいけない」と思うようなことでも、私は聞きたいんだよ。",
+      "kor": "너를 탓하려는 것도, 취조하려는 것도 아니야. 우리는 오래전에 약속했잖아. 아무리 무서운 일이라도 손을 맞잡은 채 천천히 이야기하자고. 설령 네가 ‘절대로 입 밖에 내서는 안 되는 말’이라고 생각하는 것이라도, 나는 듣고 싶어."
+    },
+    "ch05_086": {
+      "eng": "I gently took the mug from her cold hands and set it aside, then wrapped both of my hands steadily around her trembling fingertips, passing the warmth of my palms into hers bit by bit.",
+      "jpn": "私は冷たくなった彼女の手からそっとカップを受け取って脇に置き、かすかに震えるその指先を両手でしっかりと包み込んで、手のひらの温もりを少しずつ伝えていった。",
+      "kor": "나는 차가워진 그녀의 손에서 조심스레 컵을 받아 옆에 내려놓고, 두 손으로 가늘게 떨리는 그녀의 손끝을 감싸 쥐어 손바닥의 온기를 조금씩 건네주었다."
+    },
+    "ch05_087": {
+      "eng": "...No... I can't ever tell you...",
+      "kor": "……안 돼요…… 절대로, 말씀드릴 수 없어요……"
+    },
+    "ch05_088": {
+      "eng": "If I say something like that out loud... you'll surely think Janus is an awful, selfish, ugly child... You'll definitely be disappointed in me...",
+      "kor": "그런 말을 입에 담으면…… 지휘관님은 분명 제너스가 정말 못되고, 이기적이고, 추한 아이라고 생각하실 거예요…… 틀림없이 저한테 실망하실 거예요……"
+    },
+    "ch05_089": {
+      "eng": "I will never be disappointed in you, and I could never hate you. No matter what you say, I'm not letting go of this hand.",
+      "jpn": "君に失望することなんて絶対にないし、嫌いになることもない。何を言おうと、この手は絶対に離さないから。",
+      "kor": "나는 절대로 네게 실망하지 않아. 미워할 일도 없어. 네가 무슨 말을 하든, 이 손은 절대 놓지 않을 거야."
+    },
+    "ch05_090": {
+      "eng": "Perhaps it was the steady warmth of my palms, or perhaps the guilt she had swallowed alone across eight loops had finally breached its dam. She bit hard on her lower lip, and the composure she had fought so desperately to hold together crumbled in an instant.",
+      "jpn": "手のひらの温もりがあまりにも穏やかだったからか、あるいは八度の輪廻の中で一人で飲み込み続けてきた後ろめたさがついに堰を切ったのか。彼女は下唇をきつく噛み締め、必死に保っていた平静がその瞬間に崩れ落ちた。",
+      "kor": "손바닥의 온기가 너무나 든든했던 걸까, 아니면 여덟 번의 윤회 동안 홀로 삼켜 온 죄책감이 마침내 둑을 넘은 걸까. 그녀는 아랫입술을 꽉 깨물었고, 필사적으로 유지하던 평정심이 순식간에 와르르 무너져 내렸다."
+    },
+    "ch05_091": {
+      "eng": "A single scalding tear dropped without warning, landing heavily on the deep-blue cover of the diary and quickly spreading into a small, dark stain.",
+      "jpn": "熱い涙が一粒、何の前触れもなく零れ落ち、深い紺色の日誌の表紙に重く落ちて、じわりと小さな濃い染みを作った。",
+      "kor": "뜨거운 눈물 한 방울이 아무 예고도 없이 툭 떨어져 짙은 남색 일기장 표지 위로 무겁게 번지며, 금세 작고 어두운 물자국을 남겼다."
+    },
+    "ch05_092": {
+      "eng": "...The Architect... wasn't wrong. That strike slowing down by half a beat, always falling just short on the earlier tries... it was all because of Janus...",
+      "kor": "……건축가 씨의 말은…… 틀리지 않았어요. 방금 그 일격이 반 박자 늦어진 것도, 앞선 몇 번 동안 늘 한 끗이 모자랐던 것도…… 전부 제너스 때문이에요……"
+    },
+    "ch05_093": {
+      "eng": "She squeezed her eyes shut as long-pent tears spilled from their reddened corners, her shoulders shaking with uncontrollable sobs. Every single word sounded as though it had been torn by force from the most hidden corner of her chest—the one she feared most to let into the light.",
+      "jpn": "彼女はぎゅっと目を閉じ、堪えきっていた涙が赤らんだ目尻から伝い落ち、肩が抑えきれずに小さく震えた。その一言一言は、彼女が胸の奥で一番隠したかった、光に晒すのを何より恐れていた場所から無理やり引き剥がされたかのようだった。",
+      "kor": "그녀는 두 눈을 질끈 감았고, 오랫동안 참아 온 눈물이 붉어진 눈꼬리를 타고 흘러내리며 어깨가 주체할 수 없이 잘게 들썩였다. 내뱉는 한 마디 한 마디가, 그녀의 가슴속 가장 은밀하고 빛이 비추기를 가장 두려워했던 구석에서 억지로 뜯어낸 것만 같았다."
+    },
+    "ch05_094": {
+      "eng": "After we lost to The Architect the first time, Janus really hated losing, and all I thought about was getting stronger and bringing you home quickly. But... I don't know which time it started...",
+      "kor": "처음으로 건축가 씨에게 졌을 때, 제너스는 정말 분해서 어서 강해져 지휘관님을 빨리 집으로 모셔가야겠다고만 생각했어요. 그런데…… 몇 번째부터였는지 모르겠지만……"
+    },
+    "ch05_095": {
+      "eng": "Every time we climbed back up to the Hall of Glory, every time those pure-white doors slid open and we were truly about to shatter his barrier... a really scary, awful voice would whisper inside my chest...",
+      "kor": "다시 영광의 전당까지 올라갈 때마다, 그 순백의 거대한 문을 밀고 들어가 정말로 그의 빛의 장막을 부술 수 있을 것 같아질 때마다…… 제너스의 마음속에서 너무 무섭고 싫은 목소리가 떠올라요……"
+    },
+    "ch05_096": {
+      "eng": "\"If we really win... if we really open the door back home... will these days that belong only to the two of us come to an end right here?\"",
+      "kor": "“만약 정말로 이겨서…… 돌아가는 문을 열어 버리면…… 우리 둘만의 날들은, 이걸로 끝나 버리는 걸까?” 하고요……"
+    },
+    "ch05_097": {
+      "eng": "The firelight danced softly, illuminating her tear-streaked cheeks. I didn't interrupt; I simply held her hand steadier and warmer, waiting quietly for her to pour out every ounce of hurt and fear.",
+      "jpn": "炎がやさしく揺れ、涙に濡れた彼女の頬を照らし出した。私は遮ることなく、ただその手をいっそう強く温かく握りしめ、彼女がすべての悲しみと恐れを吐き出すのを静かに待った。",
+      "kor": "불꽃이 부드럽게 일렁이며 눈물 자국으로 얼룩진 그녀의 뺨을 비추었다. 나는 말을 끊지 않고, 그저 그녀의 손을 더욱 든든하고 따뜻하게 맞잡은 채 모든 서러움과 두려움을 털어놓기를 조용히 기다렸다."
+    },
+    "ch05_098": {
+      "eng": "Back at port, you're always so busy and so popular... Outside your office there are always stacks of reports and commissions waiting every day, and around you there are so many companions far braver, more mature, more outgoing, and brighter than Janus...",
+      "kor": "모항에 있을 때, 지휘관님은 늘 그렇게 바쁘시고 인기도 많으시잖아요…… 집무실 밖에는 매일 수많은 보고서와 원정들이 줄을 서 있고, 곁에는 제너스보다 훨씬 용감하고, 성숙하고, 외향적이고, 눈부신 동료들이 그렇게나 많은데……"
+    },
+    "ch05_099": {
+      "eng": "Before, even just standing outside your office door to knock softly, Janus had to whisper pep talks to herself forever... afraid that barging in would disturb your rest, afraid I'd be clumsy and get in the way, feeling like even looking at you a moment longer was stealing someone else's place...",
+      "kor": "예전의 제너스는 집무실 문 앞에 서서 가볍게 노크하는 것조차 한참 동안 속으로 용기를 북돋워야 했어요…… 불쑥 들어가면 쉬시는 데 방해가 될까 봐, 서툴러서 도움이 못 될까 봐, 한 번만 더 쳐다보는 것조차 다른 사람의 자리를 뺏는 것만 같아서……"
+    },
+    "ch05_100": {
+      "eng": "So many things I wanted to tell you about how much I like you, so many things I wanted to do together—before, Janus only ever dared hide them secretly in the diary, and my heart would pound nervously just opening the cover...",
+      "kor": "지휘관님을 좋아한다는 말도, 함께하고 싶은 일들도, 예전에는 전부 일기장 속에만 몰래 적어 두고 표지를 여는 것만으로도 가슴이 두근거려 어쩔 줄 몰랐어요……"
+    },
+    "ch05_101": {
+      "eng": "Yet after coming to the Spire... even though it's dark and cold here, with no sea breeze, with scary slimes, the Knowledge Demon, and Test Subjects where we could get hurt at any second...",
+      "kor": "그런데 첨탑에 오고 나서는…… 여기는 어둡고 춥고 바닷바람도 없고, 무서운 슬라임에 지식의 악마, 실험체까지 있어서 언제 다칠지도 모르는 곳인데도……"
+    },
+    "ch05_102": {
+      "eng": "Here, it's a world with only you and Janus.",
+      "kor": "그래도 여기는…… 오직 지휘관님과 제너스, 둘만의 세계잖아요."
+    },
+    "ch05_103": {
+      "eng": "When she spoke those words, her voice was as faint as snow ready to melt at any touch—trembling, yet laced with a longing so raw it made my chest ache.",
+      "jpn": "その言葉を口にした時、彼女の声は触れればすぐに溶けてしまいそうな雪のようにか細く、震えながらも、胸が締めつけられるほどの愛おしさを帯びていた。",
+      "kor": "그 말을 내뱉었을 때 그녀의 목소리는 금방이라도 녹아 내릴 눈송이처럼 희미하고 떨렸지만, 가슴이 먹먹해질 만큼 애절한 그리움이 배어 있었다."
+    },
+    "ch05_104": {
+      "eng": "Here, the moment Janus gets scared, you immediately take my hand; here, you can spend the whole day without paperwork, drink my not-so-good tea by the campfire, wait patiently in the cabin while I change, and tie the ribbon knotted behind my back...",
+      "kor": "여기서는 제너스가 무서워하기만 하면 지휘관님이 바로 손을 잡아 주시고, 하루 종일 공문을 보지 않으셔도 되고, 모닥불 곁에서 제가 끓인 서툰 차를 마셔 주시고, 작은 방에서 제가 옷 갈아입는 걸 참을성 있게 기다려 주시며 등 뒤로 엉킨 리본도 묶어 주시잖아요……"
+    },
+    "ch05_105": {
+      "eng": "You could wander through the market with me choosing tea shop by shop, reach out in the sunlit corridor to wipe sugar crumbs from the corner of my mouth, and wear the crooked piece of Sea Glass I ground down in the howling wind... From morning until night, Janus was the only person reflected in your eyes.",
+      "kor": "시장에서 저와 함께 가게마다 찻잎을 골라 주시고, 햇살 비치는 회랑에서 입가에 묻은 설탕 가루를 손으로 닦아 주시고, 거센 바람 속에서 제가 삐뚤빼뚤하게 깎은 바다 유리를 달아 주셨죠…… 아침부터 밤까지, 지휘관님의 눈에는 오직 제너스 한 사람만 담겨 있었어요."
+    },
+    "ch05_106": {
+      "eng": "Here, Janus finally didn't have to be afraid of bothering you, could walk right beside you as if it were the most natural thing in the world, and could keep all of your gentleness to herself... That time felt so happy it was almost like a dream I stole.",
+      "kor": "여기서는 제너스도 마침내 방해가 될까 두려워하지 않아도 되고, 당연하다는 듯 지휘관님 곁을 걸을 수 있고, 지휘관님의 다정함을 전부 독차지할 수 있어서…… 이 시간이 마치 훔쳐 온 꿈처럼 너무나 행복했어요."
+    },
+    "ch05_107": {
+      "eng": "I know it's wrong! Janus misses Jervis and everyone in the Royal Navy so much too—everyone back at port must be worried sick right now...!",
+      "kor": "이런 건 잘못됐다는 걸 알아요! 제너스도 저비스랑 로열의 모두가 너무 보고 싶어요, 지금쯤 모항의 동료들도 틀림없이 애가 타고 있을 텐데……!"
+    },
+    "ch05_108": {
+      "eng": "Yet the moment I think about actually defeating The Architect and returning to port, you'll go back to being \"everyone's Commander,\" and Janus will go back to being that ordinary little destroyer who can only hesitate outside your door...",
+      "kor": "하지만 정말로 건축가 씨를 물리치고 모항으로 돌아가면, 지휘관님은 다시 ‘모두의 지휘관님’으로 돌아가실 거고, 제너스도 다시 문밖에서 망설이기만 하는 평범하고 작은 구축함으로 돌아가겠지 하고 생각하면……"
+    },
+    "ch05_109": {
+      "eng": "The moment I wonder whether I'll ever be as happy as I am right now once we go back... every time I raise my weapon to unleash the final blow, my heart shrinks back in fear, and I secretly wish—could we stay just a little longer, could we walk together just one more time, just the two of us...?",
+      "kor": "돌아가고 나면 지금처럼 행복할 수 있을지 모른다는 생각이 들 때마다…… 무기를 들어 마지막 일격을 날리려 할 때마다 마음속이 움츠러들어서, 몰래 바라고 말았어요――조금만 더 머물면 안 될까, 한 번만 더 둘이서 걸으면 안 될까 하고요……"
+    },
+    "ch05_110": {
+      "eng": "At last she couldn't hold back anymore; burying her burning cheeks in her hands, her slender shoulders trembled violently beside the fire as the tears she had choked down for so long broke free.",
+      "jpn": "彼女はついに堪えきれなくなり、熱を帯びた頬を両手で覆って、焚き火のそばで華奢な肩を激しく震わせ、ずっと押し殺していた嗚咽を溢れさせた。",
+      "kor": "그녀는 마침내 버티지 못하고 화끈거리는 두 뺨을 감싸 쥔 채, 모닥불 곁에서 가녀린 어깨를 격렬하게 떨며 오래도록 억눌러 온 울음을 터뜨리고 말았다."
+    },
+    "ch05_111": {
+      "eng": "Jervis once said that feeling an ache in your chest when parted from the Commander isn't an illness—it's \"greed\"... *sob*... Janus really is an awfully greedy, terribly selfish bad girl, aren't I...",
+      "kor": "예전에 저비스가 지휘관님과 떨어졌을 때 가슴이 아픈 건 병이 아니라 ‘욕심’이라고 했어요…… 흐흑…… 제너스는 역시 엄청나게 욕심이 많고, 이기적인 나쁜 아이 맞죠……"
+    },
+    "ch05_112": {
+      "eng": "Because of such an ugly, selfish wish, I secretly didn't want to leave this dangerous place, and held you back eight whole times... making you get hurt protecting me over and over, and fall with me back down to the cold bottom of the Spire...",
+      "kor": "이런 추한 욕심 때문에 몰래 이 위험한 곳을 떠나기 싫어져서, 지휘관님의 발목을 여덟 번이나 붙잡고…… 저를 지키느라 몇 번이고 다치시게 만들고, 저와 함께 차가운 탑 바닥으로 떨어지게 만들었어요……"
+    },
+    "ch05_113": {
+      "eng": "I'm sorry... I'm really, truly sorry... *sob*... It's all Janus's fault—you can scold me, you can hate me... *sob*...",
+      "kor": "죄송해요…… 정말로 너무 죄송해요…… 흐흑…… 전부 제너스 잘못이에요. 혼내셔도 좋고, 미워하셔도 좋아요…… 흐으……"
+    },
+    "ch05_114": {
+      "eng": "In the alcove, only her broken, heartbreaking sobs remained. The closed Homeward Diary slipped from her trembling lap, resting quietly at the edge of the warm firelight.",
+      "jpn": "壁龕には、彼女の途切れ途切れで胸を裂くようなすすり泣きだけが響いていた。閉じられた『帰航日誌』が震える膝から滑り落ち、温かい火明かりの縁に静かに横たわった。",
+      "kor": "벽감 안에는 그녀의 끊어질 듯 서글픈 흐느낌만이 남았다. 굳게 닫힌 《귀항 일기》가 떨리는 무릎 위에서 미끄러져 내려, 따뜻한 불빛 가장자리에 조용히 내려앉았다."
+    },
+    "ch05_115": {
+      "eng": "Looking at the girl curled up before me, blaming herself down into the dust simply for loving someone too much, something struck my heart hard—aching and tender all at once.",
+      "jpn": "誰かを愛しすぎたあまり、自分を塵のように責め立てて小さく丸まる目の前の少女を見て、私の胸の奥を何かが強く突き動かした――切なく、そして愛おしいほどの痛みが広がっていく。",
+      "kor": "한 사람을 너무 깊이 사랑한 나머지 자기 자신을 먼지처럼 자책하며 웅크린 눈앞의 소녀를 바라보며, 내 가슴속을 무언가가 세게 두드린 듯 아릿하고도 먹먹해졌다."
+    },
+    "ch05_116": {
+      "eng": "Across these eight climbs, what she carried had never been merely the claws of monsters or the crushing pressure of The Architect—it had also been this burning yet fragile dread she couldn't bring herself to speak to a single soul.",
+      "jpn": "この八度の登頂で彼女が背負っていたのは、魔物の爪や建築士の重圧だけではなかった――誰にも打ち明けられないまま胸に抱えていた、この熱くも卑屈なほど切ない不安だったのだ。",
+      "kor": "이 여덟 번의 등반 동안 그녀가 짊어져 온 것은 그저 괴물들의 발톱이나 건축가의 위압뿐만이 아니었다――그 누구에게도 차마 꺼내 놓지 못한 채 홀로 품어 온, 이토록 뜨겁고도 애처로운 불안이었던 것이다."
+    },
+    "ch05_117": {
+      "eng": "I didn't reproach her with a single word, nor did I rush to lecture her. Moving forward half a step, I opened my arms and gathered her—still shaking violently—firmly into my embrace.",
+      "jpn": "私はひと言も責めることなく、慌てて説得しようともしなかった。そっと半歩前へ出て両腕を広げ、まだ激しく震えている彼女をそのまましっかりと抱きしめた。",
+      "kor": "나는 단 한 마디도 그녀를 나무라지 않았고, 서둘러 달래려 말을 꺼내지도 않았다. 그저 조용히 반 걸음 다가가 두 팔을 벌려, 아직도 거세게 떨고 있는 그녀를 품 안으로 단단히 끌어안았다."
+    },
+    "ch05_118": {
+      "eng": "Huh... C-Commander...? Y-you shouldn't hug me—Janus looks awful right now crying like this, and it's my selfishness that kept us from going home...",
+      "kor": "어…… 지, 지휘관님……? 아, 안으시면 안 돼요, 지금 제너스 우는 얼굴도 너무 못생겼고, 제가 이기적이어서 다 같이 못 돌아가고 있는데……"
+    },
+    "ch05_119": {
+      "eng": "Don't squirm; just lean on me for a bit. Carrying something this heavy all alone through eight loops—when it's time to cry, let yourself cry it all out.",
+      "jpn": "暴れるな、今はそのまま寄りかかっていていい。こんなに重い気持ちを八回も一人で抱えてきたんだ、泣きたい時は思いきり泣けばいいんだよ。",
+      "kor": "움직이지 말고, 잠깐 기대어 있어. 혼자서 이렇게 무거운 마음을 여덟 번이나 꾹 눌러 담고 있었잖아. 울어야 할 때는 실컷 울어도 돼."
+    },
+    "ch05_120": {
+      "eng": "She stiffened for a heartbeat, then her tense spine slowly melted beneath the gentle pats of my hand. Burying her hot forehead into the hollow of my shoulder, her fingers quivered against my coat lapel as she sobbed softly for a long while until her ragged breathing finally began to steady.",
+      "jpn": "彼女は一瞬だけ体を強張らせたが、背中を優しく叩く私の手のひらの下で、張っていた背筋が少しずつ解けていった。熱い額を私の肩口に埋め、コートの襟を掴む指をかすかに震わせながら、しばらく小さく嗚咽を漏らし続け――やがてその荒い息遣いがようやく穏やかに落ち着いていった。",
+      "kor": "그녀는 잠시 움찔하더니, 등을 다독이는 내 손길 아래에서 팽팽하던 등이 조금씩 부드럽게 풀려 내렸다. 뜨거운 이마를 내 어깨에 묻고 외투 깃을 쥔 손가락을 미세하게 떨며 한참이나 작게 흐느끼던 끝에야, 가빴던 숨결이 마침내 차분해지기 시작했다."
+    },
+    "ch05_121": {
+      "eng": "Can you listen while I tell you a few things slowly now, Janus?",
+      "jpn": "もう、私の話をゆっくり聞けそうかな、ジェーナス？",
+      "kor": "이제 내 이야기를 천천히 들어 줄 수 있겠어, 제너스?"
+    },
+    "ch05_122": {
+      "eng": "...Yes. Janus is listening.",
+      "kor": "……네. 제너스, 듣고 있어요."
+    },
+    "ch05_123": {
+      "eng": "First: you are not ugly in the slightest, and you are certainly not some selfish bad child.",
+      "jpn": "まず一つ目――君は少しも卑怯なんかじゃないし、ましてや自分勝手な悪い子なんかじゃない。",
+      "kor": "첫 번째. 넌 조금도 추하지 않고, 이기적인 나쁜 아이는 더더욱 아니야."
+    },
+    "ch05_124": {
+      "eng": "Loving someone so much that you want his eyes to yourself and fear losing the warm hours spent alone with him—that isn't a sin at all. Quite the opposite: it means you treasure every single minute and second we've spent together more than anything in the world.",
+      "jpn": "誰かを好きになりすぎて、その視線を独り占めしたいと願ったり、二人きりの温かい時間を失うのを恐れたりすることは、決して罪なんかじゃない。むしろ逆だ――私と過ごす一分一秒を、君が何よりも大切に思っている証拠なんだよ。",
+      "kor": "누군가를 너무 좋아해서 그 사람의 시선을 독차지하고 싶고, 단둘이 보내는 따뜻한 시간을 잃을까 두려워하는 건 결코 죄가 아니야. 오히려 그 반대지. 네가 우리 함께하는 일분일초를 그 무엇보다 소중하게 여기고 있다는 뜻이니까."
+    },
+    "ch05_125": {
+      "eng": "But... what if my greed ends up trapping you in here forever...?",
+      "kor": "하지만…… 제 욕심 때문에 지휘관님까지 영영 이곳에 갇혀 버리시면……"
+    },
+    "ch05_126": {
+      "eng": "I gently cupped her lowered cheek and wiped the lingering dampness from the corner of her eye with my thumb, looking straight into those moist, reddened eyes.",
+      "jpn": "私はうつむく彼女の頬をそっと両手で支え、目元に残った涙を親指で優しく拭いながら、潤んで赤くなったその瞳をまっすぐ見つめた。",
+      "kor": "나는 고개를 숙인 그녀의 뺨을 조심스레 감싸 쥐고 엄지로 눈가에 남은 물기를 부드럽게 닦아 내며, 촉촉하게 붉어진 두 눈을 똑바로 바라보았다.",
+      "choices": [
+        {
+          "eng": "If that counts as greed, then truthfully I'm even greedier than you—every day we've walked side by side, I don't want to forget a single bit of it either.",
+          "jpn": "それも欲張りと呼ぶのなら、実は私の方が君よりずっと欲張りだよ――君と肩を並べて歩いた毎日は、私だってひと欠片も忘れたくないんだ。",
+          "kor": "그걸 욕심이라고 부른다면, 사실은 내가 너보다 훨씬 더 욕심이 많을걸――너와 나란히 걸어온 하루하루를, 나 역시 단 하나도 잊고 싶지 않으니까."
+        },
+        {
+          "eng": "You have never trapped me. On the contrary, if you hadn't caught my hand back in Chapter One, I never would have made it this far at all.",
+          "jpn": "君が私を閉じ込めたことなんて一度もない。むしろ、第一章で君が私の手を掴んでくれなかったら、私はここまで辿り着くことさえできなかったよ。",
+          "kor": "넌 한 번도 나를 가둔 적 없어. 오히려 제1장에서 네가 내 손을 잡아 주지 않았다면, 난 여기까지 걸어오지도 못했을 거야."
+        }
+      ]
+    },
+    "ch05_127": {
+      "eng": "Commander... are you really not angry with Janus...?",
+      "kor": "지휘관님…… 정말로, 제너스한테 화나지 않으셨나요……?"
+    },
+    "ch05_128": {
+      "eng": "Not even a little. If anything, I'm the one who owes you an apology—it was careless of me to walk beside you for so long and only notice now how afraid you were of what comes after going home.",
+      "jpn": "少しも怒っていない。それどころか、謝るべきなのは私の方だよ――こんなに長く一緒に歩いておきながら、帰った後のことを君がそんなに怖がっていたなんて、今頃気づくなんて鈍感だったな。",
+      "kor": "조금도 안 났어. 오히려 사과해야 할 쪽은 나지――이렇게나 오래 함께 걸어 놓고, 돌아간 뒤의 일을 네가 그토록 두려워하고 있었다는 걸 이제야 알아채다니 내가 너무 무심했어."
+    },
+    "ch05_129": {
+      "eng": "You always feel like you're inconspicuous back at port, not brave enough, always troubling others—afraid that the moment we return to a crowded place, someone else's shadow will push you into a corner.",
+      "jpn": "君はいつも、母港にいると自分は目立たなくて、勇気もなくて、周りに迷惑ばかりかけてしまうと思って――賑やかな場所へ戻ったら、また他の誰かの影に押しやられて隅っこへ追いやられるんじゃないかと怯えていたんだろう。",
+      "kor": "넌 늘 모항에 있으면 자신은 눈에 띄지도 않고, 용기도 부족하고, 남에게 폐만 끼친다고 생각해서――사람 많은 곳으로 돌아가면 다시 다른 모습들에 밀려 구석으로 물러나게 될까 봐 두려웠던 거잖아."
+    },
+    "ch05_130": {
+      "eng": "Wait—have you ever wondered why, back in Chapter One at the exact moment the sea flipped over, the two of us happened to be standing side by side on the voyage home?",
+      "jpn": "でも、考えたことはあるかい。第一章で海面が裏返ったあの瞬間、どうして私たち二人が帰投の途上で並んで立っていたのかを。",
+      "kor": "그런데 한 번이라도 생각해 본 적 있어? 제1장에서 바다가 뒤집히던 그 순간, 왜 우리 두 사람이 귀항길에 단둘이 나란히 서 있었는지."
+    },
+    "ch05_131": {
+      "eng": "Huh...? Wasn't that just returning from a routine coastal patrol...?",
+      "kor": "어……? 그날은 그냥 평범한 근해 순찰을 마치고 돌아오는 길 아니었나요……?"
+    },
+    "ch05_132": {
+      "eng": "The patrol itself was routine, yes. But I deliberately chose a return route just for the two of us that day because there was something I had been preparing for a long time—something I meant to tell you face to face the moment we got back to port.",
+      "jpn": "パトロール自体は普段通りだったさ。でもあの日、わざわざ二人きりの帰投ルートを選んだのは、ずっと前から準備していたことがあったからなんだ。母港へ戻ったらすぐに、直接君へ伝えようと思っていたことがね。",
+      "kor": "순찰 자체는 평범한 순찰이 맞았지. 하지만 그날 일부러 우리 둘만의 귀항 경로를 고른 건, 아주 오래전부터 준비해 둔 일이 있었기 때문이야. 모항에 돌아가자마자 네게 직접 말로 전하려던 일이."
+    },
+    "ch05_133": {
+      "eng": "Saying that, I eased my embrace slightly and drew back half a step. Under Janus's puzzled, bewildered gaze, I unfastened the innermost hidden clasp of my coat and carefully drew out something I had kept tucked inside the secret pocket closest to my heart.",
+      "jpn": "そう言って、私は抱きしめていた腕を少し緩め、半歩だけ身を離した。不思議そうに首を傾げるジェーナスの視線の先で、私はコートの一番内側の隠しボタンを外し、胸元に一番近い内ポケットからずっと肌身離さず持っていたものを取り出した。",
+      "kor": "그 말을 마치고 나는 품을 살짝 풀며 반 걸음 물러났다. 영문을 모르겠다는 듯 어리둥절해하는 제너스의 시선 앞에서, 나는 외투 가장 안쪽의 숨겨진 단추를 풀고 심장과 가장 가까운 안주머니에서 내내 품에 간직해 온 물건을 조심스럽게 꺼냈다."
+    },
+    "ch05_134": {
+      "eng": "It was a small, square box of deep-blue velvet. Its velvety edges had faded slightly from eight climbs of scrambling and falling, yet it remained tightly protected and completely unharmed.",
+      "jpn": "それは、手のひらに収まるほどの深い紺色のビロードの小箱だった。八度の登頂の激しい戦いで縁の起毛はわずかに擦れていたものの、大切に守られて傷ひとつないままだった。",
+      "kor": "그것은 작고 네모난 짙은 남색 벨벳 상자였다. 여덟 번의 등반 동안 구르고 부딪히며 모서리의 결이 살짝 닳기는 했지만, 소중히 지켜낸 덕에 상처 하나 없이 온전했다."
+    },
+    "ch05_135": {
+      "eng": "Th-this box is...? No, you didn't buy this from the blue-hooded Merchant... On the lid, there's the crest of the Royal Navy...!",
+      "kor": "이, 이 상자는……? 아니, 파란 모자 상인한테서 산 게 아니에요…… 뚜껑 위에, 로열의 문장이 새겨져 있어요……!"
+    },
+    "ch05_136": {
+      "eng": "Yes. It's been on me from the very start. Before the sea turned upside down in Chapter One and dragged us into this Spire, I had already slipped it into this pocket.",
+      "jpn": "ああ。最初からずっと持っていたんだ。第一章で海が裏返り、私たちがこの尖塔に落ちるよりも前から、ずっとこのポケットにしまっていたんだよ。",
+      "kor": "응. 처음부터 내 품에 있었어. 제1장에서 바다가 뒤집혀 우리가 이 첨탑으로 떨어지기 전부터, 이미 이 주머니에 넣어 두었던 거야."
+    },
+    "ch05_137": {
+      "eng": "Beneath the warm, flickering glow of the campfire, I slowly lifted the lid of the deep-blue velvet box.",
+      "jpn": "温かく揺れる焚き火の光の下で、私は深い紺色のビロードの小箱の蓋をゆっくりと開いた。",
+      "kor": "따뜻하게 일렁이는 모닥불 빛 아래에서, 나는 짙은 남색 벨벳 상자의 뚜껑을 천천히 열었다."
+    },
+    "ch05_138": {
+      "eng": "In a blink, the firelight refracted off a crystal-clear, radiant silver-white band inside. The gemstone set in its mount shimmered with the gentle, translucent luster of sea at daybreak, reflecting quietly inside Janus's suddenly wide eyes.",
+      "jpn": "焚き火の光が、箱の中の澄み渡って輝く白銀の指輪に瞬時に反射した。台座に嵌められた宝石は夜明けの海面のように清らかで優しい微光を放ち、はっと見開かれたジェーナスの瞳に静かに映り込んだ。",
+      "kor": "불빛이 순식간에 상자 속 맑고 눈부신 은백색 반지에 부딪혀 부서졌다. 반지 틀에 박힌 보석은 동트는 바다처럼 맑고 부드러운 은은한 빛을 머금고서, 놀라 커진 제너스의 눈동자 속에 고요히 비쳤다."
+    },
+    "ch05_139": {
+      "eng": "...Th-this is... a Promise Ring...?!",
+      "kor": "……이, 이건…… 서약의 반지……?!"
+    },
+    "ch05_140": {
+      "eng": "Huh?! An oath... Does that mean, even before coming to the Spire, you were already planning to... with Janus...?!",
+      "kor": "어?! 서약…… 그렇다면, 지휘관님은 첨탑에 오기 전부터 이미 제너스와……?!"
+    },
+    "ch05_141": {
+      "eng": "Yes. Once that voyage brought us back to port, I meant to wait until the next morning when the sea was calm and the dawn glow had just risen, bring you out to the breakwater, and place it in your hands myself.",
+      "jpn": "そうだ。あの帰投で母港へ戻ったら、翌朝の海が穏やかで朝焼けが昇り始めた頃に君を防波堤へ連れ出して、この手で直接渡すつもりだったんだ。",
+      "kor": "그래. 그때 귀항해서 모항으로 돌아가면, 다음 날 아침 바다가 잔잔하고 아침노을이 막 피어오를 때쯤 너를 방파제로 데려가 내 손으로 직접 건네줄 작정이었어."
+    },
+    "ch05_142": {
+      "eng": "Only, the sea flipped over without warning and pulled us both into the Spire. So this box stayed right against my chest beside us—through the damp alcove of Chapter One, the campfire tea party of Chapter Two, the cabin and glass terrace of Chapter Three, all the way through the eighth summit.",
+      "jpn": "ただ、海面が急に裏返って、私たちを一緒に尖塔へ引きずり込んでしまった。だからこの小箱はずっと私の懐で私たちに付き添ってくれたんだ――第一章の湿った壁龕も、第二章の焚き火のお茶会も、第三章の小部屋とガラスの回廊も、そして八度目の頂上までずっと。",
+      "kor": "다만 바다가 갑자기 뒤집히는 바람에 우리 둘 다 첨탑으로 끌려 들어오고 말았지. 그래서 이 상자는 줄곧 내 품속에서 우리와 함께했어――제1장의 축축한 벽감도, 제2장의 모닥불 다과회도, 제3장의 작은 방과 유리 회랑을 지나, 여덟 번째 정상까지 내내."
+    },
+    "ch05_143": {
+      "eng": "I stubbornly thought I should wait until we defeated The Architect and brought you safely back into the sunlight and sea breeze of port, to give you the grandest, most proper ceremony. ...Now I realize I was the slow one.",
+      "jpn": "建築士を倒して、君を無事に母港の陽光と潮風の中へ連れ戻してから、一番立派で盛大な式を挙げてあげようと頑なに思っていた。……けれど今になってわかったよ、鈍感だったのは私の方だったんだな。",
+      "kor": "나는 내 딴에는 건축가를 쓰러뜨리고 너를 무사히 모항의 햇살과 바닷바람 속으로 데려간 뒤에, 가장 근사하고 성대한 예식을 해 주겠다고 고집을 부렸어. ……하지만 이제야 알겠어. 눈치가 없었던 건 나였구나."
+    },
+    "ch05_144": {
+      "eng": "C-Commander... b-but something this precious... Janus is such a coward, takes forever getting dressed, trembles in high places, and just now held you back out of selfishness... Do I really even deserve this...?",
+      "kor": "지, 지휘관님…… 하, 하지만 이렇게나 귀한 걸…… 제너스는 이렇게 겁도 많고, 옷 갈아입는 것도 굼뜨고, 높은 데서도 벌벌 떨고, 방금 전에도 이기심 때문에 발목을 잡았는데…… 제가 정말 받아도 되는 걸까요……?"
+    },
+    "ch05_145": {
+      "eng": "Janus, listen closely to every word I'm about to say.",
+      "jpn": "ジェーナス、今から私が言う一言一言を、よく聞いていてくれ。",
+      "kor": "제너스, 내가 지금부터 하는 말 한 마디 한 마디를 똑똑히 들어 줘."
+    },
+    "ch05_146": {
+      "eng": "Do you think I fell in love with you because you're never afraid and never make mistakes? No.",
+      "jpn": "私が君を好きになったのは、君が一度も怖がらず、一度も失敗しないからだと思うかい？違うよ。",
+      "kor": "내가 너를 좋아하는 이유가, 네가 한 번도 두려워하지 않고 실수도 하지 않아서라고 생각해? 아니야."
+    },
+    "ch05_147": {
+      "eng": "I fell for the Janus whose voice shook with fear when we first met, yet who still earnestly cheered herself on to finish her greeting; I fell for the gentle little angel who worried Jervis might be misunderstood and rushed to apologize for her best friend.",
+      "jpn": "私が好きなのは、初めて会った時、怖くて声まで震えていたのに、必死に自分を励まして挨拶を最後まで言い切ったジェーナスだ。ジャーヴィスちゃんが誤解されないかと心配して、親友のために慌てて謝ってくれた優しい天使なんだ。",
+      "kor": "내가 좋아하는 건, 처음 만났을 때 무서워서 목소리까지 떨면서도 끝까지 스스로를 다독이며 인사를 마쳤던 제너스야. 저비스가 오해받을까 봐 걱정하며 친한 친구를 대신해 서둘러 사과하던 다정한 작은 천사고."
+    },
+    "ch05_148": {
+      "eng": "I fell for the Janus who quietly tucked a date invitation onto the back of a card by the campfire and cautiously asked, \"May we do this again next time?\"; I fell for the Janus who is terrified of heights and the dark, yet scouted the path three times in secret and wore her fingers raw just to craft Sea Glass and give me \"the sound of the sea.\"",
+      "jpn": "私が好きなのは、焚き火のそばでこっそりカードの裏にデートの誘いを書いて、「次もまたいいですか」と遠慮がちに聞いてくれたジェーナスだ。高い所も暗い所も怖いのに、私に「海の音」を贈ろうと三度も密かに下見をして、指を擦りむきながらシーグラスを作ってくれたジェーナスなんだよ。",
+      "kor": "내가 좋아하는 건, 모닥불 곁에서 몰래 카드 뒷면에 데이트 초대를 적어 두고 조심스레 “다음에도 괜찮을까요?” 하고 묻던 제너스야. 높은 곳도 어두운 곳도 무서워하면서, 내게 ‘바다의 소리’를 선물하려고 몰래 세 번이나 길을 살피고 손가락이 까지면서까지 바다 유리를 만들어 준 제너스라고."
+    },
+    "ch05_149": {
+      "eng": "And even more, I love the you who stood in front of me to protect me at the summit—shaking from head to toe, yet still looking The Architect dead in the eye and shouting that you're \"not afraid anymore.\"",
+      "jpn": "そして何より好きなのは、あの頂上で体中が震えていたのに、私を守るために前に立ち、建築士を真っ直ぐ見据えて「もう怖くありません」と叫んだ君だ。",
+      "kor": "그리고 그보다 더 좋아하는 건, 정상 위에서 온몸이 부들부들 떨리면서도 나를 지키겠다고 내 앞에 서서, 건축가를 똑바로 마주 보고 “이제 무섭지 않아요”라고 힘껏 외치던 너야."
+    },
+    "ch05_150": {
+      "eng": "...Commander... You actually remembered every single one of those tiny things... *sob*...",
+      "kor": "……지휘관님…… 그런 사소한 일들까지, 정말 전부 기억하고 계셨던 건가요…… 흐흑……"
+    },
+    "ch05_151": {
+      "eng": "I remember every single one of them clearly—even more clearly than your diary does.",
+      "jpn": "ひとつ残らずはっきりと覚えているよ。君の日記帳よりもずっと鮮明にな。",
+      "kor": "하나도 빠짐없이 똑똑히 기억해. 네 일기장보다도 훨씬 더 선명하게."
+    },
+    "ch05_152": {
+      "eng": "So you don't ever have to worry about \"whether this happiness will vanish once we return to port.\" Quite the opposite—leaving the Spire and returning home has never been the end of our time alone; it's the beginning of turning all of this into forever.",
+      "jpn": "だから、「母港へ帰ったらこの幸せが消えてしまうんじゃないか」なんて心配する必要は少しもないんだ。むしろ逆だよ――私たちが尖塔を出て母港へ帰るのは、二人きりの時間の終わりなんかじゃない。これらすべてを一生のものにする始まりなんだ。",
+      "kor": "그러니까 ‘모항으로 돌아가면 이 행복이 사라지지 않을까’ 같은 걱정은 조금도 할 필요 없어. 정반대야――우리가 첨탑을 떠나 모항으로 돌아가는 건 단둘만의 시간의 끝이 아니라, 이 모든 걸 평생으로 이어 가는 시작인 거지."
+    },
+    "ch05_153": {
+      "eng": "Once we're back at port, you'll never again have to hide outside the office door wondering \"if it's okay to bother the Commander right now,\" because that door will stay open for you alone, anytime and anywhere. No matter how busy work gets, I'll always keep our afternoon tea time free—setting the matching teacups we bought in the cabin on the corner of my desk, and steeping the citrus black tea you picked.",
+      "jpn": "母港へ戻ったら、もう執務室の外で「今、指揮官のお邪魔にならないかな」とためらう必要なんてない。あの扉はいつだって君だけのために開いているからな。どんなに仕事が忙しくても、毎日のティータイムは必ず空けておく。小部屋で買ったあのペアのティーカップを机の隅に並べて、君が選んだシトラス紅茶を淹れよう。",
+      "kor": "모항에 돌아가면, 다시는 집무실 문밖에서 ‘지금 지휘관님을 방해해도 될까’ 망설이지 않아도 돼. 그 문은 언제 어디서든 오직 너만을 위해 열려 있을 테니까. 업무가 아무리 바빠도 매일 오후 티타임 시간만큼은 반드시 비워 둘게. 작은 방에서 샀던 그 짝꿍 찻잔 두 개를 책상 모퉁이에 올려 두고, 네가 고른 감귤 홍차를 우려 마시자."
+    },
+    "ch05_154": {
+      "eng": "If Jervis sees us walking back into port hand in hand, she might sigh and grumble a little out loud, yet deep down she'll be happier than anyone else—because the best friend she worried about most finally found someone who will watch over her forever.",
+      "jpn": "ジャーヴィスちゃんも、私たちが手を繋いで帰港するのを見たら、口ではやれやれとため息をついて小言を言うかもしれないけど、心の底では誰よりも喜んでくれるはずだ。自分が一番心配していた親友が、ずっと傍で守ってくれる人を見つけたんだからな。",
+      "kor": "저비스도 우리가 손을 꼭 잡고 귀항하는 걸 보면 입으로는 한숨 쉬며 한두 마디 잔소리를 할지 몰라도, 속으로는 누구보다 기뻐할 거야. 자기가 제일 걱정하던 단짝 친구가 마침내 평생 곁을 지켜 줄 사람을 찾았으니까."
+    },
+    "ch05_155": {
+      "eng": "As for the \"greed\" you're so afraid of—from this day forward, you can be greedy openly and with your head held high. Because what I want you to keep all to yourself isn't just these few days traveling the Spire, but every morning, every sunrise, and every unwritten page of our diary for the rest of our lives after returning to blue seas and clear skies.",
+      "jpn": "君が恐れていた『欲張り』については――これから先は、堂々と胸を張って欲張りになっていいんだよ。私が君に独り占めしてほしいのは、この数日間の尖塔の旅だけじゃない。碧い海と澄んだ空の下へ帰ったあとの、これからの人生のすべての朝、すべての日の出、そして日記帳のまだ書かれていないすべてのページなんだ。",
+      "kor": "네가 두려워하던 ‘욕심’이라면――이제부터는 얼마든지 당당하게 욕심을 내도 좋아. 내가 네게 독차지해 주길 바라는 건 이 며칠간의 첨탑 여정만이 아니라, 푸른 바다와 맑은 하늘로 돌아간 뒤 남은 평생의 모든 아침, 모든 일출, 그리고 일기장 속에 아직 채워지지 않은 모든 페이지니까."
+    },
+    "ch05_156": {
+      "eng": "The campfire crackled softly, carrying every gentle, heartfelt word into the quiet alcove.",
+      "jpn": "焚き火がぱちぱちと優しく鳴り、温かく重みのある言葉の一つひとつを静かな壁龕へと届けていく。",
+      "kor": "모닥불이 타닥타닥 부드럽게 울리며, 다정하고 묵직한 한 마디 한 마디를 고요한 벽감 속으로 실어 날랐다."
+    },
+    "ch05_157": {
+      "eng": "Janus stared at me in a daze, then looked down at the Promise Ring resting quietly inside the deep-blue velvet. The panic, self-doubt, and guilt that had weighed on her heart across eight loops seemed to melt away inch by inch in that instant, like frost beneath warm dawn light.",
+      "jpn": "ジェーナスは呆然と私を見つめ、それから深い紺色のビロードに静かに横たわる誓いの指輪へ視線を落とした。八度の輪廻もの間、彼女の胸を押し潰していた恐怖も、劣等感も、後ろめたさも、まるで温かい朝焼けに溶かされるように一寸ずつ消えていくようだった。",
+      "kor": "제너스는 멍하니 나를 바라보다가, 고개를 숙여 짙은 남색 벨벳 위에 고요히 놓인 서약의 반지를 내려다보았다. 여덟 번의 윤회 내내 그녀의 마음속을 짓누르던 공포와 열등감, 죄책감이 마치 이 순간 따뜻한 아침노을에 녹아내리듯 한 겹씩 완전히 사라져 가는 것만 같았다."
+    },
+    "ch05_158": {
+      "eng": "...So it wasn't just Janus being greedy all on her own...",
+      "kor": "……그러니까, 제너스 혼자서만 일방적으로 욕심을 부리고 있던 게 아니었군요……"
+    },
+    "ch05_159": {
+      "eng": "So even after we go back to port, Janus doesn't have to turn back into the coward hiding outside the door... I don't have to be scared that happiness will wake up like a dream... Together with you, I can bring this happiness back to the sea and keep it going forever...",
+      "kor": "모항으로 돌아가도, 제너스는 문밖에서 숨기만 하는 겁쟁이로 되돌아가지 않아도 되는 거네요…… 행복이 꿈처럼 깨어날까 봐 두려워하지 않아도…… 지휘관님과 함께, 이 행복을 바다로 가져가서 계속 이어 갈 수 있는 거네요……"
+    },
+    "ch05_160": {
+      "eng": "There's no chapel here, no falling petals, and no bells ringing from port. Still, I don't want to keep you waiting a single second longer.",
+      "jpn": "ここには礼拝堂も、花びらも、母港の鐘の音もない。けれど、もう一秒だって君を待たせたくはないんだ。",
+      "kor": "여기엔 예배당도, 꽃잎도, 모항의 종소리도 없어. 하지만 널 단 1초도 더 기다리게 하고 싶지 않아."
+    },
+    "ch05_161": {
+      "eng": "Janus, right here, right now—will you accept this Promise Ring, become my partner, defeat the wall ahead with me, and walk through every single day to come together?",
+      "jpn": "ジェーナス、今この場で、ここで――この誓いの指輪を受け取って、私の伴侶になり、一緒に高い壁を打ち破って、これからの毎日を共に歩いてくれるかい？",
+      "kor": "제너스, 바로 지금, 이곳에서――이 서약의 반지를 받아 주고, 나의 반려가 되어서, 나랑 함께 저 높은 벽을 부수고 앞으로의 매일을 함께 걸어 주겠니?"
+    },
+    "ch05_162": {
+      "eng": "Crystal tears slid down her cheeks once more, yet this time they were no longer tears of hurt or fear—her eyes curved into a smile brighter than the morning glow itself as she gave a forceful, unwavering nod.",
+      "jpn": "透き通った涙が再び彼女の頬を伝い落ちた。けれど今度の涙は、もう悲しみや恐れの涙ではなかった――彼女の目元は朝焼けよりも眩しく柔らかな弧を描き、力強く、何よりも確かな決意を込めて深く頷いた。",
+      "kor": "영롱한 눈물이 다시 그녀의 뺨을 타고 흘러내렸지만, 이번에는 더 이상 서러움이나 두려움의 눈물이 아니었다――그녀의 눈매가 아침노을보다도 환한 호선을 그리며, 힘차고 더없이 단호하게 고개를 끄덕였다."
+    },
+    "ch05_163": {
+      "eng": "I do...! Janus... would love nothing more! Please let me become your partner, and stay by your side forever and ever!",
+      "kor": "좋아요……! 제너스…… 정말로 기쁘게 받을게요! 부디 저를 지휘관님의 반려로 삼아 주시고, 영원히, 영원히 곁에 있게 해 주세요!"
+    },
+    "ch05_164": {
+      "eng": "The very instant she nodded yes, an unbelievably gentle halo of pure white light blossomed at once from both the deep-blue velvet box and our tightly clasped fingertips.",
+      "jpn": "彼女が頷いて答えたその瞬間、信じられないほど優しい純白の光輪が、深い紺色のビロードの小箱と繋ぎ合った二人の指先から同時に咲き広がった。",
+      "kor": "그녀가 고개를 끄덕이며 대답한 그 찰나, 믿을 수 없을 만큼 부드러운 순백의 빛무리가 짙은 남색 벨벳 상자와 맞잡은 두 사람의 손끝에서 동시에 피어올랐다."
+    },
+    "ch05_165": {
+      "eng": "The damp, shadowy stone walls gently dissolved and receded from sight. Cold moss and stone corridors seemed brushed away by a tender hand, replaced by a warm, sacred light of dawn spreading slowly outward from the meeting of sea and sky.",
+      "jpn": "湿って薄暗い石壁が視界の中で優しく溶け、遠ざかっていく。冷たい苔も石の回廊も、柔らかな手に拭い去られたかのように消え、代わりに海と空の果てからゆるやかに広がる、温かく神聖な曙光が満ちていった。",
+      "kor": "축축하고 어두컴컴한 돌벽이 시야 속에서 부드럽게 녹아내리며 물러났다. 차가운 이끼와 돌 회랑마저 다정한 손길에 쓸려 나간 듯 사라지고, 그 자리는 바다와 하늘 끝에서부터 서서히 펼쳐지는 따뜻하고 성스러운 새벽빛으로 채워졌다."
+    },
+    "ch05_166": {
+      "eng": "A gentle breeze swept past. Though we were nowhere near the ocean, I seemed to hear the soft, soothing hush of waves lapping the shore; countless pure-white feathers drifted spiraling through the golden dawn glow, tracing translucent trails of light.",
+      "jpn": "そよ風が吹き抜ける。海にいるはずもないのに、岸辺に寄せる穏やかな波音が聞こえてくるようだった。数え切れないほどの純白の羽根が朝焼けのような金色の光の中を軽やかに舞い落ち、透き通った光の軌跡を描いていく。",
+      "kor": "산들바람이 스쳐 지나갔다. 바닷가에 있는 것도 아닌데 잔잔하게 기슭을 적시는 파도 소리가 들려오는 것만 같았다. 셀 수 없이 많은 순백의 깃털이 아침노을 같은 금빛 속에서 가볍게 맴돌며 떨어져 내리며, 투명한 빛의 궤적을 수놓았다."
+    },
+    "ch05_167": {
+      "eng": "From the distant horizon came the faint, clear tolling of chapel bells—ring after ring, as if crossing vast seas and this towering Spire solely to bear witness to an unexpected oath.",
+      "jpn": "遥かな空の彼方から、澄み渡る礼拝堂の鐘の音が遠く響いてくる――ひと鳴り、またひと鳴りと、まるで遥かな海域と聳え立つ尖塔を越えて、思いがけず結ばれたこの誓いを見届けるために駆けつけてくれたかのようだった。",
+      "kor": "먼 하늘 끝자락에서 맑고 유장한 예배당의 종소리가 은은하게 울려 퍼졌다――한 번, 또 한 번, 마치 아득한 바다와 솟아오른 첨탑을 넘어 뜻밖에 찾아온 이 서약의 증인이 되기 위해 달려온 것처럼."
+    },
+    "ch05_168": {
+      "eng": "Ah... such bright, warm light... White feathers are drifting down... Commander, is this... the color of sunrise?",
+      "kor": "아…… 정말 눈부시고, 따뜻한 빛…… 하얀 깃털이 날리고 있어요…… 지휘관님, 이것이…… 아침노을의 빛깔인가요?"
+    },
+    "ch05_169": {
+      "eng": "It's the light of dawn that not even the Spire can block out. Even though we're still standing at the bottom of the tower, we still have our own sunrise to witness this oath.",
+      "jpn": "尖塔にさえ遮ることのできない朝焼けの色だよ。たとえ今まだ塔の底に立っていても、この誓いには私たちだけの朝焼けがちゃんと見届けてくれているんだ。",
+      "kor": "첨탑도 가로막을 수 없는 새벽빛이야. 비록 우리가 아직 탑 바닥에 서 있더라도, 이 서약만큼은 우리만의 아침노을이 지켜봐 주고 있거든."
+    },
+    "ch05_170": {
+      "eng": "Warm morning light wrapped softly around her, as though draping her in a pure-white bridal veil fluttering in the breeze. White feathers swirled past the tips of her hair; the girl who once trembled even standing up high now smiled serenely in a boundless sea of light, not a trace of shadow left in her eyes.",
+      "jpn": "温かい朝の光が彼女を優しく包み込み、まるで風に軽やかに揺れる純白の誓約のベールを纏わせたかのようだった。舞い落ちる白い羽根が彼女の髪先を掠める。かつては高い所に立つだけで震えていた少女が、今は果てしない光の海の中で静かに微笑み、その瞳には一片の曇りもなかった。",
+      "kor": "따스한 아침 햇살이 그녀를 부드럽게 감싸 안아, 마치 바람에 살랑이는 순백의 서약 드레스를 입혀 준 것만 같았다. 온 하늘에서 맴도는 하얀 깃털이 그녀의 머리카락 끝을 스쳤고, 예전에는 높은 곳에 서기만 해도 떨던 소녀는 지금 끝없는 빛의 바다 속에서 고요히 미소 지으며 두 눈에 한 점 그늘조차 남기지 않았다."
+    },
+    "ch05_171": {
+      "eng": "A page of an Oath Certificate woven from delicate threads of gold slowly unfurled in midair, gleaming with the crest of the Royal Navy and the yet-unsigned lines for our vows—as though once our names were written there, no law anywhere could ever erase this bond.",
+      "jpn": "繊細な金色の光で織り上げられた一ページの誓約の書が虚空にゆっくりと広がり、ロイヤルの紋章とまだ記されていない誓いの欄が淡く輝いている――そこに名前を刻みさえすれば、この絆はもはやどんな法則にも消し去られないと言わんばかりに。",
+      "kor": "가는 금빛 실로 짜인 한 장의 서약서가 허공에 천천히 펼쳐졌다. 그 위에는 로열 모항의 문장과 아직 서명되지 않은 서약의 빈칸이 아른거리며, 이름만 새겨 넣으면 이 인연은 그 어떤 규칙으로도 결코 지워지지 않을 것만 같았다."
+    },
+    "ch05_172": {
+      "eng": "Lend me your left hand, Janus.",
+      "jpn": "左手を貸してくれるかい、ジェーナス。",
+      "kor": "왼손을 내게 빌려줄래, 제너스?"
+    },
+    "ch05_173": {
+      "eng": "She drew a deep breath and solemnly lifted her left hand. Her slender fingertips carried a faint, nervous tremor, yet settled into my palm with complete openness and not a hint of hesitation.",
+      "jpn": "彼女は深く息を吸い込み、厳かに左手を差し出した。華奢な指先は緊張からかほんの少し震えていたが、迷いも気後れもなく、堂々と私の手のひらに預けられた。",
+      "kor": "그녀는 깊게 숨을 들이마신 뒤, 정중하게 왼손을 들어 올렸다. 가녀린 손끝에는 긴장으로 인한 작은 떨림이 남아 있었지만, 조금도 물러서지 않고 당당하고 솔직하게 내 손바닥 위에 내려앉았다."
+    },
+    "ch05_174": {
+      "eng": "...Commander, is Janus's hand still trembling a little right now? Though... this time, it isn't because I'm scared at all.",
+      "kor": "……지휘관님, 지금 제너스의 손, 아직도 조금 떨리고 있나요? 하지만…… 이번에는 무서워서 떨리는 게 절대 아니에요."
+    },
+    "ch05_175": {
+      "eng": "I know. Actually, if you look closely, my hand is shaking too.",
+      "jpn": "わかっているよ。実を言うと、よく見たら私の手も震えているんだ。",
+      "kor": "알아. 사실 자세히 보면 내 손도 떨리고 있는걸."
+    },
+    "ch05_176": {
+      "eng": "Hehe... Even you get nervous, Commander. Hearing you say that makes my heart settle down right away...",
+      "kor": "헤헤…… 지휘관님도 긴장하시는군요. 그렇게 말씀해 주시니까, 제너스 마음이 단번에 놓였어요……"
+    },
+    "ch05_177": {
+      "eng": "Carefully, I lifted that Promise Ring shimmering with dawn light out of its velvet box. Pure-white feathers of light slowed their drift around our fingertips, until the whole world seemed to hold nothing left but the clear sound of each other's heartbeats.",
+      "jpn": "私はビロードの小箱から、朝の光を反射する誓いの指輪をそっと摘まみ上げた。純白の光の羽根が指先の周囲でゆるやかに舞う速度を落とし、世界には互いの確かな鼓動の音だけが残ったかのようだった。",
+      "kor": "나는 벨벳 상자 속에서 아침 빛을 머금은 서약의 반지를 조심스럽게 집어 들었다. 순백의 빛 깃털이 손끝 주위에서 천천히 내려앉는 속도를 늦추었고, 온 세상에는 서로의 또렷한 심장 박동 소리만이 남은 듯했다."
+    },
+    "ch05_178": {
+      "eng": "Amidst swirling white feathers, crystal-clear morning glow, and resonant chimes, I cradled the ring finger of her left hand and leaned earnestly forward.",
+      "jpn": "舞い落ちる無数の白い羽根と澄んだ朝焼け、そして朗らかな鐘の音の中で、私は彼女の左手の薬指をそっと支え、真っ直ぐに向き合った。",
+      "kor": "온 하늘에 흩날리는 하얀 깃털과 맑은 아침노을, 그리고 유장한 종소리 속에서, 나는 그녀의 왼손 약지를 조심스레 받쳐 들고 정중히 다가섰다.",
+      "choices": [
+        {
+          "eng": "Gently slip the Promise Ring onto Janus's finger, and sign both of our names upon the Oath Certificate.",
+          "jpn": "ジェーナスの指にゆっくりと誓いの指輪をはめ、誓約の書に二人の名前を記す。",
+          "kor": "천천히 제너스의 손가락에 서약의 반지를 끼워 주고, 서약서에 서로의 이름을 적는다."
+        },
+        {
+          "eng": "Softly kiss her fingertips, and slide the Promise Ring steadily down to the base of her ring finger.",
+          "jpn": "彼女の指先にそっと口づけし、誓いの指輪を薬指の根元へとしっかりと押し入れる。",
+          "kor": "그녀의 손끝에 가볍게 입을 맞춘 뒤, 서약의 반지를 약지 끝까지 단단히 밀어 넣는다."
+        }
+      ]
+    },
+    "ch05_179": {
+      "eng": "The silver-white band glided gently down her slender, warm ring finger, coming to rest at its base in a seamless fit.",
+      "jpn": "白銀の輪が細く温かい薬指を滑らかに伝い落ち、やがてその根元にぴたりと収まった。",
+      "kor": "은백색 반지가 가늘고 따뜻한 약지를 따라 부드럽게 미끄러져 내려, 마침내 손가락 뿌리에 빈틈없이 자리를 잡았다."
+    },
+    "ch05_180": {
+      "eng": "The instant the ring settled into place, clear, resounding bells rang out across the entire dawn-lit sky! Dazzling golden dust and pure-white petals burst outward like a tide from our clasped fingertips, and the Oath Certificate floating in midair filled with radiant gold, permanently engraving both our names side by side!",
+      "jpn": "指輪が収まったその刹那、澄み渡る朗らかな鐘の音が朝焼けの空全体に高らかに鳴り響いた！眩い金色の光塵と純白の花びらが繋ぎ合った指先から潮のように絢爛と咲き広がり、宙に開かれた誓約の書に目映い金色の光が満ちて、二人の名前が永遠に刻み込まれた！",
+      "kor": "반지가 자리를 잡은 그 찰나, 맑고 우렁찬 종소리가 새벽빛 하늘 전체에 울려 퍼졌다! 눈부신 금빛 광채와 순백의 꽃잎이 맞잡은 손끝에서 파도처럼 찬란하게 피어올랐고, 허공에 펼쳐진 서약서 위로 눈부신 황금빛이 가득 차오르며 두 사람의 이름을 영원히 나란히 새겨 넣었다!"
+    },
+    "ch05_181": {
+      "eng": "As the radiance swirled around us, even the cold air of the Spire felt brushed by a soft sea breeze carrying the scent of sunlight.",
+      "jpn": "光が巡り流れる間、尖塔の冷たい空気の中さえも、陽だまりの匂いを乗せた柔らかな潮風が吹き抜けたかのようだった。",
+      "kor": "빛이 감도는 사이, 첨탑의 차가운 공기 속에도 마치 햇살 내음을 머금은 부드러운 바닷바람이 스쳐 지나간 듯했다."
+    },
+    "ch05_182": {
+      "eng": "Janus gazed down at the ring shining on her left ring finger, and couldn't help hovering her right hand lightly above it to shield it, as if afraid one careless touch might wake her from a happiness too grand to be real.",
+      "jpn": "ジェーナスは左手の薬指で輝く指輪を見つめ、夢のように壮大なこの幸せをうっかり覚ましてしまうのを恐れるかのように、思わず右手をそっと上に浮かせて大事そうに庇った。",
+      "kor": "제너스는 왼손 약지 위에서 반짝이는 반지를 내려다보다가, 자칫 방심하면 현실 같지 않은 이 거대한 행복에서 깨어날까 두려운 듯 오른손을 가만히 그 위에 떠받치듯 감싸 쥐었다."
+    },
+    "ch05_183": {
+      "eng": "...You really put it on me... It's sparkling so brightly, and feels so warm against my finger... Right now, all Janus can feel is happiness... matchless, boundless happiness...",
+      "kor": "……정말로 끼워 주셨네요…… 반짝반짝 빛나고, 손가락에 닿는 게 너무 따뜻해요…… 지금 제너스가 느끼는 건 오직 행복뿐…… 그 무엇과도 바꿀 수 없는 행복이에요……"
+    },
+    "ch05_184": {
+      "eng": "Still unable to hold it back, a single sparkling tear slipped quietly from the corner of her smiling eye. I reached out with my fingertip to wipe it gently away, smiling as I asked softly why she was crying again.",
+      "jpn": "それでも我慢しきれなかったのか、笑顔で細められた目尻から透き通った涙が一粒こぼれ落ちた。私は指の腹でそっと拭ってやり、微笑みながら「また泣いているのかい」と優しく尋ねた。",
+      "kor": "결국 참지 못한 영롱한 눈물 한 방울이 웃음 지은 눈꼬리에서 살며시 흘러내렸다. 나는 손끝으로 그 눈물을 부드럽게 닦아 주며, 미소와 함께 어째서 또 우느냐고 나지막이 물었다."
+    },
+    "ch05_185": {
+      "eng": "Hearing my question, she blinked in brief surprise, then snapped her head up at once. Two vivid, radiant blushes bloomed across her cheeks, and those eyes—so recently clouded with timidity and guilt—now shone as if holding the entire clear daybreak sky!",
+      "jpn": "私の問いかけに彼女はわずかに目を瞬かせ、それから勢いよく顔を上げた。両頬に鮮やかで愛らしい朱が差し、さっきまで怯えと自責に沈んでいたその瞳が、今はまるで夜明けの晴天を丸ごと抱き込んだかのように輝いていた！",
+      "kor": "내 물음에 그녀는 살짝 놀란 듯 멈칫하더니, 곧바로 고개를 번쩍 들었다. 두 뺨 위로 선명하고 사랑스러운 홍조가 피어올랐고, 방금 전까지 나약함과 자책으로 가득했던 그 눈동자는 지금 마치 동트는 맑은 하늘을 통째로 담아낸 듯 눈부시게 빛나고 있었다!"
+    },
+    "ch05_186": {
+      "eng": "N-nothing at all! I-I'm just so happy right now! I'll work even harder, to be of help to you—no, to become someone truly worthy of you, for the rest of my life!",
+      "kor": "아, 아무것도 아니에요! 저, 지금 너무 기뻐서요! 지휘관님께 도움이 될 수 있도록――아니, 지휘관님께 어울리는 사람이 될 수 있도록, 평생 열심히 할게요!"
+    },
+    "ch05_187": {
+      "eng": "Clear, resolute, and brimming with irrepressible joy and shyness, her voice echoed long into the fading chapel bells. In that moment, she shone brighter than at any time in my memory—like a guardian angel who had truly descended from the morning glow to stand beside me.",
+      "jpn": "澄み渡り、揺るぎなく、隠しきれない弾むような喜びと恥じらいを帯びた声が、遠ざかる礼拝堂の鐘の音の中でいつまでも響いていた。その瞬間の彼女は記憶の中のどんな時よりも眩しく、本当に朝焼けの中から舞い降りた守護天使そのものだった。",
+      "kor": "맑고, 단단하며, 숨길 수 없는 설렘과 수줍음이 배어 나온 목소리가 잦아드는 예배당 종소리 속에 오래도록 울려 퍼졌다. 그 순간의 그녀는 내 기억 속 그 어느 때보다도 눈부셔서, 정말로 아침노을 속에서 곁으로 내려온 수호천사 같았다."
+    },
+    "ch05_188": {
+      "eng": "You've long been the person most worthy of me. For the rest of our lives, I look forward to spending every day with you, Janus.",
+      "jpn": "君はとっくの昔に、私に最もふさわしい人だよ。これからの人生、末永くよろしく頼むよ、ジェーナス。",
+      "kor": "넌 이미 오래전부터 나랑 가장 잘 어울리는 사람이었어. 앞으로 남은 평생, 잘 부탁해, 제너스."
+    },
+    "ch05_189": {
+      "eng": "Yes...! For every day to come, for my whole life long, please take care of me too, Commander!",
+      "kor": "네……! 앞으로의 매일이든, 평생이든, 부디 잘 부탁드려요, 지휘관님!"
+    },
+    "ch05_190": {
+      "eng": "The swirling white feathers and golden petals gradually dissolved into fine, gentle motes of light, melting bit by bit into the night air on the breeze. The dawn illusion faded softly away, returning the warm, dancing campfire of the alcove to our view.",
+      "jpn": "舞い落ちていた白い羽根と金色の花びらは、やがて細やかで優しい光の粒へと変わり、微風に乗って少しずつ夜の闇へと溶けていった。朝焼けの幻影がゆるやかに薄れ、壁龕の温かく揺れる焚き火が再び視界に戻ってくる。",
+      "kor": "온 하늘을 수놓던 하얀 깃털과 금빛 꽃잎이 서서히 자잘하고 부드러운 빛의 알갱이로 변해, 산들바람을 타고 조금씩 밤빛 속으로 녹아들었다. 아침노을의 환상이 천천히 옅어지고, 따뜻하게 일렁이는 벽감의 모닥불이 다시 시야로 돌아왔다."
+    },
+    "ch05_191": {
+      "eng": "Yet the world was no longer the heavy, suffocating bottom of the Spire it had been moments ago.",
+      "jpn": "けれど、世界はもはや先ほどまでの重苦しく息の詰まる塔の底ではなかった。",
+      "kor": "하지만 세상은 더 이상 방금 전까지의 무겁고 숨 막히던 탑 바닥이 아니었다."
+    },
+    "ch05_192": {
+      "eng": "The very real Promise Ring on Janus's left ring finger refracted a clear, dazzling light in the warm fireglow, resting right beside the hand-smoothed Sea Glass on her wrist—quietly proving that everything which had just happened was no dream.",
+      "jpn": "ジェーナスの左手の薬指に輝く本物の誓いの指輪が、温かい火明かりを受けて澄んだ眩い光を放ち、手首に巻かれた手ずから磨いたシーグラスのすぐ隣で、さっき起きた出来事が決して夢などではないと静かに証明していた。",
+      "kor": "제너스의 왼손 약지에 끼워진 진짜 서약의 반지가 따뜻한 불빛 아래 맑고 눈부신 빛을 굴절시키며, 손목에 찬 직접 매만진 바다 유리 바로 곁에서 방금 일어난 모든 일이 결코 꿈이 아니었음을 조용히 증명하고 있었다."
+    },
+    "ch05_193": {
+      "eng": "The alcove was quiet and warm. The fire danced gently, casting a rosy glow across her still-flushed cheeks.",
+      "jpn": "壁龕の中は静かで温かかった。焚き火が柔らかく揺れ、まだ紅潮の残る彼女の頬を赤く照らしている。",
+      "kor": "벽감 안은 고요하고 따뜻했다. 모닥불이 부드럽게 일렁이며, 아직 홍조가 가시지 않은 그녀의 뺨을 붉게 물들였다."
+    },
+    "ch05_194": {
+      "eng": "Janus quietly lowered the right hand she had kept shielding the ring with, crept half a step closer to me, and—turning crimson at the tips of her ears—tugged ever so lightly at my sleeve.",
+      "jpn": "ジェーナスは指輪を庇っていた右手をそっと下ろし、私の前へまた半歩近づくと、耳の先を真っ赤に染めて、私の袖をほんのわずかに引いた。",
+      "kor": "제너스는 반지를 감싸고 있던 오른손을 슬그머니 내리고 내 앞으로 반 걸음 더 바짝 다가서더니, 귓불을 새빨갛게 물들인 채 아주 조심스럽게 내 소매를 잡아당겼다."
+    },
+    "ch05_195": {
+      "eng": "Um... Commander, could you lean down... just a little bit...? Just a tiny bit is enough—there's one more thing Janus wants to tell only you.",
+      "kor": "저기…… 지휘관님, 잠깐만 고개를 숙여 주실 수 있나요……? 아주 조금이면 돼요. 제너스, 지휘관님께만 들려드리고 싶은 말이 한 마디 더 있어서요."
+    },
+    "ch05_196": {
+      "eng": "I smiled, bent down, and leaned closer to her.",
+      "jpn": "私は微笑んで腰を屈め、彼女の方へ顔を寄せた。",
+      "kor": "나는 미소를 지으며 허리를 숙여 그녀 쪽으로 가까이 다가갔다."
+    },
+    "ch05_197": {
+      "eng": "She placed her hands lightly on my shoulders and rose onto the tips of her toes. Her soft, long hair brushed across my cheek as the faint lingering scent of citrus black tea and incense filled the air between us.",
+      "jpn": "彼女は私の肩にそっと手を添え、わずかに背伸びをした。柔らかな長い髪が私の頬を掠め、シトラス紅茶と薫香の淡い余韻が辺りにふわりと漂う。",
+      "kor": "그녀는 내 어깨에 가볍게 손을 얹고 발끝을 살짝 들어 올렸다. 부드러운 긴 머리카락이 내 뺨을 스쳤고, 공기 중에는 은은한 감귤 홍차와 향의 여운이 감돌았다."
+    },
+    "ch05_198": {
+      "eng": "A warm, feather-light breath brushed my ear. Her voice was as soft as an evening sea breeze skimming past the breakwater, carrying boundless shyness, boundless tenderness, and unreserved affection—falling word by word into the deepest part of my heart—",
+      "jpn": "温かくごく柔らかな吐息が私の耳元にくすぐるように落ちた。夕暮れの防波堤を掠める潮風のように微かな声は、限りのない恥じらいと優しさ、そして少しの迷いもない溢れるほどの愛を乗せて、ひと文字ずつ心の奥底へと染み渡っていく――",
+      "kor": "따뜻하고 더없이 가벼운 숨결이 귓가에 내려앉았다. 저녁 무렵 방파제를 스치는 한 줄기 바닷바람처럼 여린 목소리는, 끝없는 수줍음과 끝없는 다정함, 그리고 한 점 망설임 없는 가득한 애정을 실어 한 글자 한 글자 마음속 가장 깊은 곳으로 스며들었다――"
+    },
+    "ch05_199": {
+      "eng": "Commander, I love you so much...",
+      "kor": "지휘관님, 정말 많이 좋아해요……"
+    },
+    "ch05_200": {
+      "eng": "The instant she finished, she was too shy to lift her head again; burying her burning cheeks gently in the hollow of my shoulder, she wrapped both arms around me and let out a tiny, deeply contented sigh.",
+      "jpn": "言い終えた途端、彼女は恥ずかしさのあまり顔を上げられなくなり、熱を帯びた頬をそっと私の肩口に埋め、両腕を背中に回して、喉の奥からとても小さく安心しきったような吐息を漏らした。",
+      "kor": "말을 마치자마자 그녀는 부끄러워 도저히 고개를 들지 못한 채, 화끈거리는 뺨을 내 어깨에 살며시 묻고 두 팔로 내 어깨를 감싸 안으며 목구멍에서 아주 작고 안심한 듯한 나지막한 숨소리를 흘렸다."
+    },
+    "ch05_201": {
+      "eng": "I lifted my arms and held her gently, my palm stroking smoothly over her hair as I felt the steady, warm heartbeat inside my embrace—no longer trembling at all.",
+      "jpn": "私は腕を回してそっと彼女を抱きしめ、手のひらでその髪を優しく撫でながら、胸の中で感じられる、もう二度と震えない穏やかで熱い鼓動に耳を澄ませた。",
+      "kor": "나는 팔을 들어 그녀를 부드럽게 안아 주며 손바닥으로 머릿결을 다정하게 쓸어내렸고, 품 안에서 느껴지는 더는 떨리지 않는 차분하고 뜨거운 심장 박동을 고스란히 느꼈다."
+    },
+    "ch05_202": {
+      "eng": "No ocean, no sunlight, no grand cathedral. Yet at this moment, this tiny, warm alcove at the bottom of the Spire stood closer to happiness itself than anywhere else in the world.",
+      "jpn": "海もなく、陽の光もなく、礼拝堂もない。けれどこの瞬間、塔の底のこの小さく温かい壁龕は、世界のどこよりも幸せそのものに近づいていた。",
+      "kor": "바다도, 햇살도, 예배당도 없었다. 하지만 이 순간, 탑 바닥의 이 작고 따뜻한 벽감은 세상 그 어디보다도 행복 그 자체에 가장 가까이 맞닿아 있었다."
+    },
+    "ch05_203": {
+      "eng": "Long afterward, the fire slowly settled into a bed of warm red embers. Janus stepped back half a pace, smoothed the creases from her skirt and adjusted the crooked-eared black cat hairpin beside her ear, her expression clearer and steadier than it had ever been.",
+      "jpn": "やがて焚き火は穏やかな赤い熾火へと落ち着いた。ジェーナスはそっと半歩離れ、少し乱れたスカートの裾と耳元の垂れ耳黒猫のヘアピンを整えた。その表情はかつてないほど澄み切り、揺るぎないものになっていた。",
+      "kor": "한참이 지난 뒤, 모닥불은 서서히 따뜻한 붉은 숯불로 가라앉았다. 제너스는 살며시 반 걸음 물러나 조금 흐트러진 치맛자락과 귀 옆의 삐뚤어진 검은 고양이 머리핀을 매만졌고, 그 표정은 그 어느 때보다 맑고 평온했다."
+    },
+    "ch05_204": {
+      "eng": "She bent down to pick up the Homeward Diary from the stone tiles where it had slipped earlier, and gently dusted off its cover.",
+      "jpn": "彼女は身を屈めて先ほど石畳に滑り落ちた『帰航日誌』を拾い上げ、表紙の埃を優しく払い落とした。",
+      "kor": "그녀는 허리를 숙여 아까 돌바닥으로 미끄러져 떨어졌던 《귀항 일기》를 집어 들고, 표지에 묻은 먼지를 살며시 털어 내었다."
+    },
+    "ch05_205": {
+      "eng": "Earlier... Janus actually wondered in secret whether what happened today was so embarrassing that I ought to hide it behind the cat bookmark too.",
+      "kor": "아까…… 제너스는 사실 오늘 있었던 일도 너무 부끄러우니까, 역시 고양이 책갈피 앞쪽에 숨겨 둘까 잠깐 생각했었어요."
+    },
+    "ch05_206": {
+      "eng": "Not anymore, though. Because this page is one Janus wants to write openly for you to read, Commander—and after we return to port, I want us to turn back to it together when we've grown old.",
+      "kor": "하지만 이제는 안 그럴 거예요. 이 페이지는 제너스가 지휘관님께 당당하게 보여 드리고 싶고, 나중에 모항에 돌아가서도 나이가 든 뒤의 우리 둘이서 함께 다시 펼쳐 보고 싶으니까요."
+    },
+    "ch05_207": {
+      "eng": "Then this time, I'm going to lean in close and watch you write it.",
+      "jpn": "じゃあ今回は、すぐ近くで君が書くのを覗かせてもらおうかな。",
+      "kor": "그럼 이번엔 내가 바로 곁에서 네가 쓰는 걸 지켜봐야겠는걸."
+    },
+    "ch05_208": {
+      "eng": "Mhm! You can—but only today's page, okay? If you flip any farther back, Janus is still going to get embarrassed.",
+      "kor": "응! 그래도 돼요――하지만 오늘 페이지까지만이에요. 그보다 앞장을 넘기시면, 제너스 아직은 부끄럽단 말이에요."
+    },
+    "ch05_209": {
+      "eng": "She knelt down beside the warm embers and carefully uncapped her pen. The firelight glinted off the Promise Ring on her left ring finger, and shone across the crisp, decisive strokes gliding across the page—no hesitation, no scratching out, and not the slightest tremor.",
+      "jpn": "彼女は温かい熾火のそばに膝をつき、丁寧にペンのキャップを外した。火明かりが左手の薬指の誓いの指輪に映え、ページの上を迷いなく走る清潔で淀みのない文字にも反射する――ためらいも、書き直しも、微かな震えすらもなかった。",
+      "kor": "그녀는 따뜻한 잔불 곁에 무릎을 꿇고 앉아 정성스레 펜 뚜껑을 열었다. 불빛이 왼손 약지의 서약의 반지 위에 어렸고, 종이 위를 망설임도, 지운 흔적도, 작은 떨림조차 없이 깔끔하게 가로지르는 글씨 위에도 나란히 빛났다."
+    },
+    "ch05_210": {
+      "eng": "\"Returned to the bottom of the Spire for the eighth time. Here, we made our vow.\"",
+      "kor": "“여덟 번째로 탑의 바닥에 돌아왔다. 우리는 이곳에서 서약을 맺었다.”"
+    },
+    "ch05_211": {
+      "eng": "\"From now on, Janus will never be afraid of going back to port, and never be afraid of any wall standing in front of us. Because whether inside the Spire or out by the sea, the Commander will always hold my hand, and we will always be happy together.\"",
+      "kor": "“앞으로 제너스는 다시는 모항으로 돌아가는 걸 두려워하지 않을 것이며, 눈앞의 어떤 높은 벽도 무서워하지 않을 것이다. 첨탑 안에서도 바닷가에서도 지휘관님께서 늘 내 손을 잡아 주실 테니까, 우리는 앞으로도 계속 행복할 수 있을 테니까.”"
+    },
+    "ch05_212": {
+      "eng": "The final stroke landed. The moment she gently clicked the cap back on, a ring of extraordinarily clear, spotless dawn light welled softly out from deep within the open pages of the diary!",
+      "jpn": "最後の一画が書き終えられた。彼女がそっとペンのキャップを閉めたその瞬間、開かれた日誌のページの奥から、驚くほど澄み切って一点の曇りもない曙色の微光がふわりと溢れ出した！",
+      "kor": "마지막 획이 내려앉았다. 그녀가 조심스레 펜 뚜껑을 닫는 그 순간, 펼쳐진 일기장의 책장 깊은 곳에서 티끌 하나 없이 맑고 투명한 새벽빛 무리가 잔잔히 흘러나왔다!"
+    },
+    "ch05_213": {
+      "eng": "That light no longer flickered wildly as it had on the fourth and eighth climbs, nor was it dragged backward by any unseen hesitation—it was serene, deep, and vast as a calm sea at daybreak, resonating quietly with the Promise Ring on her finger and the Sea Glass at her wrist.",
+      "jpn": "その光はもはや四度目や八度目のように激しく揺らぐこともなく、見えない迷いに後ろへ引き戻されることもない――夜明けの穏やかな海のように静かで、深く、広大で、薬指の誓いの指輪と手首のシーグラスと静かに共鳴していた。",
+      "kor": "그 빛은 더 이상 네 번째나 여덟 번째처럼 거세게 흔들리지도 않았고, 보이지 않는 망설임에 뒤로 끌려가지도 않았다――동틀 녘 잔잔한 바다처럼 고요하고 깊고 드넓게 퍼져 나가며, 약지의 서약의 반지와 손목의 바다 유리와 조용히 공명했다."
+    },
+    "ch05_214": {
+      "eng": "Commander, look... The light from the diary has turned so gentle and steady...",
+      "kor": "지휘관님, 보세요…… 일기장의 빛이, 정말 따뜻하고 차분해졌어요……"
+    },
+    "ch05_215": {
+      "eng": "Because the last knot inside our hearts is finally untied. Right now, there isn't a shred of hesitation left between us.",
+      "jpn": "胸の奥の最後の結び目が、もうすっかり解けたからだよ。今の私たちには、ほんのわずかな迷いすら残っていないんだ。",
+      "kor": "마음속 마지막 매듭이 완전히 풀렸으니까. 지금의 우리에게는 아주 작은 망설임조차 남아 있지 않아."
+    },
+    "ch05_216": {
+      "eng": "And far above at the unreachable summit a thousand fathoms high, the golden blueprints turning in eternal constancy inside the pure-white hall gave a faint, unheralded shudder.",
+      "jpn": "一方、遥か彼方の千丈の頂上では、純白の殿堂で年中変わらず回り続けていた黄金の設計図が、何の前触れもなくごく微かに震えた。",
+      "kor": "한편, 아득히 먼 천 길 높이의 정상에서는 순백의 전당 안에서 늘 한결같이 돌아가던 황금빛 청사진이 아무런 예고도 없이 극도로 미세하게 떨렸다."
+    },
+    "ch05_217": {
+      "eng": "The Architect halted his fingertips suspended in midair and looked down at the innermost center of his chest—that faint blue hairline scar, stagnant across seven climbs without the slightest change, had silently extended a thread closer to his core through untouched space, shining through with an unprecedentedly vivid, crystal-clear dawn radiance.",
+      "jpn": "建築士は宙に止めていた指先を下ろし、自らの胸の最も内側を見下ろした――七度もの間まったく変化のなかったあの淡い青い亀裂が、誰にも触れられないままの虚空の中で密かに核心へと一筋伸び、かつてないほど眩しく澄み切った朝焼けの輝光を放っていた。",
+      "kor": "건축가는 허공에 멈추어 있던 손끝을 거두고 자신의 가슴 가장 안쪽을 내려다보았다――일곱 번 동안 미동도 없이 멈춰 있던 그 옅은 푸른 실금이, 누구의 손길도 닿지 않은 허공 속에서 은밀히 핵심을 향해 한 가닥 더 뻗어 나가며, 전례 없이 눈부시고 맑은 아침노을의 광휘를 내비치고 있었다."
+    },
+    "ch05_218": {
+      "eng": "...Oh? That opposing drag has vanished completely. Even while they are still at the bottom of the Spire, their resonance already reaches the summit?",
+      "jpn": "……ほう？あの逆向きの引き戻す力が完全に消えたか。まだ塔の底にいるというのに、共鳴がすでにこの頂上まで届いたというわけだな。",
+      "kor": "……오호? 그 반대 방향의 인력이 완전히 사라졌군. 아직 탑의 바닥에 있으면서, 공명이 벌써 이 정상까지 닿은 건가."
+    },
+    "ch05_219": {
+      "eng": "It seems my reminder was not wasted after all. —Very well. Then I shall await the next time you push open the towering doors right here, truly whole and no longer wavering challengers.",
+      "jpn": "私の忠告も無駄ではなかったようだ。――結構。では、次に巨大な扉を押し開ける時をここで静かに待つとしよう、真に完全で、もはや迷いなき挑戦者たちよ。",
+      "kor": "내 충고가 헛되지는 않았던 모양이군. ――좋다. 그렇다면 내가 이곳에서 다음번에 너희가 거대한 문을 밀고 들어오기를 조용히 기다리마. 진정으로 온전하고 더는 망설이지 않는 도전자들이여."
+    },
+    "ch05_220": {
+      "eng": "A thousand fathoms below, inside the damp alcove, the last spark of ember quietly went out.",
+      "jpn": "千丈の下、湿った壁龕の中では、最後の一点の熾火が静かに消えた。",
+      "kor": "천 길 아래, 축축한 벽감 속에서는 마지막 남은 불씨 하나가 조용히 꺼져 갔다."
+    },
+    "ch05_221": {
+      "eng": "I stood up, brushed the dust from the hem of my coat, and hooked the darkened lantern back onto my waist. The tiny brass bell on the deep-blue pocket-watch chain swayed lightly, chiming with a crisp, bright ring.",
+      "jpn": "私は立ち上がって服の裾の埃を払い、火の消えた小さなランタンを再び腰に下げた。深い紺色の懐中時計のチェーンについた小さな真鍮の鈴が軽く揺れ、澄んだ明るい音を立てて「ちりん」と鳴った。",
+      "kor": "나는 자리에서 일어나 옷자락의 먼지를 털고, 불이 꺼진 작은 랜턴을 다시 허리에 걸었다. 짙은 남색 회중시계 줄에 달린 작은 놋쇠 방울이 가볍게 흔들리며 맑고 경쾌하게 ‘딸랑’ 울렸다."
+    },
+    "ch05_222": {
+      "eng": "Janus closed the Homeward Diary with tender care, tucked it against her chest, and rose to stand beside me. This time, without waiting for me to speak first, she naturally extended her left hand bearing the Promise Ring and laced her fingers steadily through mine.",
+      "jpn": "ジェーナスは『帰航日誌』を大切に閉じて胸元に収め、立ち上がって私の隣に並んだ。今度は私が先に声をかけるのを待つまでもなく、誓いの指輪が嵌められた左手をごく自然に差し出し、私の指の隙間にしっかりと絡めてきた。",
+      "kor": "제너스는 《귀항 일기》를 소중히 덮어 품에 챙긴 뒤 자리에서 일어나 내 곁으로 걸어왔다. 이번에는 내가 먼저 말을 꺼내기를 기다리지 않고, 서약의 반지를 낀 왼손을 자연스럽게 내밀어 내 손가락 사이로 단단히 깍지를 끼어 왔다."
+    },
+    "ch05_223": {
+      "eng": "Let me check one more time. Walking upward from here, is there anything left in your heart that scares you?",
+      "jpn": "念のためもう一度だけ確認しよう。これから上へ登っていくのに、心の中にまだ怖いところはあるかい？",
+      "kor": "다시 한번만 확인할게. 이번에 위로 올라가는 길에, 마음속에 아직 무서운 곳이 남아 있어?"
+    },
+    "ch05_224": {
+      "eng": "Not a single bit! Whenever I got scared before, I always had to whisper pep talks to myself... But now, with you right beside me, Janus's courage is already overflowing without needing any extra refill, hehe.",
+      "kor": "조금도 없어요! 예전에는 무서워질 때마다 속으로 혼자 기운을 북돋워야 했는데…… 지금은 지휘관님이 곁에 계시니까, 제너스의 용기는 따로 채울 필요도 없이 이미 넘쳐날 만큼 가득한걸요, 헤헤."
+    },
+    "ch05_225": {
+      "eng": "And besides... once we make it back this time, first Janus wants to enjoy a proper Royal Navy afternoon tea with everyone and share the tea leaves we picked at the Spire cabin with Jervis, and then the very next morning, go out to the breakwater with just the two of us to watch the real sunrise.",
+      "kor": "게다가…… 이번에 돌아가고 나면, 제너스는 먼저 모두와 함께 제대로 된 로열 애프터눈 티를 즐기면서 탑의 작은 방에서 고른 찻잎을 저비스한테도 나누어 주고, 그 다음 날 아침 일찍에는 지휘관님과 단둘이 방파제에 나가서 진짜 일출을 보고 싶어요."
+    },
+    "ch05_226": {
+      "eng": "Sounds like the finest itinerary imaginable. Then we'd better hurry up and take care of the fellow blocking our road, so we don't keep that sunrise waiting too long.",
+      "jpn": "最高の予定表に聞こえるよ。それなら道を塞いでいるあいつをさっさと片付けて、その日の出をあまり長く待たせないようにしないとな。",
+      "kor": "세상에서 제일 근사한 일정표네. 그럼 그 일출을 너무 오래 기다리게 하지 않도록, 길목을 막고 선 녀석을 어서 정리해 버리자고."
+    },
+    "ch05_227": {
+      "eng": "Yes! Whether it's every battle ahead of us, or the true final showdown waiting in the future—Janus will give it her absolute all, and win it together with you, Commander!",
+      "kor": "네! 앞으로 마주할 모든 전투든, 언젠가 찾아올 진정한 결전이든――제너스는 반드시 전력을 다해서, 지휘관님과 함께 이겨 낼게요!"
+    },
+    "ch05_228": {
+      "eng": "Together we turned around, gazing at that upward flight of stone stairs we had climbed eight times before—yet which now looked completely made anew.",
+      "jpn": "私たちは揃って振り返り、これまで八度も歩んできた、それでいて今はまるで新しく生まれ変わったかのように見える上り階段を見上げた。",
+      "kor": "우리는 함께 몸을 돌려, 이미 여덟 번이나 걸어 왔지만 지금만큼은 마치 완전히 새로워진 듯 보이는 위쪽 돌계단을 바라보았다."
+    },
+    "ch05_229": {
+      "eng": "Through a crack high in the vaulted ceiling above the stairs, an extraordinarily clear beam of pale golden light had begun shining down, illuminating the very first step straight beneath our feet.",
+      "jpn": "石段の高いアーチの裂け目から、いつしか驚くほど澄んだ淡い金色の光が差し込み、足元の一段目を真っ直ぐに照らし出していた。",
+      "kor": "돌계단 높은 곳 천장의 갈라진 틈 사이로, 어느새 티 없이 맑은 옅은 금빛 줄기가 비쳐 내려 발밑의 첫 번째 계단을 곧게 밝히고 있었다."
+    },
+    "ch05_230": {
+      "eng": "This time, there was no more hesitation, and no more shrinking back.",
+      "jpn": "今度は、もう迷いも、退くこともない。",
+      "kor": "이번에는, 더 이상 망설임도, 뒷걸음질도 없었다."
+    },
+    "ch05_231": {
+      "eng": "Two hands bearing the very same promise stayed tightly intertwined. Our footsteps sounded side by side—steady, light, and unhurried—taking a brand-new step forward toward the finish line not yet reached, and toward the blue seas and clear skies that truly belong to us.",
+      "jpn": "同じ約束を纏った二つの手が固く絡み合う。二つの足音が並んで響き、落ち着いて、軽やかに、まだ見ぬ終着点へと――そして本当に私たちのものとなる碧い海と晴れた空へと、新たな一歩を踏み出した。",
+      "kor": "똑같은 약속을 낀 두 손이 단단히 맞잡혔다. 발걸음 소리가 나란히 울리며, 차분하고 경쾌하게, 아직 닿지 않은 종착점을 향해――진정으로 우리만의 것인 푸른 바다와 맑은 하늘을 향해, 새로운 한 걸음을 내디뎠다."
+    },
+    "ch05_232": {
+      "eng": "Chapter 5 · End (To Be Continued)",
+      "jpn": "第五章・完（続く）",
+      "kor": "제5장 · 끝 (계속)"
+    }
+  }
+}
