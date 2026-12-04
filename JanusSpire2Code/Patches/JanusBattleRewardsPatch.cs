@@ -1,7 +1,10 @@
 using Godot;
 using HarmonyLib;
 using JanusSpire2.JanusSpire2Code.Nodes.UI;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
+using MegaCrit.Sts2.Core.Nodes.HoverTips;
+using MegaCrit.Sts2.Core.Nodes.Rewards;
 using MegaCrit.Sts2.Core.Nodes.Screens;
 using STS2RitsuLib.Patching.Models;
 
@@ -61,6 +64,31 @@ public sealed class JanusBattleRewardsProceedHidePatch : IPatchMethod
         JanusBattleRewardsButtonPlacement.TryPosition(__instance, true, ref __result);
 }
 
+public sealed class JanusBattleRewardsHoverTipPatch : IPatchMethod
+{
+    public static string PatchId => "janus_battle_rewards_hover_tip";
+    public static string Description => "Display reward button hovertips on the right side in Janus's custom battle rewards screen";
+    public static bool IsCritical => false;
+    public static ModPatchTarget[] GetTargets() => [new(typeof(NHoverTipSet), nameof(NHoverTipSet.SetAlignment),
+        [typeof(Control), typeof(HoverTipAlignment)])];
+
+    [HarmonyPrefix]
+    public static bool Prefix(NHoverTipSet __instance, Control node, HoverTipAlignment alignment)
+    {
+        if (alignment != HoverTipAlignment.Left ||
+            node is not NRewardButton button ||
+            !JanusBattleRewardsButtonPlacement.IsInJanusRewards(button))
+            return true;
+
+        var rect = button.GetGlobalRect();
+        float pad = 48f * Mathf.Max(0.5f, button.GetGlobalTransform().Scale.X);
+        __instance.SetAlignment(
+            new Rect2(rect.Position, new Vector2(rect.Size.X + pad, rect.Size.Y)),
+            HoverTipAlignment.Right);
+        return false;
+    }
+}
+
 internal static class JanusBattleRewardsButtonPlacement
 {
     public static bool TryPosition(NProceedButton button, bool hidden, ref Vector2 result)
@@ -69,6 +97,16 @@ internal static class JanusBattleRewardsButtonPlacement
             NJanusBattleRewardsController.Find(screen) is not { } presentation)
             return true;
         result = presentation.ProceedPosition(hidden);
+        return false;
+    }
+
+    public static bool IsInJanusRewards(Node node)
+    {
+        for (Node? current = node.GetParent(); current != null; current = current.GetParent())
+        {
+            if (current is NRewardsScreen screen)
+                return NJanusBattleRewardsController.Find(screen) != null;
+        }
         return false;
     }
 }

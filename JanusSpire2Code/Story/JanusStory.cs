@@ -2,6 +2,7 @@ using Godot;
 using HarmonyLib;
 using JanusSpire2.JanusSpire2Code.Characters;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
@@ -106,6 +107,7 @@ public sealed class JanusFinaleEpoch : ModEpochTemplate
 public sealed class JanusStoryProgressData
 {
     public int SeenStoryUnlockCount { get; set; }
+    public List<string> RevealedEpochIds { get; set; } = [];
 }
 
 public static class JanusStoryRegistration
@@ -114,6 +116,9 @@ public static class JanusStoryRegistration
     {
         JanusStoryProgress.RegisterStore();
         patcher.RegisterPatch<JanusStorySlotPatch>();
+        patcher.RegisterPatch<JanusStorySlotStatePatch>();
+        patcher.RegisterPatch<JanusStoryTimelineScrollPatch>();
+        patcher.RegisterPatch<JanusStoryRevealEpochPatch>();
         patcher.RegisterPatch<JanusStoryMainMenuDotPatch>();
         patcher.RegisterPatch<JanusStoryEpochRevealedPatch>();
         patcher.RegisterPatch<JanusStoryChapterNavigationPatch>();
@@ -125,11 +130,31 @@ internal static class JanusStoryProgress
 {
     private const string DataKey = "JanusStoryProgress";
     private static bool _storeRegistered;
+    private static readonly System.Reflection.FieldInfo? ProgressEpochsField =
+        AccessTools.Field(typeof(ProgressState), "_epochs");
 
-    private static readonly ModSettingsValueBinding<JanusStoryProgressData, int> SeenStoryUnlockCountBinding = new(
+    private static readonly ModSettingsValueBinding<JanusStoryProgressData, List<string>> RevealedEpochIdsBinding = new(
         MainFile.ModId, DataKey, SaveScope.Profile,
-        static s => s.SeenStoryUnlockCount,
-        static (s, v) => s.SeenStoryUnlockCount = v);
+        static s => s.RevealedEpochIds,
+        static (s, v) => s.RevealedEpochIds = v);
+
+    /// <summary>
+    /// Removes any stale Janus story entries left in vanilla ProgressState._epochs from older builds.
+    /// Otherwise NTimelineScreen.InitScreen() overwrites newly created Obtained slots to Complete without
+    /// hiding chains, making Chapter 1 un-revealable and keeping the red dot stuck on.
+    /// </summary>
+    public static void CleanupLegacyVanillaEpochs()
+    {
+        var saveManager = SaveManager.Instance;
+        var progress = saveManager?.Progress;
+        if (progress == null) return;
+        if (ProgressEpochsField?.GetValue(progress) is not List<SerializableEpoch> epochs) return;
+        int removed = epochs.RemoveAll(e => JanusStoryView.AllEpochIds.Contains(e.Id));
+        if (removed > 0)
+        {
+            saveManager!.SaveProgressFile();
+        }
+    }
 
     public static void RegisterStore()
     {
@@ -163,43 +188,71 @@ internal static class JanusStoryProgress
         return index >= 0 && GetUnlockedCount() > index;
     }
 
-    public static bool HasUnseenUnlock()
+    public static bool IsEpochRevealed(string epochId)
     {
-        int unlocked = GetUnlockedCount();
-        int seen = ReadSeenCount(unlocked);
-        return unlocked > seen;
+        if (!IsEpochUnlocked(epochId)) return false;
+        return ReadRevealedList().Contains(epochId);
     }
 
-    public static void MarkSeen()
+    public static bool IsEpochPendingReveal(string epochId)
     {
-        RegisterStore();
-        int unlocked = GetUnlockedCount();
-        int seen = ReadSeenCount(unlocked);
-        if (seen == unlocked) return;
-        SeenStoryUnlockCountBinding.Write(unlocked);
-        SeenStoryUnlockCountBinding.Save();
+        return IsEpochUnlocked(epochId) && !IsEpochRevealed(epochId);
     }
 
-    private static int ReadSeenCount(int unlocked)
+    public static bool HasUnrevealedUnlock()
     {
-        RegisterStore();
-        int seen = Math.Max(0, SeenStoryUnlockCountBinding.Read());
-        // If the player reset/changed profile progress so wins dropped below seen, clamp cleanly.
-        if (seen > unlocked)
+        foreach (var epochId in JanusStoryView.PlayableEpochIds)
         {
-            SeenStoryUnlockCountBinding.Write(unlocked);
-            SeenStoryUnlockCountBinding.Save();
-            return unlocked;
+            if (IsEpochPendingReveal(epochId))
+                return true;
         }
-        return seen;
+        return false;
+    }
+
+    public static void MarkRevealed(string epochId)
+    {
+        if (!IsEpochUnlocked(epochId)) return;
+        var list = ReadRevealedList();
+        if (list.Contains(epochId)) return;
+        list.Add(epochId);
+        RevealedEpochIdsBinding.Write(list);
+        RevealedEpochIdsBinding.Save();
+    }
+
+    private static List<string> ReadRevealedList()
+    {
+        RegisterStore();
+        var raw = RevealedEpochIdsBinding.Read() ?? [];
+        int unlocked = GetUnlockedCount();
+        // If profile progress was reset or wins dropped below previously revealed chapters, prune cleanly.
+        var valid = new List<string>(raw.Count);
+        bool dirty = false;
+        foreach (var id in raw)
+        {
+            int idx = Array.IndexOf(JanusStoryView.PlayableEpochIds, id);
+            if (idx >= 0 && idx < unlocked && !valid.Contains(id))
+            {
+                valid.Add(id);
+            }
+            else
+            {
+                dirty = true;
+            }
+        }
+        if (dirty)
+        {
+            RevealedEpochIdsBinding.Write(valid);
+            RevealedEpochIdsBinding.Save();
+        }
+        return valid;
     }
 }
 
-/// <summary>Unlocks Janus story chapters directly by Janus win count without forced reveal/scroll animations.</summary>
+/// <summary>Exposes Janus's story chapters using official Timeline states: Obtained (glowing/chained until clicked), Complete (revealed), NotObtained (locked).</summary>
 public sealed class JanusStorySlotPatch : IPatchMethod
 {
     public static string PatchId => "janus_story_slot";
-    public static string Description => "Expose Janus's story chapters on the timeline with win-based direct unlocks";
+    public static string Description => "Expose Janus's story chapters on the timeline with official Obtained/Complete/NotObtained states";
     public static bool IsCritical => false;
     public static ModPatchTarget[] GetTargets() => [new(typeof(NTimelineScreen), nameof(NTimelineScreen.AddEpochSlots),
         [typeof(List<EpochSlotData>), typeof(bool)])];
@@ -208,15 +261,144 @@ public sealed class JanusStorySlotPatch : IPatchMethod
     public static void Prefix(List<EpochSlotData> slotsToAdd, bool isAnimated)
     {
         if (isAnimated) return; // Keep the game's first-time reveal/unlock flow intact.
+        JanusStoryProgress.CleanupLegacyVanillaEpochs();
         slotsToAdd.RemoveAll(slot => JanusStoryView.AllEpochIds.Contains(slot.Model.Id));
-        JanusStoryProgress.MarkSeen();
         foreach (var epochId in JanusStoryView.AllEpochIds)
         {
-            var state = JanusStoryProgress.IsEpochUnlocked(epochId)
-                ? EpochSlotState.Complete
-                : EpochSlotState.NotObtained;
+            EpochSlotState state;
+            if (JanusStoryProgress.IsEpochRevealed(epochId))
+                state = EpochSlotState.Complete;
+            else if (JanusStoryProgress.IsEpochUnlocked(epochId))
+                state = EpochSlotState.Obtained;
+            else
+                state = EpochSlotState.NotObtained;
             slotsToAdd.Add(new EpochSlotData(epochId, state));
         }
+    }
+}
+
+/// <summary>Ensures NEpochSlot.SetState clears chains whenever a Janus slot transitions out of Obtained.</summary>
+public sealed class JanusStorySlotStatePatch : IPatchMethod
+{
+    public static string PatchId => "janus_story_slot_state";
+    public static string Description => "Ensure chains are hidden whenever a Janus epoch slot is Complete or NotObtained";
+    public static bool IsCritical => false;
+    public static ModPatchTarget[] GetTargets() => [new(typeof(NEpochSlot), nameof(NEpochSlot.SetState),
+        [typeof(EpochSlotState)])];
+
+    [HarmonyPostfix]
+    public static void Postfix(NEpochSlot __instance, EpochSlotState setState, TextureRect? ____chains)
+    {
+        if (__instance.model == null || !JanusStoryView.AllEpochIds.Contains(__instance.model.Id))
+            return;
+        if (____chains != null)
+            ____chains.Visible = setState == EpochSlotState.Obtained;
+    }
+}
+
+/// <summary>Reuses official NTimelineScreen camera lerp to glide straight to newly unlocked Janus chapters when entering Timeline.</summary>
+public sealed class JanusStoryTimelineScrollPatch : IPatchMethod
+{
+    public static string PatchId => "janus_story_timeline_scroll";
+    public static string Description => "Scroll the Timeline camera to unrevealed Janus chapters using official LerpToSlot behavior";
+    public static bool IsCritical => false;
+    public static ModPatchTarget[] GetTargets() => [new(typeof(NTimelineScreen), "NavigateToRevealableSlot")];
+
+    [HarmonyPrefix]
+    public static bool Prefix(
+        NTimelineScreen __instance,
+        Dictionary<EpochEra, NEraColumn>? ____uniqueEpochEras,
+        NSlotsContainer? ____slotsContainer,
+        ref Task __result)
+    {
+        if (____uniqueEpochEras == null || ____slotsContainer == null)
+            return true;
+
+        // Spawn Janus's era header if at least one Janus chapter is unlocked or revealed.
+        if (JanusStoryProgress.GetUnlockedCount() > 0)
+        {
+            foreach (var column in ____uniqueEpochEras.Values)
+            {
+                if (EnumerateSlots(column).Any(s => JanusStoryView.AllEpochIds.Contains(s.model.Id)))
+                {
+                    TaskHelper.RunSafely(column.SpawnNameAndYear());
+                    break;
+                }
+            }
+        }
+
+        // If vanilla already has discovered epochs, official NavigateToRevealableSlot scans all columns (including Janus) natively.
+        if (SaveManager.Instance.GetDiscoveredEpochCount() > 0)
+            return true;
+
+        if (!JanusStoryProgress.HasUnrevealedUnlock())
+            return true;
+
+        __result = NavigateToJanusSlotAsync(__instance, ____uniqueEpochEras, ____slotsContainer);
+        return false;
+    }
+
+    private static IEnumerable<NEpochSlot> EnumerateSlots(Node root)
+    {
+        foreach (var child in root.GetChildren())
+        {
+            if (child is NEpochSlot slot)
+                yield return slot;
+            foreach (var nested in EnumerateSlots(child))
+                yield return nested;
+        }
+    }
+
+    private static async Task NavigateToJanusSlotAsync(
+        NTimelineScreen screen,
+        Dictionary<EpochEra, NEraColumn> uniqueEpochEras,
+        NSlotsContainer slotsContainer)
+    {
+        await screen.ToSignal(screen.GetTree(), SceneTree.SignalName.ProcessFrame);
+        float initX = slotsContainer.GetInitX;
+        float slotPositionX = 0f;
+        float bestDist = float.MaxValue;
+        bool found = false;
+        foreach (var column in uniqueEpochEras.Values)
+        {
+            foreach (var slot in EnumerateSlots(column))
+            {
+                if (slot.State == EpochSlotState.Obtained)
+                {
+                    float dist = Math.Abs(initX - slot.GlobalPosition.X);
+                    if (dist < bestDist)
+                    {
+                        slotPositionX = slot.GlobalPosition.X;
+                        bestDist = dist;
+                        found = true;
+                    }
+                }
+            }
+        }
+        if (found)
+        {
+            await TaskHelper.RunSafely(slotsContainer.LerpToSlot(slotPositionX));
+        }
+        screen.EnableInput();
+    }
+}
+
+/// <summary>Intercepts SaveManager.RevealEpoch for Janus chapters so clicking a glowing slot runs the official reveal/chain-break animation and persists cleanly without mutating vanilla Progress.Epochs.</summary>
+public sealed class JanusStoryRevealEpochPatch : IPatchMethod
+{
+    public static string PatchId => "janus_story_reveal_epoch";
+    public static string Description => "Persist revealed Janus story chapters when unlocked through official NEpochSlot.RevealEpoch";
+    public static bool IsCritical => false;
+    public static ModPatchTarget[] GetTargets() => [new(typeof(SaveManager), nameof(SaveManager.RevealEpoch),
+        [typeof(string), typeof(bool)])];
+
+    [HarmonyPrefix]
+    public static bool Prefix(string epochId)
+    {
+        if (!JanusStoryView.AllEpochIds.Contains(epochId))
+            return true;
+        JanusStoryProgress.MarkRevealed(epochId);
+        return false;
     }
 }
 
@@ -228,6 +410,12 @@ public sealed class JanusStoryMainMenuDotPatch : IPatchMethod
     public static bool IsCritical => false;
     public static ModPatchTarget[] GetTargets() => [new(typeof(NMainMenu), "UpdateTimelineButtonBehavior")];
 
+    [HarmonyPrefix]
+    public static void Prefix()
+    {
+        JanusStoryProgress.CleanupLegacyVanillaEpochs();
+    }
+
     [HarmonyPostfix]
     public static void Postfix(NMainMenu __instance, NMainMenuTextButton ____timelineButton, Control ____timelineNotificationDot)
     {
@@ -236,18 +424,18 @@ public sealed class JanusStoryMainMenuDotPatch : IPatchMethod
             ____timelineButton.Visible = true;
             ____timelineButton.Enable();
         }
-        if (JanusStoryProgress.HasUnseenUnlock() && ____timelineNotificationDot != null)
+        if (JanusStoryProgress.HasUnrevealedUnlock() && ____timelineNotificationDot != null)
         {
             ____timelineNotificationDot.Visible = true;
         }
     }
 }
 
-/// <summary>Keep StoryModel chapter paginators aligned with Janus's unlocked chapters.</summary>
+/// <summary>Keep StoryModel chapter paginators aligned with Janus's revealed chapters.</summary>
 public sealed class JanusStoryEpochRevealedPatch : IPatchMethod
 {
     public static string PatchId => "janus_story_epoch_revealed";
-    public static string Description => "Report Janus story chapter unlock status to ProgressState and SaveManager IsEpochRevealed";
+    public static string Description => "Report Janus story chapter revealed status to ProgressState and SaveManager IsEpochRevealed";
     public static bool IsCritical => false;
     public static ModPatchTarget[] GetTargets() =>
     [
@@ -259,15 +447,15 @@ public sealed class JanusStoryEpochRevealedPatch : IPatchMethod
     public static void Postfix(string id, ref bool __result)
     {
         if (JanusStoryView.AllEpochIds.Contains(id))
-            __result = JanusStoryProgress.IsEpochUnlocked(id);
+            __result = JanusStoryProgress.IsEpochRevealed(id);
     }
 }
 
-/// <summary>Ensure PrevChapter/NextChapter always step cleanly one unlocked Janus chapter at a time.</summary>
+/// <summary>Ensure PrevChapter/NextChapter always step cleanly one revealed Janus chapter at a time.</summary>
 public sealed class JanusStoryChapterNavigationPatch : IPatchMethod
 {
     public static string PatchId => "janus_story_chapter_navigation";
-    public static string Description => "Resolve previous and next unlocked chapters for Janus's story in NEpochInspectScreen";
+    public static string Description => "Resolve previous and next revealed chapters for Janus's story in NEpochInspectScreen";
     public static bool IsCritical => false;
     public static ModPatchTarget[] GetTargets() =>
     [
@@ -292,7 +480,7 @@ public sealed class JanusStoryChapterNavigationPatch : IPatchMethod
         for (int i = index + step; i >= 0 && i < JanusStoryView.PlayableEpochIds.Length; i += step)
         {
             string candidateId = JanusStoryView.PlayableEpochIds[i];
-            if (JanusStoryProgress.IsEpochUnlocked(candidateId))
+            if (JanusStoryProgress.IsEpochRevealed(candidateId))
             {
                 __result = EpochModel.Get(candidateId);
                 return;
@@ -302,7 +490,7 @@ public sealed class JanusStoryChapterNavigationPatch : IPatchMethod
     }
 }
 
-/// <summary>The native epoch inspector retains its close/pagination behavior.</summary>
+/// <summary>The native epoch inspector retains its close/pagination/unlock-animation behavior.</summary>
 public sealed class JanusStoryInspectPatch : IPatchMethod
 {
     public static string PatchId => "janus_story_inspect";
@@ -312,7 +500,14 @@ public sealed class JanusStoryInspectPatch : IPatchMethod
         new(typeof(NEpochInspectScreen), "OpenViaPaginator")];
 
     [HarmonyPostfix]
-    public static void Postfix(NEpochInspectScreen __instance, EpochModel epoch) => JanusStoryView.Attach(__instance, epoch);
+    public static void Postfix(System.Reflection.MethodBase __originalMethod, NEpochInspectScreen __instance, EpochModel? epoch, bool ____wasRevealed)
+    {
+        if (epoch == null) return;
+        if (JanusStoryProgress.IsEpochUnlocked(epoch.Id))
+            JanusStoryProgress.MarkRevealed(epoch.Id);
+        bool playRevealFade = __originalMethod.Name == nameof(NEpochInspectScreen.Open) && ____wasRevealed;
+        JanusStoryView.Attach(__instance, epoch, playRevealFade);
+    }
 }
 
 internal static class JanusStoryView
@@ -349,7 +544,7 @@ internal static class JanusStoryView
         [JanusOathEpoch.EpochId] = "chapter05"
     };
 
-    public static void Attach(NEpochInspectScreen inspector, EpochModel epoch)
+    public static void Attach(NEpochInspectScreen inspector, EpochModel epoch, bool playRevealFade = false)
     {
         var button = inspector.GetNodeOrNull<Button>(ButtonName);
         bool isStory = ChapterMap.TryGetValue(epoch.Id, out var chapterId);
@@ -393,6 +588,20 @@ internal static class JanusStoryView
             "kor" => "스토리 읽기",
             _ => "阅读剧情"
         };
+        if (playRevealFade)
+        {
+            button.Disabled = true;
+            button.Modulate = new Color(1f, 1f, 1f, 0f);
+            var tw = button.CreateTween();
+            tw.TweenInterval(1.4);
+            tw.TweenProperty(button, "modulate:a", 1f, 0.45);
+            tw.TweenCallback(Callable.From(() => button.Disabled = false));
+        }
+        else
+        {
+            button.Disabled = false;
+            button.Modulate = Colors.White;
+        }
         // RitsuLib supplies the custom art even though the native HasRealPortrait
         // property still checks its own vanilla-only path.
         inspector.GetNodeOrNull<Label>("Mask/Portrait/PlaceholderLabel")?.Hide();
