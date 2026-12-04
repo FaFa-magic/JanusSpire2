@@ -9,10 +9,13 @@ $bundleRoot=[IO.Path]::GetFullPath((Join-Path $source 'temp/bundle'))
 if (!$snapshot.StartsWith($bundleRoot+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)) {
     throw "Story staging must stay inside $bundleRoot."
 }
-foreach($relative in @('JanusSpire2Code/Story','JanusSpire2/scenes/story','JanusSpire2/images/story','JanusSpire2/audio/story','JanusSpire2/story')) {
+foreach($relative in @('JanusSpire2Code/Story','JanusSpire2/scenes/story','JanusSpire2/images/story','JanusSpire2/audio/story','JanusSpire2/videos/story','JanusSpire2/story')) {
+    $srcDir=Join-Path $source $relative
+    if (!(Test-Path -LiteralPath $srcDir)) { continue }
     $destination=Join-Path $snapshot $relative
+    if (Test-Path -LiteralPath $destination) { Remove-Item -LiteralPath $destination -Recurse -Force }
     New-Item -ItemType Directory -Force -Path $destination | Out-Null
-    Copy-Item -Path (Join-Path (Join-Path $source $relative) '*') -Destination $destination -Recurse -Force
+    Copy-Item -Path (Join-Path $srcDir '*') -Destination $destination -Recurse -Force
 }
 foreach($language in @('zhs','jpn','eng','kor')) {
     $relative="JanusSpire2/localization/$language/epochs.json"
@@ -20,15 +23,24 @@ foreach($language in @('zhs','jpn','eng','kor')) {
 }
 $entry=Join-Path $snapshot 'JanusSpire2Code/MainFile.cs'
 $content=[IO.File]::ReadAllText($entry)
-if(!$content.Contains('patcher.RegisterPatch<Story.JanusStorySlotPatch>();')) {
+$content=$content -replace '(?m)^[ \t]*patcher\.RegisterPatch<Story\.\w+>\(\);\r?\n',''
+if(!$content.Contains('Story.JanusStoryRegistration.Register(patcher);')) {
     $marker='JanusWorkshopVoteUi.Register(patcher);'
     if(!$content.Contains($marker)){throw 'Stable initializer has changed; story registration needs review.'}
-    $content=$content.Replace($marker,$marker+"`n`t`tpatcher.RegisterPatch<Story.JanusStorySlotPatch>();`n`t`tpatcher.RegisterPatch<Story.JanusStoryInspectPatch>();")
+    $content=$content.Replace($marker,$marker+"`n`t`tStory.JanusStoryRegistration.Register(patcher);")
     [IO.File]::WriteAllText($entry,$content)
 }
 $preset=Join-Path $snapshot 'export_presets.cfg'
 $content=[IO.File]::ReadAllText($preset)
+$changed=$false
 if(!$content.Contains('JanusSpire2/story/*.json')) {
     $content=$content -replace '(?m)^include_filter="','include_filter="JanusSpire2/story/*.json,'
+    $changed=$true
+}
+if(!$content.Contains('*.ogv')) {
+    $content=$content -replace '(?m)^include_filter="','include_filter="*.ogv,'
+    $changed=$true
+}
+if($changed) {
     [IO.File]::WriteAllText($preset,$content)
 }

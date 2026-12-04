@@ -1,7 +1,6 @@
 using Godot;
 using HarmonyLib;
 using JanusSpire2.JanusSpire2Code.Characters;
-using JanusSpire2.JanusSpire2Code.Configs;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
@@ -9,10 +8,14 @@ using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 using MegaCrit.Sts2.Core.Nodes.Screens.Timeline;
 using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.Timeline;
+using STS2RitsuLib.Data;
 using STS2RitsuLib.Interop.AutoRegistration;
+using STS2RitsuLib.Patching.Core;
 using STS2RitsuLib.Patching.Models;
 using STS2RitsuLib.Scaffolding.Content;
+using STS2RitsuLib.Settings;
 using STS2RitsuLib.Timeline.Scaffolding;
+using STS2RitsuLib.Utils.Persistence;
 
 namespace JanusSpire2.JanusSpire2Code.Story;
 
@@ -100,8 +103,46 @@ public sealed class JanusFinaleEpoch : ModEpochTemplate
         BigPortraitPath: "res://JanusSpire2/images/story/chapter05/epoch_big.jpg");
 }
 
+public sealed class JanusStoryProgressData
+{
+    public int SeenStoryUnlockCount { get; set; }
+}
+
+public static class JanusStoryRegistration
+{
+    public static void Register(ModPatcher patcher)
+    {
+        JanusStoryProgress.RegisterStore();
+        patcher.RegisterPatch<JanusStorySlotPatch>();
+        patcher.RegisterPatch<JanusStoryMainMenuDotPatch>();
+        patcher.RegisterPatch<JanusStoryEpochRevealedPatch>();
+        patcher.RegisterPatch<JanusStoryChapterNavigationPatch>();
+        patcher.RegisterPatch<JanusStoryInspectPatch>();
+    }
+}
+
 internal static class JanusStoryProgress
 {
+    private const string DataKey = "JanusStoryProgress";
+    private static bool _storeRegistered;
+
+    private static readonly ModSettingsValueBinding<JanusStoryProgressData, int> SeenStoryUnlockCountBinding = new(
+        MainFile.ModId, DataKey, SaveScope.Profile,
+        static s => s.SeenStoryUnlockCount,
+        static (s, v) => s.SeenStoryUnlockCount = v);
+
+    public static void RegisterStore()
+    {
+        if (_storeRegistered) return;
+        _storeRegistered = true;
+        ModDataStore.For(MainFile.ModId).Register<JanusStoryProgressData>(
+            key: DataKey,
+            fileName: "story_progress.json",
+            scope: SaveScope.Profile,
+            defaultFactory: () => new JanusStoryProgressData(),
+            autoCreateIfMissing: true);
+    }
+
     public static int GetJanusWins()
     {
         var progress = SaveManager.Instance?.Progress;
@@ -131,21 +172,23 @@ internal static class JanusStoryProgress
 
     public static void MarkSeen()
     {
+        RegisterStore();
         int unlocked = GetUnlockedCount();
         int seen = ReadSeenCount(unlocked);
         if (seen == unlocked) return;
-        JanusConfigPage.SeenStoryUnlockCountBinding.Write(unlocked);
-        JanusConfigPage.SeenStoryUnlockCountBinding.Save();
+        SeenStoryUnlockCountBinding.Write(unlocked);
+        SeenStoryUnlockCountBinding.Save();
     }
 
     private static int ReadSeenCount(int unlocked)
     {
-        int seen = Math.Max(0, JanusConfigPage.SeenStoryUnlockCountBinding.Read());
+        RegisterStore();
+        int seen = Math.Max(0, SeenStoryUnlockCountBinding.Read());
         // If the player reset/changed profile progress so wins dropped below seen, clamp cleanly.
         if (seen > unlocked)
         {
-            JanusConfigPage.SeenStoryUnlockCountBinding.Write(unlocked);
-            JanusConfigPage.SeenStoryUnlockCountBinding.Save();
+            SeenStoryUnlockCountBinding.Write(unlocked);
+            SeenStoryUnlockCountBinding.Save();
             return unlocked;
         }
         return seen;

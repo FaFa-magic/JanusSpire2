@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://lquih60mql4q"
-path="res://.godot/imported/oath_feather_blur.png-9d9f84abbb49b6588596b08f08378bba.ctex"
+uid="uid://c3s82jbr4fwl4"
+path="res://.godot/imported/oath_feather_2_blur.png-fa587fabe0162bfe12ef03f8eac4b64e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://JanusSpire2/images/story/chapter05/oath_feather_blur.png"
-dest_files=["res://.godot/imported/oath_feather_blur.png-9d9f84abbb49b6588596b08f08378bba.ctex"]
+source_file="res://JanusSpire2/images/story/chapter05/oath_feather_2_blur.png"
+dest_files=["res://.godot/imported/oath_feather_2_blur.png-fa587fabe0162bfe12ef03f8eac4b64e.ctex"]
 
 [params]
 
