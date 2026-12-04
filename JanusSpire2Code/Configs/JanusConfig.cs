@@ -31,6 +31,7 @@ public sealed class JanusConfig
     public bool 会出现小猫的卡牌游戏事件 { get; set; } = true;
     public bool 随机生成仅限原版角色和雅努斯卡牌 { get; set; } = true;
     public JanusSkin LastPlayedSkin { get; set; } = JanusSkin.Default;
+    public int SeenStoryUnlockCount { get; set; } = 0;
 }
 
 public sealed class JanusGenerationRunSettings
@@ -79,6 +80,10 @@ public static class JanusConfigPage
         MainFile.ModId, DataKey, SaveScope.Profile,
         static s => s.LastPlayedSkin,
         static (s, v) => s.LastPlayedSkin = v);
+    internal static readonly ModSettingsValueBinding<JanusConfig, int> SeenStoryUnlockCountBinding = new(
+        MainFile.ModId, DataKey, SaveScope.Profile,
+        static s => s.SeenStoryUnlockCount,
+        static (s, v) => s.SeenStoryUnlockCount = v);
 
     public static bool RestrictRandomGeneration(IRunState runState) =>
         runState is not RunState liveRun ||

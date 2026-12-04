@@ -23,7 +23,7 @@
         146
       ],
       "origin": [
-        40,
+        440,
         30
       ],
       "scale": 0.82,
@@ -49,7 +49,7 @@
         112
       ],
       "origin": [
-        -60,
+        65,
         40
       ],
       "scale": 0.88,
@@ -63,6 +63,36 @@
         "startled": "res://JanusSpire2/images/story/chapter05/oath_face_startled.png",
         "oath_joy": "res://JanusSpire2/images/story/chapter05/oath_face_oath_joy.png"
       }
+    },
+    "battle": {
+      "body": "res://JanusSpire2/images/ui/battle_rewards/yanusi_painting.png",
+      "size": [
+        1312,
+        1440
+      ],
+      "face_position": [
+        530,
+        312
+      ],
+      "face_size": [
+        150,
+        146
+      ],
+      "origin": [
+        75,
+        165
+      ],
+      "battle_origin": [
+        75,
+        165
+      ],
+      "scale": 0.68,
+      "faces": {
+        "shy": "res://JanusSpire2/images/story/face_shy.png",
+        "worried": "res://JanusSpire2/images/story/face_worried.png",
+        "smile": "res://JanusSpire2/images/story/face_smile.png",
+        "surprised": "res://JanusSpire2/images/story/face_surprised.png"
+      }
     }
   },
   "scenes": {
@@ -73,8 +103,10 @@
     },
     "architect_hall_8th": {
       "background": "res://JanusSpire2/images/story/chapter04/architect_hall.jpg",
-      "profile": "default",
-      "lighten": false
+      "profile": "battle",
+      "lighten": false,
+      "layout": "battle",
+      "keep_opponent": true
     },
     "abyss_fall_8th": {
       "background": "res://JanusSpire2/images/story/chapter04/abyss.jpg",
@@ -107,7 +139,7 @@
       "lighten": false
     },
     "dawn_departure": {
-      "background": "res://JanusSpire2/images/story/tower.jpg",
+      "background": "res://JanusSpire2/images/story/chapter03/cabin_night.jpg",
       "profile": "oath",
       "lighten": true
     }
@@ -233,16 +265,6 @@
       },
       "kind": "prop"
     },
-    "BookAndPen": {
-      "texture": "res://JanusSpire2/images/relics/big/BookAndPen.png",
-      "label": {
-        "zhs": "书与笔",
-        "eng": "Book and Pen",
-        "jpn": "本とペン",
-        "kor": "책과 펜"
-      },
-      "kind": "prop"
-    },
     "Diary": {
       "texture": "res://JanusSpire2/images/piles/Diary.png",
       "label": {
@@ -302,7 +324,21 @@
         "jpn": "建築士",
         "eng": "The Architect",
         "kor": "건축가"
-      }
+      },
+      "rect": [
+        1060,
+        175,
+        680,
+        760
+      ],
+      "name_rect": [
+        1345,
+        255,
+        290,
+        42
+      ],
+      "label_color": "#ff4a4a",
+      "hover": true
     }
   },
   "lines": [
@@ -502,9 +538,6 @@
         "eng": "\"Dawn's Oath\"! ...Please answer us, diary!",
         "kor": "「새벽빛의 서약」……! 부디 저희의 부름에 응답해 주세요, 일기장!"
       },
-      "props": [
-        "DawnOath"
-      ],
       "expression": "normal",
       "voice": "ch05_015.ogg",
       "voice_style": "battle",
@@ -613,7 +646,7 @@
       "speaker": "narrator",
       "scene": "architect_hall_8th",
       "text": {
-        "zhs": "这半拍的滞涩，在绝顶之主眼中足以决定整场胜负。冷白的几何光幕瞬间收拢，将骤然失去锋芒的碧蓝洪流轻描淡写地吞没、折返！",
+        "zhs": "这半拍的滞涩，在穹顶之主眼中足以决定整场胜负。冷白的几何光幕瞬间收拢，将骤然失去锋芒的碧蓝洪流轻描淡写地吞没、折返！",
         "eng": "To the master of the Spire's summit, that half-beat of hesitation was enough to decide the entire battle. The cold white geometric barrier snapped shut in an instant, effortlessly swallowing the suddenly dulled azure torrent and hurling it back!",
         "jpn": "頂点に君臨する者の目には、その半拍の迷いだけで勝敗を決するに十分だった。冷たい純白の幾何学光幕が瞬時に収束し、鋭さを失った碧の奔流を造作もなく呑み込み、跳ね返してくる！",
         "kor": "정상의 주인 눈에는 그 반 박자의 지체만으로도 승부를 결정짓기에 충분했다. 차가운 순백의 기하학 장막이 순식간에 오므라들며, 순식간에 예리함을 잃은 푸른 격류를 대수롭지 않게 삼키고 되받아쳐 왔다!"
@@ -1222,7 +1255,7 @@
       "speaker": "narrator",
       "scene": "bottom_silence",
       "text": {
-        "zhs": "她的语速比平时快了不少，声音里透着一股刻意撑出来的急切——仿佛只要立刻投入第九次登塔的准备，就能把绝顶上听见的那句话远远锁在门外。",
+        "zhs": "她的语速比平时快了不少，声音里透着一股刻意撑出来的急切——仿佛只要立刻投入第九次登塔的准备，就能把穹顶之上听见的那句话远远锁在门外。",
         "eng": "She spoke noticeably faster than usual, a forced urgency threaded through her voice—as if plunging straight into preparations for a ninth climb could lock the words we heard at the summit far outside the door.",
         "jpn": "彼女の口調はいつもよりずっと早口で、無理に作り出した焦りが滲んでいた――まるで今すぐ九度目の登頂準備に没頭してしまえば、頂上で聞いたあの言葉を扉の外に遠く閉め出せるとでも思っているかのように。",
         "kor": "그녀의 말속도는 평소보다 훨씬 빨랐고, 목소리에는 애써 지어낸 다급함이 배어 있었다――마치 곧바로 아홉 번째 등반 준비에 매달리기만 하면, 정상에서 들었던 그 말을 문밖에 멀찍이 가두어 둘 수 있다는 듯이."
@@ -2273,7 +2306,7 @@
       "speaker": "commander",
       "scene": "ring_reveal",
       "text": {
-        "zhs": "只是海面忽然翻转，把我们一起拖进了尖塔。这只盒子就一直贴身陪着我们——经过第一章潮湿的壁龛、第二章的营火茶会、第三章的小屋与玻璃花廊，一直熬过了第八次绝顶。",
+        "zhs": "只是海面忽然翻转，把我们一起拖进了尖塔。这只盒子就一直贴身陪着我们——经过第一章潮湿的壁龛、第二章的营火茶会、第三章的小屋与玻璃花廊，一直熬过了第八次穹顶。",
         "eng": "Only, the sea flipped over without warning and pulled us both into the Spire. So this box stayed right against my chest beside us—through the damp alcove of Chapter One, the campfire tea party of Chapter Two, the cabin and glass terrace of Chapter Three, all the way through the eighth summit.",
         "jpn": "ただ、海面が急に裏返って、私たちを一緒に尖塔へ引きずり込んでしまった。だからこの小箱はずっと私の懐で私たちに付き添ってくれたんだ――第一章の湿った壁龕も、第二章の焚き火のお茶会も、第三章の小部屋とガラスの回廊も、そして八度目の頂上までずっと。",
         "kor": "다만 바다가 갑자기 뒤집히는 바람에 우리 둘 다 첨탑으로 끌려 들어오고 말았지. 그래서 이 상자는 줄곧 내 품속에서 우리와 함께했어――제1장의 축축한 벽감도, 제2장의 모닥불 다과회도, 제3장의 작은 방과 유리 회랑을 지나, 여덟 번째 정상까지 내내."
@@ -2363,7 +2396,7 @@
       "speaker": "commander",
       "scene": "ring_reveal",
       "text": {
-        "zhs": "更喜欢在绝顶上，明明浑身都在发抖，却还是为了保护我站在身前、直视建筑师大声喊出“不再害怕”的你。",
+        "zhs": "更喜欢在穹顶之上，明明浑身都在发抖，却还是为了保护我站在身前、直视建筑师大声喊出“不再害怕”的你。",
         "eng": "And even more, I love the you who stood in front of me to protect me at the summit—shaking from head to toe, yet still looking The Architect dead in the eye and shouting that you're \"not afraid anymore.\"",
         "jpn": "そして何より好きなのは、あの頂上で体中が震えていたのに、私を守るために前に立ち、建築士を真っ直ぐ見据えて「もう怖くありません」と叫んだ君だ。",
         "kor": "그리고 그보다 더 좋아하는 건, 정상 위에서 온몸이 부들부들 떨리면서도 나를 지키겠다고 내 앞에 서서, 건축가를 똑바로 마주 보고 “이제 무섭지 않아요”라고 힘껏 외치던 너야."
@@ -2655,19 +2688,6 @@
       "expression": "normal"
     },
     {
-      "id": "ch05_171",
-      "speaker": "narrator",
-      "scene": "oath_ceremony",
-      "text": {
-        "zhs": "一页由纤细金光编织而成的誓约之书在虚空中缓缓舒展，上面流转着皇家港区的徽记与尚未落笔的誓言栏位，仿佛只要签下名字，这份羁绊便再也不会被任何规则抹去。",
-        "eng": "A page of an Oath Certificate woven from delicate threads of gold slowly unfurled in midair, gleaming with the crest of the Royal Navy and the yet-unsigned lines for our vows—as though once our names were written there, no law anywhere could ever erase this bond.",
-        "jpn": "繊細な金色の光で織り上げられた一ページの誓約の書が虚空にゆっくりと広がり、ロイヤルの紋章とまだ記されていない誓いの欄が淡く輝いている――そこに名前を刻みさえすれば、この絆はもはやどんな法則にも消し去られないと言わんばかりに。",
-        "kor": "가는 금빛 실로 짜인 한 장의 서약서가 허공에 천천히 펼쳐졌다. 그 위에는 로열 모항의 문장과 아직 서명되지 않은 서약의 빈칸이 아른거리며, 이름만 새겨 넣으면 이 인연은 그 어떤 규칙으로도 결코 지워지지 않을 것만 같았다."
-      },
-      "expression": "normal",
-      "oath_stage": "certificate_preview"
-    },
-    {
       "id": "ch05_172",
       "speaker": "commander",
       "scene": "oath_ceremony",
@@ -2762,10 +2782,10 @@
       "expression": "normal",
       "choices": [
         {
-          "zhs": "缓缓为雅努斯戴上誓约之戒，并在誓约之书上签下彼此的名字。",
-          "eng": "Gently slip the Promise Ring onto Janus's finger, and sign both of our names upon the Oath Certificate.",
-          "jpn": "ジェーナスの指にゆっくりと誓いの指輪をはめ、誓約の書に二人の名前を記す。",
-          "kor": "천천히 제너스의 손가락에 서약의 반지를 끼워 주고, 서약서에 서로의 이름을 적는다."
+          "zhs": "缓缓托起雅努斯的左手，为她戴上誓约之戒。",
+          "eng": "Gently cradle Janus's left hand and slip the Promise Ring onto her finger.",
+          "jpn": "ジェーナスの左手をそっと支え、ゆっくりと誓いの指輪をはめる。",
+          "kor": "제너스의 왼손을 조심스레 받쳐 들고, 천천히 서약의 반지를 끼워 준다."
         },
         {
           "zhs": "轻轻吻过她的指尖，将誓约之戒稳稳推入她的无名指指根。",
@@ -2773,32 +2793,30 @@
           "jpn": "彼女の指先にそっと口づけし、誓いの指輪を薬指の根元へとしっかりと押し入れる。",
           "kor": "그녀의 손끝에 가볍게 입을 맞춘 뒤, 서약의 반지를 약지 끝까지 단단히 밀어 넣는다."
         }
-      ],
-      "oath_stage": "oath_prompt"
+      ]
     },
     {
       "id": "ch05_179",
       "speaker": "narrator",
       "scene": "oath_ceremony",
       "text": {
-        "zhs": "银白的戒圈沿着纤细温热的无名指缓缓滑落，最终严丝合缝地停在了指根。",
-        "eng": "The silver-white band glided gently down her slender, warm ring finger, coming to rest at its base in a seamless fit.",
-        "jpn": "白銀の輪が細く温かい薬指を滑らかに伝い落ち、やがてその根元にぴたりと収まった。",
-        "kor": "은백색 반지가 가늘고 따뜻한 약지를 따라 부드럽게 미끄러져 내려, 마침내 손가락 뿌리에 빈틈없이 자리를 잡았다."
+        "zhs": "她纤细温热的左手静静悬在晨光里。指尖微颤，等待着那枚银白的誓约之戒缓缓滑入无名指指根。",
+        "eng": "Her slender, warm left hand hovered gently in the dawn light, fingertips trembling softly as she waited for the silver-white Promise Ring to glide onto the base of her ring finger.",
+        "jpn": "彼女の細く温かい左手が朝の光の中にそっと差し出されている。かすかに震える指先が、白銀の誓いの指輪が薬指の根元へと滑らかに収まる瞬間を待っていた。",
+        "kor": "그녀의 가늘고 따뜻한 왼손이 아침 햇살 속에 고요히 놓여 있었다. 미세하게 떨리는 손끝이 은백색 서약의 반지가 약지 뿌리까지 부드럽게 미끄러져 들어오기를 기다리고 있었다."
       },
-      "effect": "flash",
       "expression": "normal",
-      "oath_stage": "ring_wear_climax"
+      "oath_stage": "ring_wear_interactive"
     },
     {
       "id": "ch05_180",
       "speaker": "narrator",
       "scene": "oath_ceremony",
       "text": {
-        "zhs": "戒圈落定的刹那，清脆宏亮的钟声轰然响彻整片曙色天际！璀璨的金色光尘与洁白花瓣如海潮般从交握的指尖向四周绚烂绽放，虚空中展开的誓约之书随即落满耀眼金辉，将两个人的名字永久铭刻在一起！",
-        "eng": "The instant the ring settled into place, clear, resounding bells rang out across the entire dawn-lit sky! Dazzling golden dust and pure-white petals burst outward like a tide from our clasped fingertips, and the Oath Certificate floating in midair filled with radiant gold, permanently engraving both our names side by side!",
-        "jpn": "指輪が収まったその刹那、澄み渡る朗らかな鐘の音が朝焼けの空全体に高らかに鳴り響いた！眩い金色の光塵と純白の花びらが繋ぎ合った指先から潮のように絢爛と咲き広がり、宙に開かれた誓約の書に目映い金色の光が満ちて、二人の名前が永遠に刻み込まれた！",
-        "kor": "반지가 자리를 잡은 그 찰나, 맑고 우렁찬 종소리가 새벽빛 하늘 전체에 울려 퍼졌다! 눈부신 금빛 광채와 순백의 꽃잎이 맞잡은 손끝에서 파도처럼 찬란하게 피어올랐고, 허공에 펼쳐진 서약서 위로 눈부신 황금빛이 가득 차오르며 두 사람의 이름을 영원히 나란히 새겨 넣었다!"
+        "zhs": "戒圈严丝合缝落定指根的刹那，清脆宏亮的钟声轰然响彻整片曙色天际！璀璨的金色光尘与洁白花瓣如海潮般从交握的指尖向四周绚烂绽放，将这份再也不会被任何规则抹去的誓约永久铭刻在晨光之中！",
+        "eng": "The instant the ring settled seamlessly at the base of her finger, clear, resounding bells rang out across the entire dawn-lit sky! Dazzling golden dust and pure-white petals burst outward like a tide from our clasped fingertips, engraving this vow—never to be erased by any law—forever into the morning light!",
+        "jpn": "指輪が指の根元にぴたりと収まったその刹那、澄み渡る朗らかな鐘の音が朝焼けの空全体に高らかに鳴り響いた！眩い金色の光塵と純白の花びらが繋ぎ合った指先から潮のように絢爛と咲き広がり、もはやどんな法則にも消し去られないこの誓いを朝の光の中へ永遠に刻み込んだ！",
+        "kor": "반지가 손가락 뿌리에 빈틈없이 자리를 잡은 그 찰나, 맑고 우렁찬 종소리가 새벽빛 하늘 전체에 울려 퍼졌다! 눈부신 금빛 광채와 순백의 꽃잎이 맞잡은 손끝에서 파도처럼 찬란하게 피어올라, 그 어떤 규칙으로도 결코 지워지지 않을 이 서약을 아침 햇살 속에 영원히 새겨 넣었다!"
       },
       "effect": "flash",
       "expression": "normal"
@@ -2842,7 +2860,6 @@
       "voice_style": "oath_joy",
       "caption": "涙を拭いて満面の笑顔になった若い女性の澄んだ声。喜びに満ちて元気よく、でも可愛らしく。",
       "voice_reference": "default",
-      "oath_stage": "oath_signed",
       "voice_seconds": 18.015
     },
     {
@@ -2937,8 +2954,7 @@
         "jpn": "舞い落ちていた白い羽根と金色の花びらは、やがて細やかで優しい光の粒へと変わり、微風に乗って少しずつ夜の闇へと溶けていった。朝焼けの幻影がゆるやかに薄れ、壁龕の温かく揺れる焚き火が再び視界に戻ってくる。",
         "kor": "온 하늘을 수놓던 하얀 깃털과 금빛 꽃잎이 서서히 자잘하고 부드러운 빛의 알갱이로 변해, 산들바람을 타고 조금씩 밤빛 속으로 녹아들었다. 아침노을의 환상이 천천히 옅어지고, 따뜻하게 일렁이는 벽감의 모닥불이 다시 시야로 돌아왔다."
       },
-      "expression": "normal",
-      "oath_stage": "oath_end"
+      "expression": "normal"
     },
     {
       "id": "ch05_191",
@@ -3060,50 +3076,28 @@
       "voice_seconds": 3.211
     },
     {
-      "id": "ch05_200",
+      "id": "ch05_199_cg",
       "speaker": "narrator",
       "scene": "oath_ceremony",
       "text": {
-        "zhs": "刚一说完，她便害羞得再也抬不起头，轻轻把滚烫的脸颊埋进我的肩窝，双臂环住我的肩膀，从喉咙里溢出一声极轻、极安心的软哼。",
-        "eng": "The instant she finished, she was too shy to lift her head again; burying her burning cheeks gently in the hollow of my shoulder, she wrapped both arms around me and let out a tiny, deeply contented sigh.",
-        "jpn": "言い終えた途端、彼女は恥ずかしさのあまり顔を上げられなくなり、熱を帯びた頬をそっと私の肩口に埋め、両腕を背中に回して、喉の奥からとても小さく安心しきったような吐息を漏らした。",
-        "kor": "말을 마치자마자 그녀는 부끄러워 도저히 고개를 들지 못한 채, 화끈거리는 뺨을 내 어깨에 살며시 묻고 두 팔로 내 어깨를 감싸 안으며 목구멍에서 아주 작고 안심한 듯한 나지막한 숨소리를 흘렸다."
+        "zhs": "",
+        "eng": "",
+        "jpn": "",
+        "kor": ""
       },
-      "expression": "normal"
-    },
-    {
-      "id": "ch05_201",
-      "speaker": "narrator",
-      "scene": "oath_ceremony",
-      "text": {
-        "zhs": "我抬手轻轻环住她，掌心温柔地抚过她的发丝，感受着怀里不再发抖、沉稳而滚烫的心跳。",
-        "eng": "I lifted my arms and held her gently, my palm stroking smoothly over her hair as I felt the steady, warm heartbeat inside my embrace—no longer trembling at all.",
-        "jpn": "私は腕を回してそっと彼女を抱きしめ、手のひらでその髪を優しく撫でながら、胸の中で感じられる、もう二度と震えない穏やかで熱い鼓動に耳を澄ませた。",
-        "kor": "나는 팔을 들어 그녀를 부드럽게 안아 주며 손바닥으로 머릿결을 다정하게 쓸어내렸고, 품 안에서 느껴지는 더는 떨리지 않는 차분하고 뜨거운 심장 박동을 고스란히 느꼈다."
-      },
-      "expression": "normal"
-    },
-    {
-      "id": "ch05_202",
-      "speaker": "narrator",
-      "scene": "oath_ceremony",
-      "text": {
-        "zhs": "没有海，没有阳光，没有礼堂。可这一刻，这座小小而温暖的塔底壁龛，比世上任何地方都要接近幸福本身。",
-        "eng": "No ocean, no sunlight, no grand cathedral. Yet at this moment, this tiny, warm alcove at the bottom of the Spire stood closer to happiness itself than anywhere else in the world.",
-        "jpn": "海もなく、陽の光もなく、礼拝堂もない。けれどこの瞬間、塔の底のこの小さく温かい壁龕は、世界のどこよりも幸せそのものに近づいていた。",
-        "kor": "바다도, 햇살도, 예배당도 없었다. 하지만 이 순간, 탑 바닥의 이 작고 따뜻한 벽감은 세상 그 어디보다도 행복 그 자체에 가장 가까이 맞닿아 있었다."
-      },
-      "expression": "normal"
+      "portrait": false,
+      "cg_video": "res://JanusSpire2/videos/story/chapter05/oath_cg.ogv",
+      "cg_duration": 20.0
     },
     {
       "id": "ch05_203",
       "speaker": "narrator",
       "scene": "dawn_departure",
       "text": {
-        "zhs": "许久之后，火堆渐熄成一捧温热的红炭。雅努斯轻轻退开半步，抬手理了理微乱的裙角与耳侧那枚歪耳朵小黑猫发夹，神情前所未有地清澈而安定。",
-        "eng": "Long afterward, the fire slowly settled into a bed of warm red embers. Janus stepped back half a pace, smoothed the creases from her skirt and adjusted the crooked-eared black cat hairpin beside her ear, her expression clearer and steadier than it had ever been.",
-        "jpn": "やがて焚き火は穏やかな赤い熾火へと落ち着いた。ジェーナスはそっと半歩離れ、少し乱れたスカートの裾と耳元の垂れ耳黒猫のヘアピンを整えた。その表情はかつてないほど澄み切り、揺るぎないものになっていた。",
-        "kor": "한참이 지난 뒤, 모닥불은 서서히 따뜻한 붉은 숯불로 가라앉았다. 제너스는 살며시 반 걸음 물러나 조금 흐트러진 치맛자락과 귀 옆의 삐뚤어진 검은 고양이 머리핀을 매만졌고, 그 표정은 그 어느 때보다 맑고 평온했다."
+        "zhs": "誓约的余韵渐渐沉淀下来。回到尖塔里那间安静而温暖的小木屋时，台灯的柔光正静静照着靠窗的木桌。雅努斯抬手理了理微乱的裙角与耳侧那枚歪耳朵小黑猫发夹，神情前所未有地清澈而安定。",
+        "eng": "The afterglow of the vow slowly settled. Returning to that quiet, warm wooden cabin inside the Spire, the soft glow of the lamp rested gently across the desk by the window. Janus smoothed her skirt and adjusted the crooked-eared black cat hairpin by her ear, her expression clearer and steadier than it had ever been.",
+        "jpn": "誓いの余韻が静かに落ち着いていく。尖塔の中の穏やかで温かいあの小さな木造の部屋へ戻ると、卓上ランプの柔らかな光が窓辺の机を静かに照らしていた。ジェーナスは少し乱れたスカートの裾と耳元の垂れ耳黒猫のヘアピンを整え、かつてないほど澄み切って揺るぎない表情を浮かべていた。",
+        "kor": "서약의 여운이 서서히 가라앉았다. 첨탑 속 그 고요하고 따뜻한 작은 나무 방으로 돌아오자, 스탠드의 부드러운 불빛이 창가 책상 위를 잔잔히 비추고 있었다. 제너스는 흐트러진 치맛자락과 귀 옆의 삐뚤어진 검은 고양이 머리핀을 매만졌고, 그 표정은 그 어느 때보다 맑고 평온했다."
       },
       "expression": "normal",
       "props": []
@@ -3113,12 +3107,21 @@
       "speaker": "narrator",
       "scene": "dawn_departure",
       "text": {
-        "zhs": "她弯腰拾起刚才滑落在石砖上的《归航日记》，轻轻拍净封面的灰尘。",
-        "eng": "She bent down to pick up the Homeward Diary from the stone tiles where it had slipped earlier, and gently dusted off its cover.",
-        "jpn": "彼女は身を屈めて先ほど石畳に滑り落ちた『帰航日誌』を拾い上げ、表紙の埃を優しく払い落とした。",
-        "kor": "그녀는 허리를 숙여 아까 돌바닥으로 미끄러져 떨어졌던 《귀항 일기》를 집어 들고, 표지에 묻은 먼지를 살며시 털어 내었다."
+        "zhs": "她轻轻走到书桌旁，将《归航日记》稳稳摊开在温暖的木质桌面上。",
+        "eng": "She walked softly over to the desk and laid the Homeward Diary open upon the warm wooden tabletop.",
+        "jpn": "彼女はそっと机のそばへ歩み寄り、温かい木の机の上に『帰航日誌』を丁寧に開いた。",
+        "kor": "그녀는 살며시 책상 곁으로 다가가 따뜻한 나무 책상 위에 《귀항 일기》를 반듯하게 펼쳐 놓았다."
       },
-      "expression": "normal"
+      "expression": "normal",
+      "props": [
+        "Diary"
+      ],
+      "prop_rect": [
+        1435,
+        595,
+        175,
+        175
+      ]
     },
     {
       "id": "ch05_205",
@@ -3131,15 +3134,20 @@
         "kor": "아까…… 제너스는 사실 오늘 있었던 일도 너무 부끄러우니까, 역시 고양이 책갈피 앞쪽에 숨겨 둘까 잠깐 생각했었어요."
       },
       "props": [
-        "Diary",
-        "BookAndPen"
+        "Diary"
       ],
       "expression": "smile",
       "voice": "ch05_205.ogg",
       "voice_style": "gentle",
       "caption": "柔らかい若い女性の声。指揮官に丁寧に話す。控えめで温かい、自然な会話。",
       "voice_reference": "default",
-      "voice_seconds": 13.154
+      "voice_seconds": 13.154,
+      "prop_rect": [
+        1435,
+        595,
+        175,
+        175
+      ]
     },
     {
       "id": "ch05_206",
@@ -3159,43 +3167,14 @@
       "voice_seconds": 15.724
     },
     {
-      "id": "ch05_207",
-      "speaker": "commander",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "那这一次，我可要凑近一点看着你写了。",
-        "eng": "Then this time, I'm going to lean in close and watch you write it.",
-        "jpn": "じゃあ今回は、すぐ近くで君が書くのを覗かせてもらおうかな。",
-        "kor": "그럼 이번엔 내가 바로 곁에서 네가 쓰는 걸 지켜봐야겠는걸."
-      },
-      "expression": "normal"
-    },
-    {
-      "id": "ch05_208",
-      "speaker": "janus",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "嗯！可以的哦——不过只许看今天这一页，再往前翻的话，雅努斯还是会不好意思的啦。",
-        "jpn": "はいっ！いいですよ――でも、今日のページだけですからね。それより前をめくられたら、やっぱりまだ恥ずかしいので。",
-        "eng": "Mhm! You can—but only today's page, okay? If you flip any farther back, Janus is still going to get embarrassed.",
-        "kor": "응! 그래도 돼요――하지만 오늘 페이지까지만이에요. 그보다 앞장을 넘기시면, 제너스 아직은 부끄럽단 말이에요."
-      },
-      "expression": "shy",
-      "voice": "ch05_208.ogg",
-      "voice_style": "gentle",
-      "caption": "柔らかい若い女性の声。指揮官に丁寧に話す。控えめで温かい、自然な会話。",
-      "voice_reference": "default",
-      "voice_seconds": 11.651
-    },
-    {
       "id": "ch05_209",
       "speaker": "narrator",
       "scene": "dawn_departure",
       "text": {
-        "zhs": "她在温暖的余烬旁跪坐下来，认真拧开笔帽。火光映在左手无名指的誓约之戒上，也映在笔尖划过纸页时干脆利落的字迹里——没有犹豫，没有涂改，更没有半点颤抖。",
-        "eng": "She knelt down beside the warm embers and carefully uncapped her pen. The firelight glinted off the Promise Ring on her left ring finger, and shone across the crisp, decisive strokes gliding across the page—no hesitation, no scratching out, and not the slightest tremor.",
-        "jpn": "彼女は温かい熾火のそばに膝をつき、丁寧にペンのキャップを外した。火明かりが左手の薬指の誓いの指輪に映え、ページの上を迷いなく走る清潔で淀みのない文字にも反射する――ためらいも、書き直しも、微かな震えすらもなかった。",
-        "kor": "그녀는 따뜻한 잔불 곁에 무릎을 꿇고 앉아 정성스레 펜 뚜껑을 열었다. 불빛이 왼손 약지의 서약의 반지 위에 어렸고, 종이 위를 망설임도, 지운 흔적도, 작은 떨림조차 없이 깔끔하게 가로지르는 글씨 위에도 나란히 빛났다."
+        "zhs": "她在柔和的台灯光下安静坐下来，认真拧开笔帽。暖光映在左手无名指的誓约之戒上，也映在笔尖划过纸页时干脆利落的字迹里——没有犹豫，没有涂改，更没有半点颤抖。",
+        "eng": "She sat quietly beneath the soft glow of the desk lamp and carefully uncapped her pen. Warm light glinted off the Promise Ring on her left ring finger, and shone across the crisp, decisive strokes gliding across the page—no hesitation, no scratching out, and not the slightest tremor.",
+        "jpn": "彼女は柔らかなランプの光のもとで静かに腰を下ろし、丁寧にペンのキャップを外した。温かい光が左手の薬指の誓いの指輪に映え、ページの上を迷いなく走る清潔で淀みのない文字にも反射する――ためらいも、書き直しも、微かな震えすらもなかった。",
+        "kor": "그녀는 부드러운 스탠드 불빛 아래 조용히 앉아 정성스레 펜 뚜껑을 열었다. 따뜻한 빛이 왼손 약지의 서약의 반지 위에 어렸고, 종이 위를 망설임도, 지운 흔적도, 작은 떨림조차 없이 깔끔하게 가로지르는 글씨 위에도 나란히 빛났다."
       },
       "expression": "normal"
     },
@@ -3259,249 +3238,6 @@
       "expression": "normal"
     },
     {
-      "id": "ch05_214",
-      "speaker": "janus",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "指挥官，您看……日记本的光，变得好温柔、好稳重……",
-        "jpn": "指揮官、見てください……日記帳の光、すごく優しくて、穏やかになりました……。",
-        "eng": "Commander, look... The light from the diary has turned so gentle and steady...",
-        "kor": "지휘관님, 보세요…… 일기장의 빛이, 정말 따뜻하고 차분해졌어요……"
-      },
-      "expression": "surprised",
-      "voice": "ch05_214.ogg",
-      "voice_style": "gentle",
-      "caption": "柔らかい若い女性の声。指揮官に丁寧に話す。控えめで温かい、自然な会話。",
-      "voice_reference": "default",
-      "voice_seconds": 9.774
-    },
-    {
-      "id": "ch05_215",
-      "speaker": "commander",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "因为心里最后那道结已经解开了。现在的我们，没有任何一点迟疑了。",
-        "eng": "Because the last knot inside our hearts is finally untied. Right now, there isn't a shred of hesitation left between us.",
-        "jpn": "胸の奥の最後の結び目が、もうすっかり解けたからだよ。今の私たちには、ほんのわずかな迷いすら残っていないんだ。",
-        "kor": "마음속 마지막 매듭이 완전히 풀렸으니까. 지금의 우리에게는 아주 작은 망설임조차 남아 있지 않아."
-      },
-      "expression": "normal"
-    },
-    {
-      "id": "ch05_216",
-      "speaker": "narrator",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "而在遥不可及的千丈绝顶之上，纯白殿堂中终年恒定运转的金色蓝图，毫无征兆地极轻震颤了一瞬。",
-        "eng": "And far above at the unreachable summit a thousand fathoms high, the golden blueprints turning in eternal constancy inside the pure-white hall gave a faint, unheralded shudder.",
-        "jpn": "一方、遥か彼方の千丈の頂上では、純白の殿堂で年中変わらず回り続けていた黄金の設計図が、何の前触れもなくごく微かに震えた。",
-        "kor": "한편, 아득히 먼 천 길 높이의 정상에서는 순백의 전당 안에서 늘 한결같이 돌아가던 황금빛 청사진이 아무런 예고도 없이 극도로 미세하게 떨렸다."
-      },
-      "expression": "normal",
-      "portrait": false,
-      "props": []
-    },
-    {
-      "id": "ch05_217",
-      "speaker": "narrator",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "建筑师停下悬在空中的指尖，低头望向自己胸口最内侧——那道停滞了整整七次未曾变化的淡蓝细痕，竟在无人触碰的虚空里悄然向核心延伸了一丝，透出一缕前所未有的、灼目而澄澈的朝霞辉光。",
-        "eng": "The Architect halted his fingertips suspended in midair and looked down at the innermost center of his chest—that faint blue hairline scar, stagnant across seven climbs without the slightest change, had silently extended a thread closer to his core through untouched space, shining through with an unprecedentedly vivid, crystal-clear dawn radiance.",
-        "jpn": "建築士は宙に止めていた指先を下ろし、自らの胸の最も内側を見下ろした――七度もの間まったく変化のなかったあの淡い青い亀裂が、誰にも触れられないままの虚空の中で密かに核心へと一筋伸び、かつてないほど眩しく澄み切った朝焼けの輝光を放っていた。",
-        "kor": "건축가는 허공에 멈추어 있던 손끝을 거두고 자신의 가슴 가장 안쪽을 내려다보았다――일곱 번 동안 미동도 없이 멈춰 있던 그 옅은 푸른 실금이, 누구의 손길도 닿지 않은 허공 속에서 은밀히 핵심을 향해 한 가닥 더 뻗어 나가며, 전례 없이 눈부시고 맑은 아침노을의 광휘를 내비치고 있었다."
-      },
-      "expression": "normal",
-      "portrait": false,
-      "opponent": "architect:idle"
-    },
-    {
-      "id": "ch05_218",
-      "speaker": "architect",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "……哦？那股反向的拖拽力彻底消失了。甚至人还在塔底，共鸣就已经直抵绝顶了吗。",
-        "eng": "...Oh? That opposing drag has vanished completely. Even while they are still at the bottom of the Spire, their resonance already reaches the summit?",
-        "jpn": "……ほう？あの逆向きの引き戻す力が完全に消えたか。まだ塔の底にいるというのに、共鳴がすでにこの頂上まで届いたというわけだな。",
-        "kor": "……오호? 그 반대 방향의 인력이 완전히 사라졌군. 아직 탑의 바닥에 있으면서, 공명이 벌써 이 정상까지 닿은 건가."
-      },
-      "expression": "normal",
-      "portrait": false
-    },
-    {
-      "id": "ch05_219",
-      "speaker": "architect",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "看来我的提醒没有白费。——很好。那么，我便在此静候你们下一次推开巨门吧，真正完整的、不再迷茫的挑战者们。",
-        "eng": "It seems my reminder was not wasted after all. —Very well. Then I shall await the next time you push open the towering doors right here, truly whole and no longer wavering challengers.",
-        "jpn": "私の忠告も無駄ではなかったようだ。――結構。では、次に巨大な扉を押し開ける時をここで静かに待つとしよう、真に完全で、もはや迷いなき挑戦者たちよ。",
-        "kor": "내 충고가 헛되지는 않았던 모양이군. ――좋다. 그렇다면 내가 이곳에서 다음번에 너희가 거대한 문을 밀고 들어오기를 조용히 기다리마. 진정으로 온전하고 더는 망설이지 않는 도전자들이여."
-      },
-      "expression": "normal",
-      "portrait": false
-    },
-    {
-      "id": "ch05_220",
-      "speaker": "narrator",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "千丈之下，潮湿的壁龛里，最后一点余烬悄然熄灭。",
-        "eng": "A thousand fathoms below, inside the damp alcove, the last spark of ember quietly went out.",
-        "jpn": "千丈の下、湿った壁龕の中では、最後の一点の熾火が静かに消えた。",
-        "kor": "천 길 아래, 축축한 벽감 속에서는 마지막 남은 불씨 하나가 조용히 꺼져 갔다."
-      },
-      "expression": "normal",
-      "opponent": "none"
-    },
-    {
-      "id": "ch05_221",
-      "speaker": "narrator",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "我站起身拍了拍衣摆的尘土，将熄灭的小提灯重新挂回腰间。深蓝怀表链上的小铜铃轻轻晃动，发出一声清脆而明快的“叮铃”。",
-        "eng": "I stood up, brushed the dust from the hem of my coat, and hooked the darkened lantern back onto my waist. The tiny brass bell on the deep-blue pocket-watch chain swayed lightly, chiming with a crisp, bright ring.",
-        "jpn": "私は立ち上がって服の裾の埃を払い、火の消えた小さなランタンを再び腰に下げた。深い紺色の懐中時計のチェーンについた小さな真鍮の鈴が軽く揺れ、澄んだ明るい音を立てて「ちりん」と鳴った。",
-        "kor": "나는 자리에서 일어나 옷자락의 먼지를 털고, 불이 꺼진 작은 랜턴을 다시 허리에 걸었다. 짙은 남색 회중시계 줄에 달린 작은 놋쇠 방울이 가볍게 흔들리며 맑고 경쾌하게 ‘딸랑’ 울렸다."
-      },
-      "expression": "normal"
-    },
-    {
-      "id": "ch05_222",
-      "speaker": "narrator",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "雅努斯珍重地合上《归航日记》收入怀中，站起身走到我身旁。这一次，她没有再等我先开口，而是自然而然地伸出戴着誓约之戒的左手，稳稳扣进我的指缝间。",
-        "eng": "Janus closed the Homeward Diary with tender care, tucked it against her chest, and rose to stand beside me. This time, without waiting for me to speak first, she naturally extended her left hand bearing the Promise Ring and laced her fingers steadily through mine.",
-        "jpn": "ジェーナスは『帰航日誌』を大切に閉じて胸元に収め、立ち上がって私の隣に並んだ。今度は私が先に声をかけるのを待つまでもなく、誓いの指輪が嵌められた左手をごく自然に差し出し、私の指の隙間にしっかりと絡めてきた。",
-        "kor": "제너스는 《귀항 일기》를 소중히 덮어 품에 챙긴 뒤 자리에서 일어나 내 곁으로 걸어왔다. 이번에는 내가 먼저 말을 꺼내기를 기다리지 않고, 서약의 반지를 낀 왼손을 자연스럽게 내밀어 내 손가락 사이로 단단히 깍지를 끼어 왔다."
-      },
-      "expression": "normal"
-    },
-    {
-      "id": "ch05_223",
-      "speaker": "commander",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "再确认一遍。这一次往上走，心里还有害怕的地方吗？",
-        "eng": "Let me check one more time. Walking upward from here, is there anything left in your heart that scares you?",
-        "jpn": "念のためもう一度だけ確認しよう。これから上へ登っていくのに、心の中にまだ怖いところはあるかい？",
-        "kor": "다시 한번만 확인할게. 이번에 위로 올라가는 길에, 마음속에 아직 무서운 곳이 남아 있어?"
-      },
-      "expression": "normal"
-    },
-    {
-      "id": "ch05_224",
-      "speaker": "janus",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "一点也没有啦！以前每当害怕的时候，我都要小声给自己打气……不过现在，有指挥官在身边，雅努斯的勇气已经多到不需要额外补充了呢，嘿嘿。",
-        "jpn": "もう全然ありません！前は怖くなるたび自分に言い聞かせていましたけど……今は指揮官が隣にいてくれますから、ジェーナスの勇気はもう十分すぎるくらい満たされているんです、えへへ。",
-        "eng": "Not a single bit! Whenever I got scared before, I always had to whisper pep talks to myself... But now, with you right beside me, Janus's courage is already overflowing without needing any extra refill, hehe.",
-        "kor": "조금도 없어요! 예전에는 무서워질 때마다 속으로 혼자 기운을 북돋워야 했는데…… 지금은 지휘관님이 곁에 계시니까, 제너스의 용기는 따로 채울 필요도 없이 이미 넘쳐날 만큼 가득한걸요, 헤헤."
-      },
-      "expression": "smile",
-      "voice": "ch05_224.ogg",
-      "voice_style": "oath_joy",
-      "caption": "涙を拭いて満面の笑顔になった若い女性の澄んだ声。喜びに満ちて元気よく、でも可愛らしく。",
-      "voice_reference": "default",
-      "voice_seconds": 18.585
-    },
-    {
-      "id": "ch05_225",
-      "speaker": "janus",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "而且……这次回去以后，雅努斯想先和大家一起好好喝一顿皇家下午茶，把在尖塔小屋里选的茶叶分给贾维斯尝尝，然后第二天一早，和指挥官两个人去防波堤看真正的日出。",
-        "jpn": "それに……今度こそ母港へ帰ったら、まずはみんなでアフタヌーンティーをして、塔のお部屋で選んだ紅茶をジャーヴィスちゃんにも分けてあげて……次の朝は、指揮官と二人で防波堤へ本当の朝日を見に行きたいです。",
-        "eng": "And besides... once we make it back this time, first Janus wants to enjoy a proper Royal Navy afternoon tea with everyone and share the tea leaves we picked at the Spire cabin with Jervis, and then the very next morning, go out to the breakwater with just the two of us to watch the real sunrise.",
-        "kor": "게다가…… 이번에 돌아가고 나면, 제너스는 먼저 모두와 함께 제대로 된 로열 애프터눈 티를 즐기면서 탑의 작은 방에서 고른 찻잎을 저비스한테도 나누어 주고, 그 다음 날 아침 일찍에는 지휘관님과 단둘이 방파제에 나가서 진짜 일출을 보고 싶어요."
-      },
-      "expression": "smile",
-      "voice": "ch05_225.ogg",
-      "voice_style": "gentle",
-      "caption": "柔らかい若い女性の声。指揮官に丁寧に話す。控えめで温かい、自然な会話。",
-      "voice_reference": "default",
-      "voice_seconds": 20.454
-    },
-    {
-      "id": "ch05_226",
-      "speaker": "commander",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "听起来是最棒的行程表。那我们可得早点把挡路的家伙解决掉，别让那场日出等太久。",
-        "eng": "Sounds like the finest itinerary imaginable. Then we'd better hurry up and take care of the fellow blocking our road, so we don't keep that sunrise waiting too long.",
-        "jpn": "最高の予定表に聞こえるよ。それなら道を塞いでいるあいつをさっさと片付けて、その日の出をあまり長く待たせないようにしないとな。",
-        "kor": "세상에서 제일 근사한 일정표네. 그럼 그 일출을 너무 오래 기다리게 하지 않도록, 길목을 막고 선 녀석을 어서 정리해 버리자고."
-      },
-      "expression": "normal"
-    },
-    {
-      "id": "ch05_227",
-      "speaker": "janus",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "嗯！不论是接下来的每一场战斗，还是未来终将迎来的真正决战——雅努斯都一定会全力以赴，和指挥官一起赢下它！",
-        "jpn": "はいっ！これからの戦いも、いつか訪れる本当の決戦も――ジェーナス、全力で指揮官と一緒に勝ち取ってみせます！",
-        "eng": "Yes! Whether it's every battle ahead of us, or the true final showdown waiting in the future—Janus will give it her absolute all, and win it together with you, Commander!",
-        "kor": "네! 앞으로 마주할 모든 전투든, 언젠가 찾아올 진정한 결전이든――제너스는 반드시 전력을 다해서, 지휘관님과 함께 이겨 낼게요!"
-      },
-      "expression": "smile",
-      "voice": "ch05_227.ogg",
-      "voice_style": "oath_joy",
-      "caption": "涙を拭いて満面の笑顔になった若い女性の澄んだ声。喜びに満ちて元気よく、でも可愛らしく。",
-      "voice_reference": "default",
-      "voice_seconds": 11.863
-    },
-    {
-      "id": "ch05_228",
-      "speaker": "narrator",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "我们一同转过身，望向那段已经走过八次、此刻却仿佛焕然一新的向上石阶。",
-        "eng": "Together we turned around, gazing at that upward flight of stone stairs we had climbed eight times before—yet which now looked completely made anew.",
-        "jpn": "私たちは揃って振り返り、これまで八度も歩んできた、それでいて今はまるで新しく生まれ変わったかのように見える上り階段を見上げた。",
-        "kor": "우리는 함께 몸을 돌려, 이미 여덟 번이나 걸어 왔지만 지금만큼은 마치 완전히 새로워진 듯 보이는 위쪽 돌계단을 바라보았다."
-      },
-      "expression": "normal"
-    },
-    {
-      "id": "ch05_229",
-      "speaker": "narrator",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "石阶高处的拱顶裂隙间，不知何时透下一缕极其清澈的淡金色微光，笔直照亮了脚下的第一级台阶。",
-        "eng": "Through a crack high in the vaulted ceiling above the stairs, an extraordinarily clear beam of pale golden light had begun shining down, illuminating the very first step straight beneath our feet.",
-        "jpn": "石段の高いアーチの裂け目から、いつしか驚くほど澄んだ淡い金色の光が差し込み、足元の一段目を真っ直ぐに照らし出していた。",
-        "kor": "돌계단 높은 곳 천장의 갈라진 틈 사이로, 어느새 티 없이 맑은 옅은 금빛 줄기가 비쳐 내려 발밑의 첫 번째 계단을 곧게 밝히고 있었다."
-      },
-      "expression": "normal"
-    },
-    {
-      "id": "ch05_230",
-      "speaker": "narrator",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "这一次，再也没有迷茫，也没有退缩。",
-        "eng": "This time, there was no more hesitation, and no more shrinking back.",
-        "jpn": "今度は、もう迷いも、退くこともない。",
-        "kor": "이번에는, 더 이상 망설임도, 뒷걸음질도 없었다."
-      },
-      "expression": "normal"
-    },
-    {
-      "id": "ch05_231",
-      "speaker": "narrator",
-      "scene": "dawn_departure",
-      "text": {
-        "zhs": "两只戴着同一份约定的手紧紧相扣。脚步声并排响起，沉稳、轻快，朝着尚未抵达的终点、朝着真正属于我们的碧海晴空，迈出了崭新的一步。",
-        "eng": "Two hands bearing the very same promise stayed tightly intertwined. Our footsteps sounded side by side—steady, light, and unhurried—taking a brand-new step forward toward the finish line not yet reached, and toward the blue seas and clear skies that truly belong to us.",
-        "jpn": "同じ約束を纏った二つの手が固く絡み合う。二つの足音が並んで響き、落ち着いて、軽やかに、まだ見ぬ終着点へと――そして本当に私たちのものとなる碧い海と晴れた空へと、新たな一歩を踏み出した。",
-        "kor": "똑같은 약속을 낀 두 손이 단단히 맞잡혔다. 발걸음 소리가 나란히 울리며, 차분하고 경쾌하게, 아직 닿지 않은 종착점을 향해――진정으로 우리만의 것인 푸른 바다와 맑은 하늘을 향해, 새로운 한 걸음을 내디뎠다."
-      },
-      "expression": "normal"
-    },
-    {
       "id": "ch05_232",
       "speaker": "narrator",
       "scene": "dawn_departure",
@@ -3513,7 +3249,8 @@
       },
       "end_chapter": true,
       "expression": "normal",
-      "portrait": false
+      "portrait": false,
+      "props": []
     }
   ]
 }

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gix1nr2tjer1"
-path="res://.godot/imported/oath_button.png-014420b90c429c219ed459b19e411b36.ctex"
+uid="uid://dwbht53toqi8t"
+path="res://.godot/imported/oath_hand.png-77b1ac475b4baa91d02351adebc15349.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://JanusSpire2/images/story/chapter05/oath_button.png"
-dest_files=["res://.godot/imported/oath_button.png-014420b90c429c219ed459b19e411b36.ctex"]
+source_file="res://JanusSpire2/images/story/chapter05/oath_hand.png"
+dest_files=["res://.godot/imported/oath_hand.png-77b1ac475b4baa91d02351adebc15349.ctex"]
 
 [params]
 

@@ -177,6 +177,9 @@ public static class MainFile
 
 		JanusWorkshopVoteUi.Register(patcher);
 		patcher.RegisterPatch<Story.JanusStorySlotPatch>();
+		patcher.RegisterPatch<Story.JanusStoryMainMenuDotPatch>();
+		patcher.RegisterPatch<Story.JanusStoryEpochRevealedPatch>();
+		patcher.RegisterPatch<Story.JanusStoryChapterNavigationPatch>();
 		patcher.RegisterPatch<Story.JanusStoryInspectPatch>();
 
 		if (!patcher.PatchAll())

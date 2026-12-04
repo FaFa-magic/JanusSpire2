@@ -143,9 +143,14 @@
         680,
         760
       ],
-      "name_y": 128,
       "label_color": "#ff4a4a",
-      "hover": true
+      "hover": true,
+      "name_rect": [
+        1345,
+        255,
+        290,
+        42
+      ]
     }
   },
   "lines": [

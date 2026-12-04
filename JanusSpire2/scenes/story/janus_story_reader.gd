@@ -14,13 +14,18 @@ const LANGUAGE_NAMES = ["简体中文", "English", "日本語", "한국어"]
 const BODY_FONT = "res://fonts/jpn/NotoSansCJKjp-Medium.otf"
 const SPEAKER_FONT = "res://fonts/jpn/NotoSansCJKjp-Bold.otf"
 const COPY = {
- "zhs": {"hide":"隐藏", "auto":"自动", "history":"历史", "mute":"静音", "exit":"退出", "skip":"快进", "next":"点击继续 / Space", "narrator":"", "janus":"雅努斯", "commander":"指挥官", "architect":"建筑师", "back":"返回剧情", "replay":"重听", "history_title":"对话回顾", "exit_title":"退出剧情？", "exit_hint":"本章可随时从时间线重新阅读。", "cancel":"继续阅读", "return":"返回章节", "choice":"请选择你的回应"},
- "eng": {"hide":"Hide", "auto":"Auto", "history":"History", "mute":"Mute", "exit":"Exit", "skip":"Skip", "next":"Click / Space to continue", "narrator":"", "janus":"Janus", "commander":"Commander", "architect":"The Architect", "back":"Back to Story", "replay":"Replay", "history_title":"Dialogue History", "exit_title":"Leave the story?", "exit_hint":"You can read this chapter again from the timeline.", "cancel":"Keep Reading", "return":"Back to Chapter", "choice":"Choose your reply"},
- "jpn": {"hide":"非表示", "auto":"自動", "history":"履歴", "mute":"消音", "exit":"終了", "skip":"早送り", "next":"クリック / Space で次へ", "narrator":"", "janus":"ジェーナス", "commander":"指揮官", "architect":"建築士", "back":"物語へ戻る", "replay":"再生", "history_title":"会話履歴", "exit_title":"物語を終了しますか？", "exit_hint":"この章はタイムラインから何度でも読めます。", "cancel":"読み続ける", "return":"章の詳細へ", "choice":"返事を選んでください"},
- "kor": {"hide":"숨기기", "auto":"자동", "history":"기록", "mute":"음소거", "exit":"나가기", "skip":"빨리 감기", "next":"클릭 / Space로 계속", "narrator":"", "janus":"제너스", "commander":"지휘관", "architect":"건축가", "back":"스토리로 돌아가기", "replay":"다시 듣기", "history_title":"대화 기록", "exit_title":"스토리를 나갈까요?", "exit_hint":"타임라인에서 언제든 다시 읽을 수 있습니다.", "cancel":"계속 읽기", "return":"챕터로 돌아가기", "choice":"대답을 선택해 주세요"}
+ "zhs": {"hide":"隐藏", "auto":"自动", "history":"历史", "mute":"静音", "exit":"退出", "skip":"快进", "next":"点击继续 / Space", "narrator":"", "janus":"雅努斯", "commander":"指挥官", "architect":"建筑师", "back":"返回剧情", "replay":"重听", "history_title":"对话回顾", "exit_title":"退出剧情？", "exit_hint":"本章可随时从时间线重新阅读。", "cancel":"继续阅读", "return":"返回章节", "choice":"请选择你的回应", "wear_ring":"按住戒指向上拖动，为雅努斯戴上誓约之戒（或按 Space）", "wear_ring_short":"向上拖动戴上戒指"},
+ "eng": {"hide":"Hide", "auto":"Auto", "history":"History", "mute":"Mute", "exit":"Exit", "skip":"Skip", "next":"Click / Space to continue", "narrator":"", "janus":"Janus", "commander":"Commander", "architect":"The Architect", "back":"Back to Story", "replay":"Replay", "history_title":"Dialogue History", "exit_title":"Leave the story?", "exit_hint":"You can read this chapter again from the timeline.", "cancel":"Keep Reading", "return":"Back to Chapter", "choice":"Choose your reply", "wear_ring":"Hold and drag the ring upward onto Janus's finger (or press Space)", "wear_ring_short":"Drag ring onto finger"},
+ "jpn": {"hide":"非表示", "auto":"自動", "history":"履歴", "mute":"消音", "exit":"終了", "skip":"早送り", "next":"クリック / Space で次へ", "narrator":"", "janus":"ジェーナス", "commander":"指揮官", "architect":"建築士", "back":"物語へ戻る", "replay":"再生", "history_title":"会話履歴", "exit_title":"物語を終了しますか？", "exit_hint":"この章はタイムラインから何度でも読めます。", "cancel":"読み続ける", "return":"章の詳細へ", "choice":"返事を選んでください", "wear_ring":"指輪を押したまま上にドラッグして、ジェーナスの指にはめてください（または Space）", "wear_ring_short":"指輪を上にドラッグ"},
+ "kor": {"hide":"숨기기", "auto":"자동", "history":"기록", "mute":"음소거", "exit":"나가기", "skip":"빨리 감기", "next":"클릭 / Space로 계속", "narrator":"", "janus":"제너스", "commander":"지휘관", "architect":"건축가", "back":"스토리로 돌아가기", "replay":"다시 듣기", "history_title":"대화 기록", "exit_title":"스토리를 나갈까요?", "exit_hint":"타임라인에서 언제든 다시 읽을 수 있습니다.", "cancel":"계속 읽기", "return":"챕터로 돌아가기", "choice":"대답을 선택해 주세요", "wear_ring":"반지를 누른 채 위로 드래그해 제너스의 손가락에 끼워 주세요 (또는 Space)", "wear_ring_short":"반지를 위로 드래그"}
 }
 const OATH_ART = "res://JanusSpire2/images/story/chapter05/"
 const OATH_AUDIO = "res://JanusSpire2/audio/story/chapter05/"
+const OATH_VIDEO = "res://JanusSpire2/videos/story/chapter05/oath_cg.ogv"
+const OATH_HAND_RECT = Rect2(852, -40, 460, 692)
+const OATH_RING_SIZE = Vector2(116, 68)
+const OATH_RING_START_CENTER = Vector2(960, 622)
+const OATH_RING_TARGET_CENTER = Vector2(960, 358)
 const JANUS_SPINE_DATA = "res://JanusSpire2/animations/characters/Janus/yanusi_spine.tres"
 const ARCHITECT_SPINE_DATA = "res://animations/monsters/architect/architect_skel_data.tres"
 const ARCHITECT_ATTACK_SFX = "event:/sfx/enemy/enemy_attacks/architect/architect_ending_attack"
@@ -116,16 +121,35 @@ var _oath_feathers: Array[Dictionary] = []
 var _oath_feathers_active = false
 var _oath_door_light: TextureRect
 var _oath_ringbox: TextureRect
+var _oath_wear_backdrop: ColorRect
+var _oath_hand: TextureRect
+var _oath_ring_glow: TextureRect
 var _oath_ring: TextureRect
 var _oath_burst: TextureRect
-var _oath_vows_badge: TextureRect
-var _oath_cert: Control
-var _oath_bowknot: TextureRect
+var _oath_drag_guide: Control
+var _oath_drag_hint: Label
+var _oath_drag_arrows: Array[Label] = []
+var _oath_wear_active: bool = false
+var _oath_wear_completing: bool = false
+var _oath_ring_dragging: bool = false
+var _oath_ring_drag_offset: Vector2 = Vector2.ZERO
 var _oath_tween: Tween
 var _oath_bgm: AudioStreamPlayer
 var _oath_bgm_active = false
 var _oath_sfx: AudioStreamPlayer
 var _oath_bell: AudioStreamPlayer
+var _cg_layer: Control
+var _cg_backdrop: ColorRect
+var _cg_clip: Control
+var _cg_video: VideoStreamPlayer
+var _cg_frame_border: Panel
+var _cg_hint: Label
+var _cg_active: bool = false
+var _cg_fading_out: bool = false
+var _cg_expanded: bool = false
+var _cg_time: float = 0.0
+var _cg_auto_duration: float = 20.0
+var _cg_tween: Tween
 
 func _ready() -> void:
  set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -356,6 +380,7 @@ func _build() -> void:
  _hint = _label(_dialogue,"",Rect2(1280,300,490,32),21)
  _hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
  _texture(_dialogue,ART+"next.png",Rect2(1800,307,26,20))
+ _build_cg_layer()
  _title = _label(_design,"",Rect2(38,26,710,45),24)
  _toolbar = HBoxContainer.new()
  _toolbar.position = Vector2(900,24)
@@ -461,7 +486,9 @@ func _refresh_buttons() -> void:
  for key in ["hide","auto","history","mute","skip","exit"]:
   var active = (key=="auto" and _auto) or (key=="skip" and _skip) or (key=="mute" and _muted) or (key=="hide" and _hidden)
   _buttons[key].text = ("✓ " if active else "")+_copy(key)
- _hint.text = _copy("choice") if _choosing else _copy("next")
+ _hint.text = _copy("wear_ring_short") if _oath_wear_active else (_copy("choice") if _choosing else _copy("next"))
+ if _oath_drag_hint != null: _oath_drag_hint.text = _copy("wear_ring")
+ if _cg_hint != null: _cg_hint.text = _copy("next")
  _history_panel.get_node("Title").text = _copy("history_title")
  _history_panel.get_node("Back").text = _copy("back")
  _confirm.get_node("Title").text = _copy("exit_title")
@@ -481,6 +508,17 @@ func _show_line(index: int) -> void:
   return
  _index = index
  var line: Dictionary = _lines[index]
+ if _cg_active and not _cg_fading_out and not line.has("cg_video"):
+  _stop_oath_cg()
+ if line.has("cg_video"):
+  _choosing = false
+  _choices.hide()
+  _skip = false
+  _elapsed = 0
+  _typed = 0
+  _start_oath_cg(str(line.cg_video), float(line.get("cg_duration", 20.0)))
+  _refresh_buttons()
+  return
  if not bool(line.get("keep_duel", false)): _clear_vfx()
  if line.has("scene"): _set_scene(str(line.scene))
  _elapsed = 0
@@ -616,9 +654,14 @@ func _set_opponent(state: String) -> void:
  var opp_size := Vector2(float(rect_arr[2]), float(rect_arr[3]))
  _opponent.position = _opponent_base_pos
  _opponent.size = opp_size
- var name_y: float = float(data.get("name_y", _opponent_base_pos.y - 38.0))
- _opponent_name.position = Vector2(_opponent_base_pos.x, name_y)
- _opponent_name.size = Vector2(opp_size.x, 42.0)
+ var name_rect = data.get("name_rect", [])
+ if name_rect is Array and name_rect.size() == 4:
+  _opponent_name.position = Vector2(float(name_rect[0]), float(name_rect[1]))
+  _opponent_name.size = Vector2(float(name_rect[2]), float(name_rect[3]))
+ else:
+  var name_y: float = float(data.get("name_y", _opponent_base_pos.y - 38.0))
+  _opponent_name.position = Vector2(_opponent_base_pos.x, name_y)
+  _opponent_name.size = Vector2(opp_size.x, 42.0)
  _opponent_hover = bool(data.get("hover", false))
  _opponent.show()
  _opponent_name.visible=not _hidden
@@ -745,13 +788,17 @@ func _process(delta: float) -> void:
   if _stage_shake_time <= 0.0:
    _design.position = _design_base_pos
  _update_oath_particles(delta)
+ _update_oath_cg(delta)
  if _history_open or _confirm_open or _hidden or _finished: return
+ if _cg_active: return
  _elapsed+=delta
  _typed+=delta*(48.0 if _language=="eng" else 32.0)
  var count = _text.get_total_character_count()
  _text.visible_characters = mini(count,int(_typed))
  if _choosing:
   if _text.visible_characters>=count: _choices.show()
+  return
+ if _oath_wear_active:
   return
  var reading = maxf(2.2,float(count)/(17.5 if _language=="eng" else 8.5)+.8)
  if _lines[_index].get("end_chapter",false) and _elapsed>=reading:
@@ -770,19 +817,56 @@ func advance() -> void:
   _toggle_hidden()
   return
  if _history_open or _confirm_open or _finished: return
+ if _cg_active:
+  if not _cg_fading_out and (_cg_expanded or _cg_time >= 3.2):
+   _finish_oath_cg()
+  return
  var count = _text.get_total_character_count()
  if _text.visible_characters<count:
   _typed = count
   _text.visible_characters = count
   if _choosing: _choices.show()
+ elif _oath_wear_active:
+  return
  elif not _choosing: _show_line(_index+1)
 
 func _on_surface_input(event: InputEvent) -> void:
+ if _oath_wear_active and not _hidden and not _history_open and not _confirm_open and not _finished:
+  if _oath_wear_completing:
+   if event is InputEventMouseButton: accept_event()
+   return
+  if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+   var design_pos: Vector2 = _to_design_pos(event.position)
+   if event.pressed:
+    if design_pos.distance_to(_oath_ring_center()) <= 135.0:
+     _oath_ring_dragging = true
+     _oath_ring_drag_offset = _oath_ring_center() - design_pos
+     accept_event()
+     return
+    var count = _text.get_total_character_count()
+    if _text.visible_characters < count:
+     _typed = count
+     _text.visible_characters = count
+    accept_event()
+    return
+   elif _oath_ring_dragging:
+    _release_ring_drag()
+    accept_event()
+    return
  if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:
   accept_event()
   advance()
 
 func _input(event: InputEvent) -> void:
+ if _oath_wear_active and not _oath_wear_completing and not _hidden and not _history_open and not _confirm_open and not _finished:
+  if event is InputEventMouseMotion and _oath_ring_dragging:
+   _update_ring_drag(_to_design_pos(get_local_mouse_position()))
+   get_viewport().set_input_as_handled()
+   return
+  if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed and _oath_ring_dragging:
+   _release_ring_drag()
+   get_viewport().set_input_as_handled()
+   return
  # Consume narrative keys before native timeline inspector/controller callbacks.
  if event is InputEventKey and event.pressed and not event.echo:
   if _language_selector.get_popup().visible: return
@@ -802,17 +886,29 @@ func _input(event: InputEvent) -> void:
    if _choosing or _confirm_open or _finished or _history_open: return
    if event.keycode in [KEY_ENTER,KEY_KP_ENTER] and get_viewport().gui_get_focus_owner() is BaseButton: return
    get_viewport().set_input_as_handled()
+   if _oath_wear_active:
+    var count = _text.get_total_character_count()
+    if _text.visible_characters < count:
+     _typed = count
+     _text.visible_characters = count
+    elif not _oath_wear_completing:
+     _animate_ring_wear_keyboard()
+    return
    advance()
 
 func _toggle_hidden() -> void:
  if _history_open or _confirm_open or _finished: return
  _hidden = not _hidden
- _dialogue.visible = not _hidden
- _title.visible = not _hidden
- _toolbar.visible = not _hidden
+ _dialogue.visible = not _hidden and not _cg_active
+ _title.visible = not _hidden and not _cg_active
+ _toolbar.visible = not _hidden and not _cg_active
  _props_layer.visible = not _hidden and _props_layer.get_child_count() > 0
  _opponent_name.visible = not _hidden and _opponent.visible
  _choices.visible = not _hidden and _choosing and _text.visible_characters>=_text.get_total_character_count()
+ if _oath_drag_guide != null:
+  _oath_drag_guide.visible = not _hidden and _oath_wear_active and not _oath_wear_completing
+ if _cg_hint != null:
+  _cg_hint.visible = not _hidden and _cg_active
  _refresh_buttons()
 
 func _toggle_auto() -> void:
@@ -821,7 +917,7 @@ func _toggle_auto() -> void:
  _refresh_buttons()
 
 func _toggle_skip() -> void:
- if _choosing: return
+ if _choosing or _oath_wear_active or _cg_active: return
  _skip = not _skip
  _auto = false
  _refresh_buttons()
@@ -831,7 +927,7 @@ func _toggle_mute() -> void:
  # Muting keeps the voice clock running; auto mode retains the same cadence.
  _voice.volume_db = -80 if _muted else -2
  _replay.volume_db = -80 if _muted else -2
- _oath_bgm.volume_db = -80 if _muted else -11
+ _oath_bgm.volume_db = -80 if _muted else -9.5
  _oath_sfx.volume_db = -80 if _muted else -3
  _oath_bell.volume_db = -80 if _muted else -4
  _refresh_buttons()
@@ -840,12 +936,13 @@ func _set_language(language: String) -> void:
  if not COPY.has(language) or _closing: return
  _language = language
  _title.text = _localized(_chapter.title)
- _text.text = _format_story_bbcode(_localized(_lines[_index].text))
- _name.text = _copy(_lines[_index].speaker)
+ var cur_line: Dictionary = _lines[_index] if _index >= 0 and _index < _lines.size() else {}
+ _text.text = _format_story_bbcode(_localized(cur_line.get("text", "")))
+ _name.text = _copy(str(cur_line.get("speaker", "narrator")))
  _typed = _text.get_total_character_count()
  _text.visible_characters = int(_typed)
- if _choosing:
-  for i in _choices.get_child_count(): _choices.get_child(i).text = _localized(_lines[_index].choices[i])
+ if _choosing and cur_line.has("choices"):
+  for i in _choices.get_child_count(): _choices.get_child(i).text = _localized(cur_line.choices[i])
  var opp_label = _active_opponent_data.get("label", _chapter.get("opponent",{}).get("label",{}))
  _opponent_name.text = _localized(opp_label)
  _refresh_props()
@@ -933,6 +1030,7 @@ func close_reader() -> void:
  if _closing: return
  _closing = true
  _oath_bgm_active = false
+ _stop_oath_cg()
  _voice.stop()
  _replay.stop()
  _oath_bgm.stop()
@@ -944,6 +1042,7 @@ func close_reader() -> void:
 
 func _exit_tree() -> void:
  _oath_bgm_active = false
+ if is_instance_valid(_cg_video): _cg_video.stop()
  if is_instance_valid(_voice): _voice.stop()
  if is_instance_valid(_replay): _replay.stop()
  if is_instance_valid(_oath_bgm): _oath_bgm.stop()
@@ -953,7 +1052,182 @@ func _exit_tree() -> void:
  if _fade != null: _fade.kill()
  if _opponent_tween != null: _opponent_tween.kill()
  if _oath_tween != null: _oath_tween.kill()
+ if _cg_tween != null: _cg_tween.kill()
  if _duel_tween != null: _duel_tween.kill()
+
+func _build_cg_layer() -> void:
+ _cg_layer = _control(_design, Rect2(Vector2.ZERO, DESIGN))
+ _cg_layer.hide()
+ _cg_backdrop = ColorRect.new()
+ _cg_backdrop.size = DESIGN
+ _cg_backdrop.color = Color(0.03, 0.05, 0.09, 0.94)
+ _cg_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ _cg_layer.add_child(_cg_backdrop)
+ _cg_clip = _control(_cg_layer, Rect2(360, 150, 1200, 720))
+ _cg_clip.clip_contents = true
+ _cg_video = VideoStreamPlayer.new()
+ _cg_video.expand = true
+ _cg_video.loop = true
+ _cg_video.volume_db = -80.0
+ _cg_video.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ _cg_video.position = Vector2(-1186, -552)
+ _cg_video.size = Vector2(2880, 2400)
+ _cg_clip.add_child(_cg_video)
+ _cg_frame_border = Panel.new()
+ _cg_frame_border.position = Vector2(358, 148)
+ _cg_frame_border.size = Vector2(1204, 724)
+ _cg_frame_border.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ var border_box := StyleBoxFlat.new()
+ border_box.bg_color = Color(0, 0, 0, 0)
+ border_box.border_color = Color(1.0, 0.96, 0.84, 0.72)
+ border_box.set_border_width_all(2)
+ border_box.set_corner_radius_all(4)
+ _cg_frame_border.add_theme_stylebox_override("panel", border_box)
+ _cg_layer.add_child(_cg_frame_border)
+ _cg_hint = _label(_cg_layer, "", Rect2(1280, 1020, 560, 34), 22)
+ _cg_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+ _cg_hint.add_theme_color_override("font_color", Color(1.0, 0.98, 0.92, 0.92))
+ _cg_hint.add_theme_constant_override("outline_size", 3)
+ _cg_hint.add_theme_color_override("font_outline_color", Color(0.02, 0.03, 0.06, 0.85))
+ _cg_hint.modulate.a = 0.0
+
+func _start_oath_cg(video_path: String, auto_duration: float = 20.0) -> void:
+ _stop_oath_cg()
+ var path: String = video_path if not video_path.is_empty() else OATH_VIDEO
+ if not ResourceLoader.exists(path):
+  push_warning("[JanusStory] Missing CG video: " + path)
+  call_deferred("_show_line", _index + 1)
+  return
+ var stream = load(path)
+ if not stream is VideoStream:
+  push_warning("[JanusStory] Invalid CG VideoStream: " + path)
+  call_deferred("_show_line", _index + 1)
+  return
+ _cg_active = true
+ _cg_fading_out = false
+ _cg_expanded = false
+ _cg_time = 0.0
+ _cg_auto_duration = maxf(8.0, auto_duration)
+ _dialogue.hide()
+ _title.hide()
+ _toolbar.hide()
+ if not _oath_bgm.playing:
+  _oath_bgm_active = true
+  _play_oath_audio(_oath_bgm, "bgm_oath.ogg", -9.5)
+ _cg_video.stream = stream
+ _cg_video.loop = true
+ _cg_video.paused = false
+ _cg_video.position = Vector2(-1560, -700)
+ _cg_video.size = Vector2(3360, 2800)
+ _cg_video.play()
+ _cg_clip.position = Vector2(440, 180)
+ _cg_clip.size = Vector2(1040, 620)
+ _cg_frame_border.position = Vector2(438, 178)
+ _cg_frame_border.size = Vector2(1044, 624)
+ _cg_frame_border.modulate.a = 0.88
+ _cg_hint.text = _copy("next")
+ _cg_hint.visible = not _hidden
+ _cg_hint.modulate.a = 0.0
+ _cg_layer.show()
+ _cg_layer.modulate.a = 0.0
+
+func _update_oath_cg(delta: float) -> void:
+ if not _cg_active: return
+ var paused_now: bool = _history_open or _confirm_open
+ if _cg_video.paused != paused_now:
+  _cg_video.paused = paused_now
+ if paused_now: return
+ _cg_time += delta
+ if not _cg_fading_out:
+  # Fade in smoothly over 1.25s
+  _cg_layer.modulate.a = clampf(smoothstep(0.0, 1.25, _cg_time), 0.0, 1.0)
+  if _cg_time < 2.8:
+   # Phase 1 (0.0 -> 2.8s): Intimate close-up on Janus's sparkling eyes, blushing cheeks & blue-white roses
+   var p1: float = smoothstep(0.0, 2.8, _cg_time)
+   _cg_clip.position = Vector2(440, 180)
+   _cg_clip.size = Vector2(1040, 620)
+   _cg_frame_border.position = Vector2(438, 178)
+   _cg_frame_border.size = Vector2(1044, 624)
+   _cg_frame_border.modulate.a = 0.88
+   _cg_video.size = Vector2(3360, 2800).lerp(Vector2(3120, 2600), p1)
+   _cg_video.position = Vector2(-1560, -700).lerp(Vector2(-1410, -620), p1)
+  elif _cg_time < 5.6:
+   # Phase 2 (2.8 -> 5.6s): Smoothly expand to fill the entire screen with Janus occupying the majority
+   var p2: float = smoothstep(2.8, 5.6, _cg_time)
+   _cg_clip.position = Vector2(440, 180).lerp(Vector2.ZERO, p2)
+   _cg_clip.size = Vector2(1040, 620).lerp(DESIGN, p2)
+   _cg_frame_border.position = _cg_clip.position - Vector2(2, 2)
+   _cg_frame_border.size = _cg_clip.size + Vector2(4, 4)
+   _cg_frame_border.modulate.a = lerpf(0.88, 0.0, clampf(p2 * 1.4, 0.0, 1.0))
+   _cg_video.size = Vector2(3120, 2600).lerp(Vector2(1920, 1600), p2)
+   _cg_video.position = Vector2(-1410, -620).lerp(Vector2(0, -185), p2)
+  else:
+   # Phase 3 (5.6s+): Full-screen seamless loop with gentle dreamy vertical breathing drift
+   _cg_expanded = true
+   _cg_clip.position = Vector2.ZERO
+   _cg_clip.size = DESIGN
+   _cg_frame_border.modulate.a = 0.0
+   _cg_video.size = Vector2(1920, 1600)
+   var drift_t: float = _cg_time - 5.6
+   _cg_video.position = Vector2(0.0, -185.0 + sin(drift_t * 0.52) * 58.0)
+   _cg_hint.modulate.a = clampf(drift_t / 0.65, 0.0, 0.85)
+ if not _cg_fading_out and _cg_time >= _cg_auto_duration:
+  _finish_oath_cg()
+
+func _finish_oath_cg() -> void:
+ if not _cg_active or _cg_fading_out: return
+ _cg_fading_out = true
+ _oath_bgm_active = false
+ if _cg_tween != null: _cg_tween.kill()
+ # Clear church feathers/rays beneath the video before cross-dissolving into the diary cabin
+ _oath_feathers_active = false
+ if _oath_feathers_root != null: _oath_feathers_root.hide()
+ if _oath_rays != null: _oath_rays.hide()
+ if _oath_veil != null: _oath_veil.hide()
+ # Advance to the diary scene right underneath the still-opaque CG layer for a seamless cross-dissolve
+ _cg_active = false
+ _show_line(_index + 1)
+ _dialogue.visible = not _hidden
+ _dialogue.modulate.a = 0.0
+ _title.visible = not _hidden
+ _title.modulate.a = 0.0
+ _toolbar.visible = not _hidden
+ _toolbar.modulate.a = 0.0
+ _cg_tween = create_tween().set_parallel(true)
+ _cg_tween.tween_property(_cg_layer, "modulate:a", 0.0, 1.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+ _cg_tween.tween_property(_dialogue, "modulate:a", 1.0, 1.05).set_delay(0.35)
+ _cg_tween.tween_property(_title, "modulate:a", 1.0, 1.05).set_delay(0.35)
+ _cg_tween.tween_property(_toolbar, "modulate:a", 1.0, 1.05).set_delay(0.35)
+ if _oath_bgm.playing:
+  _cg_tween.tween_property(_oath_bgm, "volume_db", -50.0, 1.35)
+ _cg_tween.chain().tween_callback(func():
+  _cg_fading_out = false
+  if is_instance_valid(_cg_video): _cg_video.stop()
+  if _cg_layer != null: _cg_layer.hide()
+  if is_instance_valid(_oath_bgm): _oath_bgm.stop()
+ )
+
+func _stop_oath_cg() -> void:
+ if _cg_tween != null: _cg_tween.kill()
+ _cg_active = false
+ _cg_fading_out = false
+ _cg_expanded = false
+ _cg_time = 0.0
+ if is_instance_valid(_cg_video):
+  _cg_video.paused = false
+  _cg_video.stop()
+ if _cg_layer != null:
+  _cg_layer.hide()
+  _cg_layer.modulate.a = 1.0
+ if _dialogue != null:
+  _dialogue.modulate.a = 1.0
+  _dialogue.visible = not _hidden
+ if _title != null:
+  _title.modulate.a = 1.0
+  _title.visible = not _hidden
+ if _toolbar != null:
+  _toolbar.modulate.a = 1.0
+  _toolbar.visible = not _hidden
 
 func _load_optional(path: String) -> Texture2D:
  return load(path) if ResourceLoader.exists(path) else null
@@ -981,92 +1255,125 @@ func _build_oath_front() -> void:
  _oath_door_light.pivot_offset = DESIGN * 0.5
  _oath_door_light.material = add_mat
  _oath_door_light.hide()
- _oath_ringbox = _texture(_oath_front, "", Rect2(760, 170, 400, 400))
+ _oath_ringbox = _texture(_oath_front, "", Rect2(1380, 220, 340, 340))
  _oath_ringbox.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
- _oath_ringbox.pivot_offset = Vector2(200, 200)
+ _oath_ringbox.pivot_offset = Vector2(170, 170)
  _oath_ringbox.hide()
- _oath_ring = _texture(_oath_front, "", Rect2(810, 150, 300, 300))
+ _oath_wear_backdrop = ColorRect.new()
+ _oath_wear_backdrop.size = DESIGN
+ _oath_wear_backdrop.color = Color(0.08, 0.06, 0.14, 0.56)
+ _oath_wear_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ _oath_front.add_child(_oath_wear_backdrop)
+ _oath_wear_backdrop.hide()
+ _oath_hand = _texture(_oath_front, "", OATH_HAND_RECT)
+ _oath_hand.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+ _oath_hand.pivot_offset = OATH_HAND_RECT.size * 0.5
+ _oath_hand.hide()
+ _oath_drag_guide = _control(_oath_front, Rect2(Vector2.ZERO, DESIGN))
+ _oath_drag_arrows.clear()
+ for i in range(3):
+  var arrow := _label(_oath_drag_guide, "▲", Rect2(OATH_RING_TARGET_CENTER.x - 28.0, 542.0 - i * 44.0, 56.0, 36.0), 28)
+  arrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+  arrow.add_theme_color_override("font_color", Color(1.0, 0.94, 0.76, 0.92))
+  arrow.add_theme_color_override("font_outline_color", Color(0.24, 0.16, 0.06, 0.9))
+  arrow.add_theme_constant_override("outline_size", 4)
+  _oath_drag_arrows.append(arrow)
+ var hint_panel := Panel.new()
+ hint_panel.position = Vector2(540, 682)
+ hint_panel.size = Vector2(840, 48)
+ hint_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ var hint_box := _style(Color(0.05, 0.08, 0.15, 0.88), Color(1.0, 0.91, 0.68, 0.82))
+ hint_box.set_corner_radius_all(22)
+ hint_panel.add_theme_stylebox_override("panel", hint_box)
+ _oath_drag_guide.add_child(hint_panel)
+ _oath_drag_hint = _label(hint_panel, "", Rect2(16, 4, 808, 40), 22)
+ _oath_drag_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+ _oath_drag_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+ _oath_drag_hint.add_theme_color_override("font_color", Color(1.0, 0.97, 0.88))
+ _oath_drag_guide.hide()
+ var ring_grad := Gradient.new()
+ ring_grad.offsets = PackedFloat32Array([0.0, 0.42, 1.0])
+ ring_grad.colors = PackedColorArray([Color(1.0, 0.96, 0.80, 0.85), Color(1.0, 0.88, 0.56, 0.28), Color(1.0, 0.84, 0.45, 0.0)])
+ var ring_glow_tex := GradientTexture2D.new()
+ ring_glow_tex.gradient = ring_grad
+ ring_glow_tex.fill = GradientTexture2D.FILL_RADIAL
+ ring_glow_tex.fill_from = Vector2(0.5, 0.5)
+ ring_glow_tex.fill_to = Vector2(0.95, 0.5)
+ ring_glow_tex.width = 256
+ ring_glow_tex.height = 256
+ _oath_ring_glow = _texture(_oath_front, "", Rect2(OATH_RING_START_CENTER - Vector2(115, 115), Vector2(230, 230)))
+ _oath_ring_glow.texture = ring_glow_tex
+ _oath_ring_glow.pivot_offset = Vector2(115, 115)
+ _oath_ring_glow.material = add_mat
+ _oath_ring_glow.hide()
+ _oath_ring = _texture(_oath_front, "", Rect2(OATH_RING_START_CENTER - OATH_RING_SIZE * 0.5, OATH_RING_SIZE))
  _oath_ring.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
- _oath_ring.pivot_offset = Vector2(150, 150)
+ _oath_ring.pivot_offset = OATH_RING_SIZE * 0.5
  _oath_ring.hide()
- _oath_burst = _texture(_oath_front, "", Rect2(260, -140, 1400, 1100))
+ var burst_grad := Gradient.new()
+ burst_grad.offsets = PackedFloat32Array([0.0, 0.28, 0.65, 1.0])
+ burst_grad.colors = PackedColorArray([Color(1.0, 0.99, 0.92, 0.95), Color(1.0, 0.92, 0.70, 0.62), Color(1.0, 0.86, 0.58, 0.16), Color(1.0, 0.84, 0.50, 0.0)])
+ var burst_tex := GradientTexture2D.new()
+ burst_tex.gradient = burst_grad
+ burst_tex.fill = GradientTexture2D.FILL_RADIAL
+ burst_tex.fill_from = Vector2(0.5, 0.5)
+ burst_tex.fill_to = Vector2(0.98, 0.5)
+ burst_tex.width = 512
+ burst_tex.height = 512
+ _oath_burst = _texture(_oath_front, "", Rect2(410, -192, 1100, 1100))
+ _oath_burst.texture = burst_tex
  _oath_burst.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
- _oath_burst.pivot_offset = Vector2(700, 550)
+ _oath_burst.pivot_offset = Vector2(550, 550)
  _oath_burst.material = add_mat
  _oath_burst.hide()
- _oath_vows_badge = _texture(_oath_front, "", Rect2(840, 130, 240, 240))
- _oath_vows_badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
- _oath_vows_badge.pivot_offset = Vector2(120, 120)
- _oath_vows_badge.hide()
- # Official Azur Lane Western Oath Certificate composition
- _oath_cert = _control(_oath_front, Rect2(1050, 120, 770, 510))
- _oath_cert.pivot_offset = Vector2(385, 255)
- var cert_bg = _texture(_oath_cert, "", Rect2(0, 0, 770, 510))
- cert_bg.name = "CertBg"
- cert_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
- var emblem = _texture(_oath_cert, "", Rect2(430, 56, 250, 250))
- emblem.name = "Emblem"
- emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
- emblem.modulate = Color(1, 0.96, 0.86, 0.32)
- var words = _texture(_oath_cert, "", Rect2(330, 86, 390, 330))
- words.name = "Words"
- words.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
- var cmd_sig = _label(_oath_cert, "Commander", Rect2(204, 344, 210, 34), 21)
- cmd_sig.add_theme_color_override("font_color", Color(0.18, 0.24, 0.36))
- cmd_sig.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
- var bride_sig = _label(_oath_cert, "Janus", Rect2(204, 386, 210, 34), 23)
- bride_sig.add_theme_color_override("font_color", Color(0.16, 0.32, 0.52))
- bride_sig.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
- _oath_bowknot = _texture(_oath_cert, "", Rect2(46, 28, 175, 175))
- _oath_bowknot.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
- _oath_bowknot.pivot_offset = Vector2(88, 88)
- _oath_bowknot.hide()
- _oath_cert.hide()
 
 func _ensure_oath_textures() -> void:
  if _oath_rays.texture == null:
   _oath_rays.texture = _load_optional(OATH_ART + "oath_light_rays.png")
   _oath_veil.texture = _load_optional(OATH_ART + "oath_veil.png")
   _oath_door_light.texture = _load_optional(OATH_ART + "oath_door_light.png")
+  _oath_hand.texture = _load_optional(OATH_ART + "oath_hand.png")
   _oath_ring.texture = _load_optional(OATH_ART + "oath_ring.png")
-  _oath_burst.texture = _load_optional(OATH_ART + "oath_light_burst.png")
-  _oath_vows_badge.texture = _load_optional(OATH_ART + "oath_button.png")
-  _oath_cert.get_node("CertBg").texture = _load_optional(OATH_ART + "oath_certificate.png")
-  _oath_cert.get_node("Emblem").texture = _load_optional(OATH_ART + "oath_emblem.png")
-  _oath_cert.get_node("Words").texture = _load_optional(OATH_ART + "oath_words.png")
-  _oath_bowknot.texture = _load_optional(OATH_ART + "oath_bowknot.png")
  if _oath_feathers.is_empty():
-  var tex = _load_optional(OATH_ART + "oath_feather.png")
-  if tex != null:
+  var tex_sharp: Texture2D = _load_optional(OATH_ART + "oath_feather.png")
+  var tex_blur: Texture2D = _load_optional(OATH_ART + "oath_feather_blur.png")
+  if tex_sharp != null or tex_blur != null:
    var rng = RandomNumberGenerator.new()
    rng.seed = 20135
-   for i in range(22):
+   for i in range(26):
+    var is_bokeh: bool = i >= 16 and tex_blur != null
     var f = TextureRect.new()
-    f.texture = tex
+    f.texture = tex_blur if is_bokeh else (tex_sharp if tex_sharp != null else tex_blur)
     f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
     f.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
     f.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    var s = rng.randf_range(34.0, 74.0)
+    var s: float = rng.randf_range(135.0, 225.0) if is_bokeh else rng.randf_range(72.0, 128.0)
     f.size = Vector2(s, s)
     f.pivot_offset = f.size * 0.5
-    var x0 = rng.randf_range(40.0, DESIGN.x - 40.0)
-    var y0 = rng.randf_range(-200.0, DESIGN.y)
+    var x0: float = rng.randf_range(-40.0, DESIGN.x - 40.0)
+    var y0: float = rng.randf_range(-240.0, DESIGN.y)
     f.position = Vector2(x0, y0)
-    f.modulate = Color(1.0, 0.98, 0.96, rng.randf_range(0.45, 0.88))
+    f.rotation = rng.randf_range(-0.8, 0.8)
+    var alpha: float = rng.randf_range(0.36, 0.64) if is_bokeh else rng.randf_range(0.58, 0.92)
+    f.modulate = Color(1.0, 0.99, 0.97, alpha)
     _oath_feathers_root.add_child(f)
     _oath_feathers.append({
-     "node": f, "base_x": x0, "y": y0,
-     "speed": rng.randf_range(42.0, 96.0),
-     "amp": rng.randf_range(26.0, 72.0),
-     "freq": rng.randf_range(0.7, 1.6),
+     "node": f, "base_x": x0, "y": y0, "size": s,
+     "speed": rng.randf_range(52.0, 92.0) if is_bokeh else rng.randf_range(34.0, 68.0),
+     "amp": rng.randf_range(44.0, 88.0) if is_bokeh else rng.randf_range(28.0, 62.0),
+     "freq": rng.randf_range(0.55, 1.15) if is_bokeh else rng.randf_range(0.75, 1.45),
      "phase": rng.randf_range(0.0, TAU),
-     "rot_speed": rng.randf_range(-0.9, 0.9)
+     "rot_speed": rng.randf_range(-0.45, 0.45) if is_bokeh else rng.randf_range(-0.68, 0.68)
     })
 
 func _reset_oath_visuals() -> void:
  if _oath_tween != null: _oath_tween.kill()
+ _stop_oath_cg()
  _oath_feathers_active = false
  _oath_bgm_active = false
+ _oath_wear_active = false
+ _oath_wear_completing = false
+ _oath_ring_dragging = false
  if is_instance_valid(_oath_bgm): _oath_bgm.stop()
  if is_instance_valid(_oath_sfx): _oath_sfx.stop()
  if is_instance_valid(_oath_bell): _oath_bell.stop()
@@ -1075,32 +1382,142 @@ func _reset_oath_visuals() -> void:
  if _oath_feathers_root != null: _oath_feathers_root.hide()
  if _oath_door_light != null: _oath_door_light.hide()
  if _oath_ringbox != null: _oath_ringbox.hide()
+ if _oath_wear_backdrop != null: _oath_wear_backdrop.hide()
+ if _oath_hand != null: _oath_hand.hide()
+ if _oath_ring_glow != null: _oath_ring_glow.hide()
  if _oath_ring != null: _oath_ring.hide()
+ if _oath_drag_guide != null: _oath_drag_guide.hide()
  if _oath_burst != null: _oath_burst.hide()
- if _oath_vows_badge != null: _oath_vows_badge.hide()
- if _oath_cert != null: _oath_cert.hide()
- if _oath_bowknot != null: _oath_bowknot.hide()
 
 func _play_oath_audio(player: AudioStreamPlayer, file_name: String, vol_db: float) -> void:
  var p = OATH_AUDIO + file_name
  if ResourceLoader.exists(p):
-  player.stream = load(p)
+  var stream = load(p)
+  if player == _oath_bgm and stream is AudioStreamOggVorbis:
+   stream.loop = true
+  player.stream = stream
   player.volume_db = -80 if _muted else vol_db
   player.play()
+
+func _to_design_pos(local_pos: Vector2) -> Vector2:
+ var factor: float = maxf(0.001, _design.scale.x)
+ return (local_pos - _design.position) / factor
+
+func _oath_ring_center() -> Vector2:
+ return _oath_ring.position + _oath_ring.size * 0.5
+
+func _set_oath_ring_center(center: Vector2) -> void:
+ _oath_ring.position = center - _oath_ring.size * 0.5
+ if _oath_ring_glow != null:
+  _oath_ring_glow.position = center - _oath_ring_glow.size * 0.5
+
+func _update_ring_drag(design_pos: Vector2) -> void:
+ var target_y: float = clampf(design_pos.y + _oath_ring_drag_offset.y, OATH_RING_TARGET_CENTER.y, OATH_RING_START_CENTER.y + 28.0)
+ var target_x: float = clampf(lerpf(design_pos.x + _oath_ring_drag_offset.x, OATH_RING_TARGET_CENTER.x, 0.72), OATH_RING_TARGET_CENTER.x - 52.0, OATH_RING_TARGET_CENTER.x + 52.0)
+ var progress: float = clampf((OATH_RING_START_CENTER.y - target_y) / maxf(1.0, OATH_RING_START_CENTER.y - OATH_RING_TARGET_CENTER.y), 0.0, 1.0)
+ _set_oath_ring_center(Vector2(target_x, target_y))
+ var s: float = lerpf(1.0, 0.74, progress)
+ _oath_ring.scale = Vector2(s, s)
+ if _oath_ring_glow != null:
+  _oath_ring_glow.scale = Vector2.ONE * lerpf(1.0, 1.45, progress)
+  _oath_ring_glow.modulate.a = lerpf(0.65, 1.0, progress)
+ if target_y <= OATH_RING_TARGET_CENTER.y + 24.0:
+  _complete_ring_wear()
+
+func _release_ring_drag() -> void:
+ _oath_ring_dragging = false
+ if not _oath_wear_active or _oath_wear_completing: return
+ var tw := create_tween().set_parallel(true)
+ var start_top := OATH_RING_START_CENTER - _oath_ring.size * 0.5
+ tw.tween_property(_oath_ring, "position", start_top, 0.28).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+ tw.tween_property(_oath_ring, "scale", Vector2.ONE, 0.28)
+ if _oath_ring_glow != null:
+  tw.tween_property(_oath_ring_glow, "position", OATH_RING_START_CENTER - _oath_ring_glow.size * 0.5, 0.28).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+  tw.tween_property(_oath_ring_glow, "scale", Vector2.ONE, 0.28)
+
+func _animate_ring_wear_keyboard() -> void:
+ if not _oath_wear_active or _oath_wear_completing: return
+ _oath_wear_completing = true
+ _oath_ring_dragging = false
+ if _oath_drag_guide != null: _oath_drag_guide.hide()
+ var tw := create_tween().set_parallel(true)
+ var target_top := OATH_RING_TARGET_CENTER - _oath_ring.size * 0.5
+ tw.tween_property(_oath_ring, "position", target_top, 0.65).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+ tw.tween_property(_oath_ring, "scale", Vector2(0.74, 0.74), 0.65)
+ if _oath_ring_glow != null:
+  tw.tween_property(_oath_ring_glow, "position", OATH_RING_TARGET_CENTER - _oath_ring_glow.size * 0.5, 0.65).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+  tw.tween_property(_oath_ring_glow, "scale", Vector2(1.45, 1.45), 0.65)
+ tw.chain().tween_callback(func():
+  _oath_wear_completing = false
+  _complete_ring_wear()
+ )
+
+func _complete_ring_wear() -> void:
+ if not _oath_wear_active or _oath_wear_completing: return
+ _oath_wear_completing = true
+ _oath_ring_dragging = false
+ if _oath_drag_guide != null: _oath_drag_guide.hide()
+ _set_oath_ring_center(OATH_RING_TARGET_CENTER)
+ _oath_ring.scale = Vector2(0.74, 0.74)
+ _oath_burst.position = OATH_RING_TARGET_CENTER - _oath_burst.size * 0.5
+ _oath_burst.show()
+ _oath_burst.scale = Vector2(0.35, 0.35)
+ _oath_burst.modulate.a = 1.0
+ _trigger_flash(Color(1.0, 0.98, 0.90, 0.78), 0.95)
+ _play_oath_audio(_oath_sfx, "sfx_oath_ring.ogg", -2.0)
+ _play_oath_audio(_oath_bell, "sfx_oath_bell.ogg", -3.5)
+ if _oath_tween != null: _oath_tween.kill()
+ _oath_tween = create_tween().set_parallel(true)
+ _oath_tween.tween_property(_oath_burst, "scale", Vector2(1.85, 1.85), 1.35).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+ _oath_tween.tween_property(_oath_burst, "modulate:a", 0.0, 1.45)
+ if _oath_ring_glow != null:
+  _oath_tween.tween_property(_oath_ring_glow, "scale", Vector2(2.4, 2.4), 0.95)
+  _oath_tween.tween_property(_oath_ring_glow, "modulate:a", 0.0, 1.05)
+ _oath_tween.chain().tween_interval(0.35)
+ _oath_tween.chain().tween_property(_oath_hand, "modulate:a", 0.0, 0.5)
+ _oath_tween.parallel().tween_property(_oath_ring, "modulate:a", 0.0, 0.5)
+ if _oath_wear_backdrop != null:
+  _oath_tween.parallel().tween_property(_oath_wear_backdrop, "modulate:a", 0.0, 0.5)
+ _oath_tween.chain().tween_callback(func():
+  _oath_hand.hide()
+  _oath_ring.hide()
+  if _oath_wear_backdrop != null: _oath_wear_backdrop.hide()
+  if _oath_ring_glow != null: _oath_ring_glow.hide()
+  _oath_burst.hide()
+  _oath_wear_active = false
+  _oath_wear_completing = false
+  _refresh_buttons()
+  if not _closing:
+   _show_line(_index + 1)
+ )
 
 func _update_oath_particles(delta: float) -> void:
  if _oath_rays != null and _oath_rays.visible:
   _oath_rays.modulate.a = 0.42 + 0.14 * sin(_visual_time * 1.4)
  if _oath_veil != null and _oath_veil.visible:
   _oath_veil.modulate.a = 0.30 + 0.08 * sin(_visual_time * 1.1 + 0.8)
- if _oath_vows_badge != null and _oath_vows_badge.visible:
-  var pulse = 1.0 + 0.045 * sin(_visual_time * 3.0)
-  _oath_vows_badge.scale = Vector2.ONE * pulse
+ if _oath_wear_active and not _oath_wear_completing:
+  if _oath_hand != null and _oath_hand.visible and (_oath_tween == null or not _oath_tween.is_running()):
+   _oath_hand.position.y = OATH_HAND_RECT.position.y + sin(_visual_time * 1.8) * 4.5
+  if not _oath_ring_dragging and _oath_ring != null and _oath_ring.visible and (_oath_tween == null or not _oath_tween.is_running()):
+   var bob: float = sin(_visual_time * 2.8) * 6.0
+   _set_oath_ring_center(OATH_RING_START_CENTER + Vector2(0.0, bob))
+   var pulse: float = 1.0 + 0.055 * sin(_visual_time * 3.4)
+   _oath_ring.scale = Vector2(pulse, pulse)
+   if _oath_ring_glow != null:
+    _oath_ring_glow.scale = Vector2.ONE * (0.95 + 0.16 * sin(_visual_time * 3.4))
+    _oath_ring_glow.modulate.a = 0.62 + 0.24 * sin(_visual_time * 3.4)
+  for i in _oath_drag_arrows.size():
+   var arrow: Label = _oath_drag_arrows[i]
+   var phase: float = fmod(_visual_time * 1.8 - i * 0.26, 1.0)
+   if phase < 0.0: phase += 1.0
+   arrow.modulate.a = 0.18 + 0.82 * sin(phase * PI)
  if _oath_feathers_active:
   for item in _oath_feathers:
    item.y += item.speed * delta
-   if item.y > DESIGN.y + 80.0:
-    item.y = -80.0
+   var margin: float = float(item.get("size", 120.0)) + 40.0
+   if item.y > DESIGN.y + margin:
+    item.y = -margin
    var n: TextureRect = item.node
    n.position = Vector2(item.base_x + sin(_visual_time * item.freq + item.phase) * item.amp, item.y)
    n.rotation += item.rot_speed * delta
@@ -1122,12 +1539,14 @@ func _apply_oath_stage(stage: String) -> void:
    _oath_ringbox.show()
    _oath_ringbox.modulate.a = 1.0
    _oath_ringbox.scale = Vector2(0.92, 0.92)
+   var box_center: Vector2 = _oath_ringbox.position + _oath_ringbox.size * 0.5
+   _oath_burst.position = box_center - _oath_burst.size * 0.5
    _oath_burst.show()
-   _oath_burst.modulate.a = 0.95
-   _oath_burst.scale = Vector2(0.6, 0.6)
+   _oath_burst.modulate.a = 0.92
+   _oath_burst.scale = Vector2(0.45, 0.45)
    _oath_tween.tween_property(_oath_ringbox, "scale", Vector2(1.06, 1.06), 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-   _oath_tween.tween_property(_oath_burst, "scale", Vector2(1.35, 1.35), 0.9)
-   _oath_tween.tween_property(_oath_burst, "modulate:a", 0.0, 0.95)
+   _oath_tween.tween_property(_oath_burst, "scale", Vector2(1.05, 1.05), 0.85)
+   _oath_tween.tween_property(_oath_burst, "modulate:a", 0.0, 0.9)
    _play_oath_audio(_oath_sfx, "sfx_oath_ring.ogg", -3.0)
   "clear_ringbox":
    _oath_tween.tween_property(_oath_ringbox, "modulate:a", 0.0, 0.45)
@@ -1142,7 +1561,7 @@ func _apply_oath_stage(stage: String) -> void:
    _oath_tween.chain().tween_property(_oath_door_light, "modulate:a", 0.0, 0.65)
    _oath_tween.chain().tween_callback(_oath_door_light.hide)
    _oath_bgm_active = true
-   _play_oath_audio(_oath_bgm, "bgm_oath.ogg", -11.0)
+   _play_oath_audio(_oath_bgm, "bgm_oath.ogg", -9.5)
   "church_feathers":
    _oath_ringbox.hide()
    _oath_rays.show()
@@ -1150,58 +1569,59 @@ func _apply_oath_stage(stage: String) -> void:
    _oath_veil.show()
    _oath_veil.modulate.a = 0.0
    _oath_feathers_root.show()
+   _oath_feathers_root.modulate.a = 1.0
    _oath_feathers_active = true
    _oath_tween.tween_property(_oath_rays, "modulate:a", 0.45, 0.9)
    _oath_tween.tween_property(_oath_veil, "modulate:a", 0.30, 1.1)
-  "certificate_preview":
-   _oath_cert.show()
-   _oath_bowknot.hide()
-   _oath_cert.modulate.a = 0.0
-   _oath_cert.scale = Vector2(0.94, 0.94)
-   _oath_tween.tween_property(_oath_cert, "modulate:a", 0.72, 0.7)
-   _oath_tween.tween_property(_oath_cert, "scale", Vector2.ONE, 0.7)
-  "oath_prompt":
-   _oath_cert.hide()
-   _oath_vows_badge.show()
-   _oath_vows_badge.modulate.a = 0.0
+  "ring_wear_interactive":
+   _oath_ringbox.hide()
+   _portrait.visible = false
+   _oath_wear_active = true
+   _oath_wear_completing = false
+   _oath_ring_dragging = false
+   _skip = false
+   if _oath_wear_backdrop != null:
+    _oath_wear_backdrop.show()
+    _oath_wear_backdrop.modulate.a = 0.0
+    _oath_tween.tween_property(_oath_wear_backdrop, "modulate:a", 1.0, 0.35)
+   _oath_hand.show()
+   _oath_hand.modulate.a = 0.0
+   _oath_hand.position = OATH_HAND_RECT.position - Vector2(0.0, 60.0)
+   _oath_hand.scale = Vector2.ONE
    _oath_ring.show()
-   _oath_ring.position = Vector2(810, 110)
-   _oath_ring.scale = Vector2(0.75, 0.75)
    _oath_ring.modulate.a = 0.0
-   _oath_tween.tween_property(_oath_vows_badge, "modulate:a", 0.96, 0.5)
-   _oath_tween.tween_property(_oath_ring, "modulate:a", 0.92, 0.6)
-  "ring_wear_climax":
-   _oath_vows_badge.hide()
-   _oath_ring.show()
-   _oath_ring.position = Vector2(810, 120)
-   _oath_ring.scale = Vector2(1.15, 1.15)
-   _oath_ring.modulate.a = 1.0
-   _oath_burst.show()
-   _oath_burst.scale = Vector2(0.4, 0.4)
-   _oath_burst.modulate.a = 1.0
-   _oath_tween.tween_property(_oath_ring, "position:y", 270.0, 0.65).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-   _oath_tween.tween_property(_oath_ring, "scale", Vector2(0.88, 0.88), 0.65)
-   _oath_tween.tween_property(_oath_burst, "scale", Vector2(1.8, 1.8), 1.35)
-   _oath_tween.tween_property(_oath_burst, "modulate:a", 0.0, 1.45)
-   _oath_tween.chain().tween_property(_oath_ring, "modulate:a", 0.0, 0.5)
-   _oath_tween.chain().tween_callback(_oath_ring.hide)
-   _play_oath_audio(_oath_sfx, "sfx_oath_ring.ogg", -2.5)
-   _play_oath_audio(_oath_bell, "sfx_oath_bell.ogg", -4.0)
-  "oath_signed":
-   _oath_ring.hide()
-   _oath_cert.show()
-   _oath_cert.modulate.a = 0.0
-   _oath_cert.scale = Vector2(0.95, 0.95)
-   _oath_bowknot.show()
-   _oath_bowknot.scale = Vector2(1.45, 1.45)
-   _oath_bowknot.modulate.a = 0.0
-   _oath_tween.tween_property(_oath_cert, "modulate:a", 0.96, 0.6)
-   _oath_tween.tween_property(_oath_cert, "scale", Vector2.ONE, 0.6)
-   _oath_tween.tween_property(_oath_bowknot, "modulate:a", 1.0, 0.5).set_delay(0.25)
-   _oath_tween.tween_property(_oath_bowknot, "scale", Vector2.ONE, 0.5).set_delay(0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+   _oath_ring.scale = Vector2(0.88, 0.88)
+   _set_oath_ring_center(OATH_RING_START_CENTER + Vector2(0.0, 26.0))
+   if _oath_ring_glow != null:
+    _oath_ring_glow.show()
+    _oath_ring_glow.modulate.a = 0.0
+    _oath_ring_glow.scale = Vector2(0.75, 0.75)
+   if _oath_drag_guide != null:
+    _oath_drag_guide.visible = not _hidden
+    _oath_drag_guide.modulate.a = 0.0
+    _oath_drag_hint.text = _copy("wear_ring")
+   _oath_tween.tween_property(_oath_hand, "modulate:a", 1.0, 0.42)
+   _oath_tween.tween_property(_oath_hand, "position", OATH_HAND_RECT.position, 0.48).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+   _oath_tween.tween_property(_oath_ring, "modulate:a", 1.0, 0.4).set_delay(0.08)
+   _oath_tween.tween_property(_oath_ring, "position", OATH_RING_START_CENTER - _oath_ring.size * 0.5, 0.45).set_delay(0.08).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+   _oath_tween.tween_property(_oath_ring, "scale", Vector2.ONE, 0.4).set_delay(0.08)
+   if _oath_ring_glow != null:
+    _oath_tween.tween_property(_oath_ring_glow, "modulate:a", 0.80, 0.4).set_delay(0.08)
+    _oath_tween.tween_property(_oath_ring_glow, "position", OATH_RING_START_CENTER - _oath_ring_glow.size * 0.5, 0.45).set_delay(0.08)
+    _oath_tween.tween_property(_oath_ring_glow, "scale", Vector2.ONE, 0.4).set_delay(0.08)
+   if _oath_drag_guide != null:
+    _oath_tween.tween_property(_oath_drag_guide, "modulate:a", 1.0, 0.35).set_delay(0.18)
+   _refresh_buttons()
   "oath_end":
    _oath_bgm_active = false
-   _oath_tween.tween_property(_oath_cert, "modulate:a", 0.0, 0.65)
+   _oath_wear_active = false
+   _oath_wear_completing = false
+   _oath_ring_dragging = false
+   if _oath_wear_backdrop != null: _oath_wear_backdrop.hide()
+   if _oath_drag_guide != null: _oath_drag_guide.hide()
+   if _oath_hand != null: _oath_hand.hide()
+   if _oath_ring != null: _oath_ring.hide()
+   if _oath_ring_glow != null: _oath_ring_glow.hide()
    _oath_tween.tween_property(_oath_rays, "modulate:a", 0.0, 0.85)
    _oath_tween.tween_property(_oath_veil, "modulate:a", 0.0, 0.85)
    _oath_tween.tween_property(_oath_feathers_root, "modulate:a", 0.0, 0.95)
@@ -1211,7 +1631,6 @@ func _apply_oath_stage(stage: String) -> void:
     _oath_feathers_active = false
     _oath_feathers_root.hide()
     _oath_feathers_root.modulate.a = 1.0
-    _oath_cert.hide()
     _oath_rays.hide()
     _oath_veil.hide()
     _oath_bgm.stop()
