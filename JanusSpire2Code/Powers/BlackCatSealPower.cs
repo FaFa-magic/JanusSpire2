@@ -1,4 +1,5 @@
 using JanusSpire2.JanusSpire2Code.Cards.Uncommon;
+using JanusSpire2.JanusSpire2Code.Nodes.Vfx;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -193,6 +194,8 @@ public sealed class BlackCatSealPower : JanusPowerModel, IHealthBarForecastSourc
         {
             await breakAndRun.BeforeBlackCatSealDamage(choiceContext);
         }
+
+        NBlackCatLaughVfx.Play(Owner);
 
         var dmg = new DamageVar(Amount * 2, ValueProp.Unpowered);
         await CreatureCmd.Damage(choiceContext, Owner, dmg, Owner);

@@ -1,5 +1,6 @@
 using JanusSpire2.JanusSpire2Code.Characters;
 using JanusSpire2.JanusSpire2Code.Keywords;
+using JanusSpire2.JanusSpire2Code.Nodes.Vfx;
 using JanusSpire2.JanusSpire2Code.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -85,6 +86,7 @@ public sealed class AngelGlory() : JanusRecordCardModel(0, CardType.Skill, CardR
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        NAngelGloryVfx.Play(Owner.Creature);
         await PowerCmd.Apply<AngelGloryPower>(
             choiceContext,
             Owner.Creature,

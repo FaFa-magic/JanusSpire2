@@ -1,5 +1,6 @@
 using JanusSpire2.JanusSpire2Code.Characters;
 using JanusSpire2.JanusSpire2Code.Keywords;
+using JanusSpire2.JanusSpire2Code.Nodes.Vfx;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -30,6 +31,19 @@ public sealed class Colorful() : JanusCardModel(3, CardType.Power, CardRarity.Ra
         }
 
         return playCount + 1;
+    }
+
+    public override Task AfterModifyingCardPlayCount(CardModel card)
+    {
+        if (Pile?.Type == MainFile.Diary &&
+            card.Owner == Owner &&
+            card.Pool != ModelDb.CardPool<JanusCardPool>() &&
+            ReferenceEquals(Pile.Cards.OfType<Colorful>().FirstOrDefault(), this))
+        {
+            NColorfulConfettiVfx.Play(Owner.Creature);
+        }
+
+        return Task.CompletedTask;
     }
     
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);

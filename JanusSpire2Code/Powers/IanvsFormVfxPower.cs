@@ -1,8 +1,6 @@
 using Godot;
 using JanusSpire2.JanusSpire2Code.Nodes;
-using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
@@ -11,7 +9,7 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace JanusSpire2.JanusSpire2Code.Powers;
 
 /// <summary>
-/// Hidden combat state for Ianus Form's persistent flower VFX.
+/// Hidden combat state for Ianus Form's persistent translucent angel wings and sacred light VFX.
 /// The gameplay card remains unchanged; this power only owns and triggers presentation.
 /// </summary>
 public sealed class IanvsFormVfxPower : JanusPowerModel
@@ -49,10 +47,17 @@ public sealed class IanvsFormVfxPower : JanusPowerModel
         CardModel? cardSource)
     {
         // Form holders intentionally display only one form at a time. If another form
-        // replaced this VFX, playing Ianus Form again makes its flowers current again.
-        if (power == this && Vfx is null)
+        // replaced this VFX, playing Ianus Form again restores the angel wings and sacred light.
+        if (power == this)
         {
-            Vfx = NIanvsFormVfx.Create(Owner);
+            if (Vfx is null)
+            {
+                Vfx = NIanvsFormVfx.Create(Owner);
+            }
+            else
+            {
+                Vfx.OnEffectTriggered();
+            }
         }
 
         return Task.CompletedTask;
@@ -61,16 +66,6 @@ public sealed class IanvsFormVfxPower : JanusPowerModel
     public override Task AfterRemoved(Creature oldOwner)
     {
         Vfx?.SetActive(false);
-        return Task.CompletedTask;
-    }
-
-    public override Task AfterCardGeneratedForCombat(CardModel card, Player? creator)
-    {
-        if (creator == Owner.Player && !Owner.IsDead)
-        {
-            Vfx?.GrowFlower();
-        }
-
         return Task.CompletedTask;
     }
 }

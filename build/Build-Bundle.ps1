@@ -114,7 +114,9 @@ function Export-Pack([string] $Project, [string] $DataDir, [string] $RitsuVersio
         (Select-String -LiteralPath $log -Quiet -Pattern '^ERROR:|^SCRIPT ERROR:|^System\.\w+Exception:')) {
         throw "Godot export failed (exit $LASTEXITCODE). See $log."
     }
-    & (Join-Path $root 'tools/Finalize-ModPack.ps1') -PackPath $Destination -Patch:([bool] $BasePack)
+    $finalizeArgs = @{ PackPath = $Destination; Patch = [bool]$BasePack }
+    if ($BasePack) { $finalizeArgs['BasePackPath'] = $BasePack }
+    & (Join-Path $root 'tools/Finalize-ModPack.ps1') @finalizeArgs
 }
 
 $replaced = $false

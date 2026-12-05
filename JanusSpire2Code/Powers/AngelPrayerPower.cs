@@ -1,4 +1,5 @@
-﻿using MegaCrit.Sts2.Core.Commands;
+﻿using JanusSpire2.JanusSpire2Code.Nodes.Vfx;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 
@@ -46,6 +47,7 @@ public sealed class AngelPrayerPower : JanusPowerModel
         if (player == Owner.Player && Amount > 0)
         {
             Flash();
+            NAngelPrayerVfx.Play(Owner, compactExtraTurnPulse: true);
             IsTakingGrantedExtraTurn = true;
         }
 

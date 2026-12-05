@@ -1,5 +1,6 @@
 ﻿using MegaCrit.Sts2.Core.Entities.Cards;
 using JanusSpire2.JanusSpire2Code.Keywords;
+using JanusSpire2.JanusSpire2Code.Nodes.Vfx;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -22,6 +23,8 @@ public sealed class FlowerCrossing() : JanusCardModel(0, CardType.Skill, CardRar
         {
             return;
         }
+
+        NFlowerCrossingVfx.Play(Owner.Creature);
 
         List<CardModel> generatedCards = CardFactory.GetForCombat(
             Owner,

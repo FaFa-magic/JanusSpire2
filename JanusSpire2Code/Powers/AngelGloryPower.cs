@@ -1,4 +1,5 @@
-﻿using MegaCrit.Sts2.Core.Commands;
+﻿using JanusSpire2.JanusSpire2Code.Nodes.Vfx;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -48,6 +49,8 @@ public sealed class AngelGloryPower : JanusPowerModel
             return Task.CompletedTask;
         }
         internalData.commandToModify = command;
+        Flash();
+        NAngelGloryVfx.Play(base.Owner, unleashAttackPulse: true);
         return Task.CompletedTask;
     }
 

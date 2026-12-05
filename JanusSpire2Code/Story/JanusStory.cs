@@ -444,10 +444,10 @@ public sealed class JanusStoryEpochRevealedPatch : IPatchMethod
     ];
 
     [HarmonyPostfix]
-    public static void Postfix(string id, ref bool __result)
+    public static void Postfix(string __0, ref bool __result)
     {
-        if (JanusStoryView.AllEpochIds.Contains(id))
-            __result = JanusStoryProgress.IsEpochRevealed(id);
+        if (JanusStoryView.AllEpochIds.Contains(__0))
+            __result = JanusStoryProgress.IsEpochRevealed(__0);
     }
 }
 

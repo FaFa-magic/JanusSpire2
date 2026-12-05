@@ -1,4 +1,5 @@
 ﻿using JanusSpire2.JanusSpire2Code.Cards.Status;
+using JanusSpire2.JanusSpire2Code.Nodes.Vfx;
 using JanusSpire2.JanusSpire2Code.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -53,6 +54,11 @@ public sealed class RipplingBlueWaves() : JanusCardModel(2, CardType.Attack, Car
             {
                 hitCount++;
             }
+        }
+
+        if (hitCount > 0 && CombatState.HittableEnemies.Count > 0)
+        {
+            NRipplingWavesVfx.Play(CombatState.HittableEnemies);
         }
 
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
