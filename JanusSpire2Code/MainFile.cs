@@ -175,6 +175,7 @@ public static class MainFile
 		patcher.RegisterPatch<JanusBattleRewardsProceedShowPatch>();
 		patcher.RegisterPatch<JanusBattleRewardsProceedHidePatch>();
 		patcher.RegisterPatch<JanusBattleRewardsHoverTipPatch>();
+		patcher.RegisterPatch<JanusArchitectDialogueVfxPatch>();
 
 		JanusWorkshopVoteUi.Register(patcher);
 		Story.JanusStoryRegistration.Register(patcher);

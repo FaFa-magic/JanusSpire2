@@ -168,10 +168,10 @@ public class JanusCharacter : ModCharacterTemplate<JanusCardPool, JanusRelicPool
 	 }
 	 
 	 public override List<string> GetArchitectAttackVfx() => [
-		 "vfx/vfx_attack_blunt",
-		 "vfx/vfx_heavy_blunt",
+		 "vfx/vfx_starry_impact",
 		 "vfx/vfx_attack_slash",
-		 "vfx/vfx_bloody_impact",
-		 "vfx/vfx_rock_shatter"
+		 "vfx/vfx_attack_lightning",
+		 "vfx/vfx_heavy_blunt",
+		 "vfx/vfx_attack_blunt"
 	 ];
 }
