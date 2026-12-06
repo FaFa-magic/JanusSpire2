@@ -1,10 +1,12 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Texture2D" uid="uid://b4ffylh" path="res://images/atlases/ui_atlas.sprites/settings_tiny_left_arrow.tres" id="1_left"]
 [ext_resource type="Texture2D" uid="uid://kjsi4o" path="res://images/atlases/ui_atlas.sprites/settings_tiny_right_arrow.tres" id="2_right"]
 [ext_resource type="FontVariation" uid="uid://ux4d708e7mk6" path="res://themes/kreon_bold_glyph_space_one.tres" id="3_font"]
 [ext_resource type="Texture2D" uid="uid://bxngoh7qrw8fa" path="res://images/ui/tiny_nine_patch.png" id="4_bg"]
 [ext_resource type="Script" path="res://JanusSpire2Code/Nodes/JanusBgSelectPanel.cs" id="5_script"]
+[ext_resource type="Texture2D" path="res://images/atlases/ui_atlas.sprites/checkbox_unticked.tres" id="6_unticked"]
+[ext_resource type="Texture2D" path="res://images/atlases/ui_atlas.sprites/checkbox_ticked.tres" id="7_ticked"]
 
 [node name="JanusBgSelectPanel" type="Control"]
 layout_mode = 3
@@ -16,22 +18,28 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("5_script")
 
-[node name="PanelFrame" type="MarginContainer" parent="."]
+[node name="Stack" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -242.0
-offset_top = -78.0
+offset_left = -228.0
+offset_top = -120.0
 offset_right = -28.0
-offset_bottom = -32.0
+offset_bottom = -24.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
+theme_override_constants/separation = 6
 
-[node name="Background" type="NinePatchRect" parent="PanelFrame"]
+[node name="BgRowFrame" type="MarginContainer" parent="Stack"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Background" type="NinePatchRect" parent="Stack/BgRowFrame"]
 modulate = Color(0, 0, 0, 0.5)
 layout_mode = 2
 mouse_filter = 2
@@ -41,21 +49,21 @@ patch_margin_top = 12
 patch_margin_right = 12
 patch_margin_bottom = 12
 
-[node name="ContentMargin" type="MarginContainer" parent="PanelFrame"]
+[node name="ContentMargin" type="MarginContainer" parent="Stack/BgRowFrame"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 5
+theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 5
+theme_override_constants/margin_bottom = 4
 
-[node name="Row" type="HBoxContainer" parent="PanelFrame/ContentMargin"]
+[node name="Row" type="HBoxContainer" parent="Stack/BgRowFrame/ContentMargin"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 alignment = 1
 
-[node name="LeftArrow" type="TextureButton" parent="PanelFrame/ContentMargin/Row"]
+[node name="LeftArrow" type="TextureButton" parent="Stack/BgRowFrame/ContentMargin/Row"]
 custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -67,9 +75,10 @@ texture_hover = ExtResource("1_left")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="BgLabel" type="Label" parent="PanelFrame/ContentMargin/Row"]
+[node name="BgLabel" type="Label" parent="Stack/BgRowFrame/ContentMargin/Row"]
 custom_minimum_size = Vector2(96, 32)
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.964706, 0.886275, 1)
@@ -84,7 +93,7 @@ text = "切换背景"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RightArrow" type="TextureButton" parent="PanelFrame/ContentMargin/Row"]
+[node name="RightArrow" type="TextureButton" parent="Stack/BgRowFrame/ContentMargin/Row"]
 custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -95,3 +104,88 @@ texture_pressed = ExtResource("2_right")
 texture_hover = ExtResource("2_right")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="HideUiRowFrame" type="MarginContainer" parent="Stack"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Background" type="NinePatchRect" parent="Stack/HideUiRowFrame"]
+modulate = Color(0, 0, 0, 0.5)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_bg")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="ContentMargin" type="MarginContainer" parent="Stack/HideUiRowFrame"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 4
+
+[node name="Row" type="HBoxContainer" parent="Stack/HideUiRowFrame/ContentMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="CheckboxHolder" type="Control" parent="Stack/HideUiRowFrame/ContentMargin/Row"]
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+pivot_offset = Vector2(17, 17)
+mouse_filter = 2
+
+[node name="Unticked" type="TextureRect" parent="Stack/HideUiRowFrame/ContentMargin/Row/CheckboxHolder"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_unticked")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ticked" type="TextureRect" parent="Stack/HideUiRowFrame/ContentMargin/Row/CheckboxHolder"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_ticked")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HideUiLabel" type="Label" parent="Stack/HideUiRowFrame/ContentMargin/Row"]
+custom_minimum_size = Vector2(88, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.964706, 0.886275, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.35)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.45)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 22
+text = "隐藏UI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HideUiHitbox" type="TextureButton" parent="Stack/HideUiRowFrame"]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+ignore_texture_size = true

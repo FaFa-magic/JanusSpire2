@@ -152,8 +152,14 @@ internal static class JanusSkinSelectPanelController
 		bgPanel.ShowForScreen(screen);
 	}
 
-	private static void HideBgPanel(Control screen) =>
-		screen.GetNodeOrNull<JanusBgSelectPanel>(BgPanelName)?.Hide();
+	private static void HideBgPanel(Control screen)
+	{
+		if (screen.GetNodeOrNull<JanusBgSelectPanel>(BgPanelName) is { } bgPanel)
+		{
+			bgPanel.ResetUiHidden();
+			bgPanel.Hide();
+		}
+	}
 
 	private static Control? GetPanelParent(Control screen) => screen switch
 	{

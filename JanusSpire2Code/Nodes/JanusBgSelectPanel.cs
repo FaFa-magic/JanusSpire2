@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Godot;
 using JanusSpire2.JanusSpire2Code.Configs;
 using MegaCrit.Sts2.Core.Commands;
@@ -11,11 +12,14 @@ namespace JanusSpire2.JanusSpire2Code.Nodes;
 public partial class JanusBgSelectPanel : Control
 {
 	private const string SwitchBgLocKey = "JANUS_SPIRE2_CHARACTER_JANUS_CHARACTER.switchBg";
+	private const string HideUiLocKey = "JANUS_SPIRE2_CHARACTER_JANUS_CHARACTER.hideUi";
 	private const string ClickSfx = "event:/sfx/ui/clicks/ui_click";
 	private const string HoverSfx = "event:/sfx/ui/clicks/ui_hover";
+	private const string CheckboxOnSfx = "event:/sfx/ui/clicks/ui_checkbox_on";
+	private const string CheckboxOffSfx = "event:/sfx/ui/clicks/ui_checkbox_off";
 
 	private const float DefaultRightMargin = 28f;
-	private const float DefaultBottomMargin = 32f;
+	private const float DefaultBottomMargin = 24f;
 	private const float CompactBottomMargin = 6f;
 
 	private static readonly JanusCharSelectBgStyle[] BgStyles =
@@ -27,13 +31,22 @@ public partial class JanusBgSelectPanel : Control
 	private static readonly Color ArrowDefaultColor = new(0.92f, 0.92f, 0.92f, 1f);
 	private static readonly Color ArrowHoverColor = new(1.20f, 1.15f, 1.02f, 1f);
 	private static readonly Color ArrowPressColor = new(0.75f, 0.75f, 0.75f, 1f);
+	private static readonly Color LabelCreamColor = new(1f, 0.964706f, 0.886275f, 1f);
+	private static readonly Color LabelActiveGoldColor = new(1f, 0.905f, 0.62f, 1f);
 	private static readonly Vector2 ArrowHoverScale = new(1.12f, 1.12f);
 	private static readonly Vector2 ArrowPressScale = new(0.94f, 0.94f);
+	private static readonly Vector2 CheckboxHoverScale = new(1.10f, 1.10f);
+	private static readonly Vector2 CheckboxPressScale = new(0.93f, 0.93f);
 
-	private MarginContainer _panelFrame = null!;
+	private VBoxContainer _stack = null!;
 	private TextureButton _leftArrow = null!;
 	private TextureButton _rightArrow = null!;
-	private Label _label = null!;
+	private Label _bgLabel = null!;
+	private Control _checkboxHolder = null!;
+	private TextureRect _untickedIcon = null!;
+	private TextureRect _tickedIcon = null!;
+	private Label _hideUiLabel = null!;
+	private TextureButton _hideUiHitbox = null!;
 	private Font _defaultFont = null!;
 	private string? _renderedLanguage;
 
@@ -43,18 +56,27 @@ public partial class JanusBgSelectPanel : Control
 	private Tween? _leftTween;
 	private Tween? _rightTween;
 	private Tween? _labelTween;
+	private Tween? _hideUiTween;
 	private bool _interactable = true;
+	private bool _uiHidden;
+	private readonly List<CanvasItem> _hiddenUiNodes = [];
 
 	public override void _Ready()
 	{
-		_panelFrame = GetNode<MarginContainer>("PanelFrame");
-		_leftArrow = GetNode<TextureButton>("PanelFrame/ContentMargin/Row/LeftArrow");
-		_rightArrow = GetNode<TextureButton>("PanelFrame/ContentMargin/Row/RightArrow");
-		_label = GetNode<Label>("PanelFrame/ContentMargin/Row/BgLabel");
-		_defaultFont = _label.GetThemeFont("font");
+		_stack = GetNode<VBoxContainer>("Stack");
+		_leftArrow = GetNode<TextureButton>("Stack/BgRowFrame/ContentMargin/Row/LeftArrow");
+		_rightArrow = GetNode<TextureButton>("Stack/BgRowFrame/ContentMargin/Row/RightArrow");
+		_bgLabel = GetNode<Label>("Stack/BgRowFrame/ContentMargin/Row/BgLabel");
+		_checkboxHolder = GetNode<Control>("Stack/HideUiRowFrame/ContentMargin/Row/CheckboxHolder");
+		_untickedIcon = GetNode<TextureRect>("Stack/HideUiRowFrame/ContentMargin/Row/CheckboxHolder/Unticked");
+		_tickedIcon = GetNode<TextureRect>("Stack/HideUiRowFrame/ContentMargin/Row/CheckboxHolder/Ticked");
+		_hideUiLabel = GetNode<Label>("Stack/HideUiRowFrame/ContentMargin/Row/HideUiLabel");
+		_hideUiHitbox = GetNode<TextureButton>("Stack/HideUiRowFrame/HideUiHitbox");
+		_defaultFont = _bgLabel.GetThemeFont("font");
 
 		ConfigureArrow(_leftArrow, -1);
 		ConfigureArrow(_rightArrow, 1);
+		ConfigureHideUiToggle();
 
 		_viewport = GetViewport();
 		if (GodotObject.IsInstanceValid(_viewport))
@@ -65,14 +87,19 @@ public partial class JanusBgSelectPanel : Control
 			_rootWindow.SizeChanged += OnViewportSizeChanged;
 
 		RefreshLocalizedText();
+		UpdateHideUiVisuals();
 		CallDeferred(MethodName.UpdateSafePosition);
 	}
 
 	public override void _ExitTree()
 	{
+		ResetUiHidden();
+		DetachHostScreenSignal();
+
 		_leftTween?.Kill();
 		_rightTween?.Kill();
 		_labelTween?.Kill();
+		_hideUiTween?.Kill();
 
 		if (GodotObject.IsInstanceValid(_viewport))
 			_viewport!.SizeChanged -= OnViewportSizeChanged;
@@ -88,9 +115,18 @@ public partial class JanusBgSelectPanel : Control
 
 	internal void ShowForScreen(Control hostScreen)
 	{
-		_hostScreen = hostScreen;
+		if (!ReferenceEquals(_hostScreen, hostScreen))
+		{
+			ResetUiHidden();
+			DetachHostScreenSignal();
+			_hostScreen = hostScreen;
+			if (GodotObject.IsInstanceValid(_hostScreen))
+				_hostScreen.VisibilityChanged += OnHostScreenVisibilityChanged;
+		}
+
 		Visible = true;
 		RefreshLocalizedText();
+		UpdateHideUiVisuals();
 		SyncHostBackground(ReadSavedStyleSafe(), animate: false);
 		CallDeferred(MethodName.UpdateSafePosition);
 	}
@@ -98,11 +134,38 @@ public partial class JanusBgSelectPanel : Control
 	public void SetInteractable(bool interactable)
 	{
 		_interactable = interactable;
+		if (!interactable)
+			ResetUiHidden();
+
 		if (GodotObject.IsInstanceValid(_leftArrow))
 			_leftArrow.Disabled = !interactable;
 		if (GodotObject.IsInstanceValid(_rightArrow))
 			_rightArrow.Disabled = !interactable;
+		if (GodotObject.IsInstanceValid(_hideUiHitbox))
+			_hideUiHitbox.Disabled = !interactable;
 		Modulate = interactable ? Colors.White : new Color(1f, 1f, 1f, 0.5f);
+	}
+
+	internal void ResetUiHidden()
+	{
+		if (!_uiHidden && _hiddenUiNodes.Count == 0)
+			return;
+
+		_uiHidden = false;
+		RestoreHiddenUiNodes();
+		UpdateHideUiVisuals();
+	}
+
+	private void OnHostScreenVisibilityChanged()
+	{
+		if (GodotObject.IsInstanceValid(_hostScreen) && !_hostScreen!.IsVisibleInTree())
+			ResetUiHidden();
+	}
+
+	private void DetachHostScreenSignal()
+	{
+		if (GodotObject.IsInstanceValid(_hostScreen))
+			_hostScreen!.VisibilityChanged -= OnHostScreenVisibilityChanged;
 	}
 
 	private void ConfigureArrow(TextureButton arrow, int delta)
@@ -115,6 +178,154 @@ public partial class JanusBgSelectPanel : Control
 		arrow.MouseExited += () => OnArrowHoverChanged(arrow, hovered: false, isLeft: delta < 0);
 		arrow.ButtonDown += () => OnArrowDown(arrow, isLeft: delta < 0);
 		arrow.ButtonUp += () => OnArrowUp(arrow, isLeft: delta < 0);
+	}
+
+	private void ConfigureHideUiToggle()
+	{
+		_checkboxHolder.Modulate = ArrowDefaultColor;
+		_checkboxHolder.PivotOffset = _checkboxHolder.CustomMinimumSize * 0.5f;
+
+		_hideUiHitbox.Pressed += OnHideUiPressed;
+		_hideUiHitbox.MouseEntered += () => OnHideUiHoverChanged(hovered: true);
+		_hideUiHitbox.MouseExited += () => OnHideUiHoverChanged(hovered: false);
+		_hideUiHitbox.ButtonDown += OnHideUiDown;
+		_hideUiHitbox.ButtonUp += OnHideUiUp;
+	}
+
+	private void OnHideUiHoverChanged(bool hovered)
+	{
+		if (!_interactable || _hideUiHitbox.Disabled)
+			return;
+
+		if (hovered)
+			TryPlaySfx(HoverSfx);
+
+		_hideUiTween?.Kill();
+		_hideUiTween = CreateTween().SetParallel();
+		_hideUiTween.TweenProperty(_checkboxHolder, "modulate", hovered ? ArrowHoverColor : ArrowDefaultColor, hovered ? 0.08 : 0.22)
+			.SetEase(Tween.EaseType.Out)
+			.SetTrans(Tween.TransitionType.Expo);
+		_hideUiTween.TweenProperty(_checkboxHolder, "scale", hovered ? CheckboxHoverScale : Vector2.One, hovered ? 0.10 : 0.22)
+			.SetEase(Tween.EaseType.Out)
+			.SetTrans(Tween.TransitionType.Expo);
+	}
+
+	private void OnHideUiDown()
+	{
+		if (!_interactable || _hideUiHitbox.Disabled)
+			return;
+
+		_hideUiTween?.Kill();
+		_hideUiTween = CreateTween().SetParallel();
+		_hideUiTween.TweenProperty(_checkboxHolder, "modulate", ArrowPressColor, 0.06);
+		_hideUiTween.TweenProperty(_checkboxHolder, "scale", CheckboxPressScale, 0.08)
+			.SetEase(Tween.EaseType.Out)
+			.SetTrans(Tween.TransitionType.Cubic);
+	}
+
+	private void OnHideUiUp()
+	{
+		if (!_interactable || _hideUiHitbox.Disabled)
+			return;
+
+		bool hovered = _hideUiHitbox.IsHovered();
+		_hideUiTween?.Kill();
+		_hideUiTween = CreateTween().SetParallel();
+		_hideUiTween.TweenProperty(_checkboxHolder, "modulate", hovered ? ArrowHoverColor : ArrowDefaultColor, 0.14);
+		_hideUiTween.TweenProperty(_checkboxHolder, "scale", hovered ? CheckboxHoverScale : Vector2.One, 0.14)
+			.SetEase(Tween.EaseType.Out)
+			.SetTrans(Tween.TransitionType.Back);
+	}
+
+	private void OnHideUiPressed()
+	{
+		if (!_interactable || !IsVisibleInTree())
+			return;
+
+		SetUiHidden(!_uiHidden);
+		TryPlaySfx(_uiHidden ? CheckboxOnSfx : CheckboxOffSfx);
+	}
+
+	private void SetUiHidden(bool hidden)
+	{
+		if (_uiHidden == hidden)
+			return;
+
+		_uiHidden = hidden;
+		if (_uiHidden)
+			ApplyHideHostUi();
+		else
+			RestoreHiddenUiNodes();
+
+		UpdateHideUiVisuals();
+	}
+
+	private void ApplyHideHostUi()
+	{
+		RestoreHiddenUiNodes();
+		if (!GodotObject.IsInstanceValid(_hostScreen))
+			return;
+
+		Control? bgContainer =
+			_hostScreen!.GetNodeOrNull<Control>("AnimatedBg")
+			?? _hostScreen.GetNodeOrNull<Control>("%AnimatedBg");
+
+		foreach (Node child in _hostScreen.GetChildren())
+		{
+			if (ReferenceEquals(child, this))
+				continue;
+
+			if (child is not CanvasItem canvasItem || !canvasItem.Visible)
+				continue;
+
+			string childName = child.Name.ToString();
+			if (ReferenceEquals(child, bgContainer) ||
+				childName == "AnimatedBg" ||
+				childName == "StaticBg" ||
+				childName == "CharacterUnlockAnimationBackstop")
+			{
+				continue;
+			}
+
+			// On NDreadScreen, SubViewportContainer hosts AnimatedBg + GrayScaler; only hide its overlay icon if visible.
+			if (child is SubViewportContainer &&
+				GodotObject.IsInstanceValid(bgContainer) &&
+				child.IsAncestorOf(bgContainer!))
+			{
+				if (child.GetNodeOrNull<CanvasItem>("SubViewport/BigRotatingContainer") is { Visible: true } rotatingOverlay)
+				{
+					_hiddenUiNodes.Add(rotatingOverlay);
+					rotatingOverlay.Visible = false;
+				}
+				continue;
+			}
+
+			_hiddenUiNodes.Add(canvasItem);
+			canvasItem.Visible = false;
+		}
+
+		// Clear keyboard/controller focus so hidden buttons cannot be activated by keyboard/gamepad input.
+		GetViewport()?.GuiReleaseFocus();
+	}
+
+	private void RestoreHiddenUiNodes()
+	{
+		foreach (CanvasItem node in _hiddenUiNodes)
+		{
+			if (GodotObject.IsInstanceValid(node))
+				node.Visible = true;
+		}
+		_hiddenUiNodes.Clear();
+	}
+
+	private void UpdateHideUiVisuals()
+	{
+		if (GodotObject.IsInstanceValid(_untickedIcon))
+			_untickedIcon.Visible = !_uiHidden;
+		if (GodotObject.IsInstanceValid(_tickedIcon))
+			_tickedIcon.Visible = _uiHidden;
+		if (GodotObject.IsInstanceValid(_hideUiLabel))
+			_hideUiLabel.AddThemeColorOverride("font_color", _uiHidden ? LabelActiveGoldColor : LabelCreamColor);
 	}
 
 	private void OnArrowHoverChanged(TextureButton arrow, bool hovered, bool isLeft)
@@ -184,41 +395,47 @@ public partial class JanusBgSelectPanel : Control
 
 	private void PlayLabelPulse()
 	{
-		if (!GodotObject.IsInstanceValid(_label))
+		if (!GodotObject.IsInstanceValid(_bgLabel))
 			return;
 
-		_label.PivotOffset = _label.Size * 0.5f;
+		_bgLabel.PivotOffset = _bgLabel.Size * 0.5f;
 		_labelTween?.Kill();
 		_labelTween = CreateTween();
-		_labelTween.TweenProperty(_label, "scale", new Vector2(1.06f, 1.06f), 0.07)
+		_labelTween.TweenProperty(_bgLabel, "scale", new Vector2(1.06f, 1.06f), 0.07)
 			.SetEase(Tween.EaseType.Out)
 			.SetTrans(Tween.TransitionType.Quad);
-		_labelTween.TweenProperty(_label, "scale", Vector2.One, 0.14)
+		_labelTween.TweenProperty(_bgLabel, "scale", Vector2.One, 0.14)
 			.SetEase(Tween.EaseType.Out)
 			.SetTrans(Tween.TransitionType.Back);
 	}
 
 	private void RefreshLocalizedText()
 	{
-		if (!GodotObject.IsInstanceValid(_label))
+		if (!GodotObject.IsInstanceValid(_bgLabel) || !GodotObject.IsInstanceValid(_hideUiLabel))
 			return;
 
 		if (LocManager.Instance is { } locale && _renderedLanguage != locale.Language)
 		{
 			_renderedLanguage = locale.Language;
-			_label.AddThemeFontOverride("font",
-				FontManager.GetSubstituteFont(locale.Language, FontType.Bold) ?? _defaultFont);
+			Font resolvedFont = FontManager.GetSubstituteFont(locale.Language, FontType.Bold) ?? _defaultFont;
+			_bgLabel.AddThemeFontOverride("font", resolvedFont);
+			_hideUiLabel.AddThemeFontOverride("font", resolvedFont);
 		}
 
+		_bgLabel.Text = ReadLocalizedOrFallback(SwitchBgLocKey, "切换背景");
+		_hideUiLabel.Text = ReadLocalizedOrFallback(HideUiLocKey, "隐藏UI");
+	}
+
+	private static string ReadLocalizedOrFallback(string key, string fallback)
+	{
 		try
 		{
-			string localized = new LocString("characters", SwitchBgLocKey).GetFormattedText();
-			if (!string.IsNullOrWhiteSpace(localized))
-				_label.Text = localized;
+			string localized = new LocString("characters", key).GetFormattedText();
+			return string.IsNullOrWhiteSpace(localized) ? fallback : localized;
 		}
 		catch
 		{
-			_label.Text = "切换背景";
+			return fallback;
 		}
 	}
 
@@ -229,12 +446,16 @@ public partial class JanusBgSelectPanel : Control
 
 	private void UpdateSafePosition()
 	{
-		if (!IsInsideTree() || !GodotObject.IsInstanceValid(_panelFrame))
+		if (!IsInsideTree() || !GodotObject.IsInstanceValid(_stack))
 			return;
 
-		Vector2 minSize = _panelFrame.GetCombinedMinimumSize();
+		// Keep our bottom-right stack anchored steadily while UI is hidden so it never shifts under the cursor.
+		if (_uiHidden)
+			return;
+
+		Vector2 minSize = _stack.GetCombinedMinimumSize();
 		float panelW = MathF.Max(minSize.X, 200f);
-		float panelH = MathF.Max(minSize.Y, 46f);
+		float panelH = MathF.Max(minSize.Y, 94f);
 
 		float bottomMargin = DefaultBottomMargin;
 		float rightMargin = DefaultRightMargin;
@@ -259,14 +480,14 @@ public partial class JanusBgSelectPanel : Control
 			}
 		}
 
-		_panelFrame.AnchorLeft = 1f;
-		_panelFrame.AnchorRight = 1f;
-		_panelFrame.AnchorTop = 1f;
-		_panelFrame.AnchorBottom = 1f;
-		_panelFrame.OffsetLeft = -(rightMargin + panelW);
-		_panelFrame.OffsetRight = -rightMargin;
-		_panelFrame.OffsetTop = -(bottomMargin + panelH);
-		_panelFrame.OffsetBottom = -bottomMargin;
+		_stack.AnchorLeft = 1f;
+		_stack.AnchorRight = 1f;
+		_stack.AnchorTop = 1f;
+		_stack.AnchorBottom = 1f;
+		_stack.OffsetLeft = -(rightMargin + panelW);
+		_stack.OffsetRight = -rightMargin;
+		_stack.OffsetTop = -(bottomMargin + panelH);
+		_stack.OffsetBottom = -bottomMargin;
 	}
 
 	private void SyncHostBackground(JanusCharSelectBgStyle style, bool animate)
