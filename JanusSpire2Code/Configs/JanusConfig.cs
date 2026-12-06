@@ -24,7 +24,8 @@ public enum JanusCardFrameMode
 public enum JanusCharSelectBgStyle
 {
     Default = 0,
-    CloudShimmer = 1
+    CloudShimmer = 1,
+    OathCg = 2
 }
 
 public sealed class JanusConfig

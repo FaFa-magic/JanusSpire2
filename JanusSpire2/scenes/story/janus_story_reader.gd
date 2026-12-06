@@ -1117,10 +1117,12 @@ func _start_oath_cg(video_path: String, auto_duration: float = 20.0) -> void:
   _play_oath_audio(_oath_bgm, "bgm_oath.ogg", -9.5)
  _cg_video.stream = stream
  _cg_video.loop = true
- _cg_video.paused = false
+ if _cg_video.is_inside_tree():
+  _cg_video.paused = false
  _cg_video.position = Vector2(-1560, -700)
  _cg_video.size = Vector2(3360, 2800)
- _cg_video.play()
+ if _cg_video.is_inside_tree():
+  _cg_video.play()
  _cg_clip.position = Vector2(440, 180)
  _cg_clip.size = Vector2(1040, 620)
  _cg_frame_border.position = Vector2(438, 178)
@@ -1135,7 +1137,7 @@ func _start_oath_cg(video_path: String, auto_duration: float = 20.0) -> void:
 func _update_oath_cg(delta: float) -> void:
  if not _cg_active: return
  var paused_now: bool = _history_open or _confirm_open
- if _cg_video.paused != paused_now:
+ if is_instance_valid(_cg_video) and _cg_video.is_inside_tree() and _cg_video.paused != paused_now:
   _cg_video.paused = paused_now
  if paused_now: return
  _cg_time += delta
@@ -1215,7 +1217,8 @@ func _stop_oath_cg() -> void:
  _cg_expanded = false
  _cg_time = 0.0
  if is_instance_valid(_cg_video):
-  _cg_video.paused = false
+  if _cg_video.is_inside_tree() and _cg_video.paused:
+   _cg_video.paused = false
   _cg_video.stop()
  if _cg_layer != null:
   _cg_layer.hide()

@@ -8,8 +8,11 @@ namespace JanusSpire2.JanusSpire2Code.Nodes;
 public partial class JanusCharSelectBg : Control
 {
 	private const string CloudVideoPath = "res://JanusSpire2/videos/characters/char_select_bg_janus_cloud.ogv";
+	private const string OathVideoPath = "res://JanusSpire2/videos/story/chapter05/oath_cg.ogv";
 	private const float CloudWidth = 1920f;
 	private const float CloudHeight = 1080f;
+	private const float OathWidth = 1920f;
+	private const float OathHeight = 1600f;
 	private const float DefaultBaseScale = 0.3f;
 	private static readonly Vector2 DefaultBasePosition = new(916f, 491f);
 	private const float ShakeBleedFactor = 1.035f;
@@ -19,8 +22,12 @@ public partial class JanusCharSelectBg : Control
 	private Control _cloudLayer = null!;
 	private TextureRect _cloudFallback = null!;
 	private VideoStreamPlayer _cloudVideo = null!;
+	private Control _oathLayer = null!;
+	private TextureRect _oathFallback = null!;
+	private VideoStreamPlayer _oathVideo = null!;
 
 	private VideoStream? _cachedCloudStream;
+	private VideoStream? _cachedOathStream;
 	private Tween? _crossfadeTween;
 	private Window? _rootWindow;
 	private Viewport? _viewport;
@@ -36,10 +43,12 @@ public partial class JanusCharSelectBg : Control
 		_cloudLayer = GetNode<Control>("CloudLayer");
 		_cloudFallback = GetNode<TextureRect>("CloudLayer/FallbackTexture");
 		_cloudVideo = GetNode<VideoStreamPlayer>("CloudLayer/Live2DVideo");
+		_oathLayer = GetNode<Control>("OathLayer");
+		_oathFallback = GetNode<TextureRect>("OathLayer/FallbackTexture");
+		_oathVideo = GetNode<VideoStreamPlayer>("OathLayer/OathVideo");
 
-		_cloudVideo.Expand = true;
-		_cloudVideo.Loop = true;
-		_cloudVideo.VolumeDb = -80f;
+		ConfigureVideoPlayer(_cloudVideo);
+		ConfigureVideoPlayer(_oathVideo);
 
 		_viewport = GetViewport();
 		if (GodotObject.IsInstanceValid(_viewport))
@@ -61,7 +70,8 @@ public partial class JanusCharSelectBg : Control
 		_crossfadeTween?.Kill();
 		_crossfadeTween = null;
 
-		StopCloudVideo(releaseStream: true);
+		SafeStopVideo(_cloudVideo, releaseStream: true);
+		SafeStopVideo(_oathVideo, releaseStream: true);
 
 		if (GodotObject.IsInstanceValid(_viewport))
 			_viewport!.SizeChanged -= OnViewportSizeChanged;
@@ -92,34 +102,41 @@ public partial class JanusCharSelectBg : Control
 
 	public void ApplyBackgroundStyle(JanusCharSelectBgStyle style, bool animate)
 	{
-		bool styleChanged = _currentStyle != style;
+		if (!Enum.IsDefined(style))
+			style = JanusCharSelectBgStyle.Default;
+
+		JanusCharSelectBgStyle previousStyle = _currentStyle;
+		bool styleChanged = previousStyle != style;
 		_currentStyle = style;
 
 		_crossfadeTween?.Kill();
 		_crossfadeTween = null;
 
-		bool showCloud = style == JanusCharSelectBgStyle.CloudShimmer;
-		if (showCloud)
-			EnsureCloudVideoPlaying();
+		EnsureActiveVideoPlaying(style);
 
 		if (!animate || !styleChanged)
 		{
-			_defaultLayer.Visible = !showCloud;
-			_defaultLayer.Modulate = Colors.White;
-			_cloudLayer.Visible = showCloud;
-			_cloudLayer.Modulate = Colors.White;
-			if (!showCloud)
-				StopCloudVideo(releaseStream: true);
+			SetExclusiveVisibleLayer(style);
+			StopInactiveVideos(style);
 			CallDeferred(MethodName.UpdateResponsiveLayout);
 			return;
 		}
 
-		Control incoming = showCloud ? _cloudLayer : _defaultLayer;
-		Control outgoing = showCloud ? _defaultLayer : _cloudLayer;
+		Control incoming = GetLayerForStyle(style);
+		Control outgoing = GetLayerForStyle(previousStyle);
+
+		foreach (Control layer in GetAllLayers())
+		{
+			if (!ReferenceEquals(layer, incoming) && !ReferenceEquals(layer, outgoing))
+			{
+				layer.Visible = false;
+				layer.Modulate = Colors.White;
+			}
+		}
 
 		// Place incoming on top and crossfade without exposing any dark gap underneath.
 		MoveChild(outgoing, 0);
-		MoveChild(incoming, 1);
+		MoveChild(incoming, GetChildCount() - 1);
 		outgoing.Visible = true;
 		outgoing.Modulate = Colors.White;
 		incoming.Visible = true;
@@ -136,12 +153,35 @@ public partial class JanusCharSelectBg : Control
 			if (!GodotObject.IsInstanceValid(this))
 				return;
 
-			outgoing.Visible = false;
-			outgoing.Modulate = Colors.White;
-			incoming.Modulate = Colors.White;
-			if (!showCloud)
-				StopCloudVideo(releaseStream: true);
+			SetExclusiveVisibleLayer(_currentStyle);
+			StopInactiveVideos(_currentStyle);
 		}));
+	}
+
+	private static void ConfigureVideoPlayer(VideoStreamPlayer video)
+	{
+		video.Expand = true;
+		video.Loop = true;
+		video.VolumeDb = -80f;
+	}
+
+	private Control GetLayerForStyle(JanusCharSelectBgStyle style) => style switch
+	{
+		JanusCharSelectBgStyle.CloudShimmer => _cloudLayer,
+		JanusCharSelectBgStyle.OathCg => _oathLayer,
+		_ => _defaultLayer
+	};
+
+	private Control[] GetAllLayers() => [_defaultLayer, _cloudLayer, _oathLayer];
+
+	private void SetExclusiveVisibleLayer(JanusCharSelectBgStyle activeStyle)
+	{
+		Control activeLayer = GetLayerForStyle(activeStyle);
+		foreach (Control layer in GetAllLayers())
+		{
+			layer.Visible = ReferenceEquals(layer, activeLayer);
+			layer.Modulate = Colors.White;
+		}
 	}
 
 	private void OnViewportSizeChanged()
@@ -152,55 +192,88 @@ public partial class JanusCharSelectBg : Control
 
 	private void OnVisibilityChanged()
 	{
-		if (!IsInsideTree() || !GodotObject.IsInstanceValid(_cloudVideo))
+		if (!IsInsideTree())
 			return;
 
 		if (!IsVisibleInTree())
 		{
-			if (_cloudVideo.IsPlaying())
-				_cloudVideo.Paused = true;
+			SafeSetVideoPaused(_cloudVideo, true);
+			SafeSetVideoPaused(_oathVideo, true);
+			return;
 		}
-		else if (_currentStyle == JanusCharSelectBgStyle.CloudShimmer)
-		{
-			if (_cloudVideo.Stream is null)
-				EnsureCloudVideoPlaying();
-			else if (_cloudVideo.Paused)
-				_cloudVideo.Paused = false;
-			else if (!_cloudVideo.IsPlaying())
-				_cloudVideo.Play();
-		}
+
+		EnsureActiveVideoPlaying(_currentStyle);
 	}
 
-	private void EnsureCloudVideoPlaying()
+	private void EnsureActiveVideoPlaying(JanusCharSelectBgStyle style)
 	{
-		if (!GodotObject.IsInstanceValid(_cloudVideo))
-			return;
-
-		if (_cachedCloudStream is null && ResourceLoader.Exists(CloudVideoPath))
-			_cachedCloudStream = ResourceLoader.Load<VideoStream>(CloudVideoPath);
-
-		if (_cachedCloudStream is null)
-			return;
-
-		if (!ReferenceEquals(_cloudVideo.Stream, _cachedCloudStream))
-			_cloudVideo.Stream = _cachedCloudStream;
-
-		_cloudVideo.Loop = true;
-		_cloudVideo.Paused = false;
-		if (IsInsideTree() && !_cloudVideo.IsPlaying())
-			_cloudVideo.Play();
+		if (style == JanusCharSelectBgStyle.CloudShimmer)
+			EnsureVideoPlaying(_cloudVideo, CloudVideoPath, ref _cachedCloudStream);
+		else if (style == JanusCharSelectBgStyle.OathCg)
+			EnsureVideoPlaying(_oathVideo, OathVideoPath, ref _cachedOathStream);
 	}
 
-	private void StopCloudVideo(bool releaseStream)
+	private void StopInactiveVideos(JanusCharSelectBgStyle activeStyle)
 	{
-		if (!GodotObject.IsInstanceValid(_cloudVideo))
+		if (activeStyle != JanusCharSelectBgStyle.CloudShimmer)
+			SafeStopVideo(_cloudVideo, releaseStream: true);
+		if (activeStyle != JanusCharSelectBgStyle.OathCg)
+			SafeStopVideo(_oathVideo, releaseStream: true);
+	}
+
+	private void EnsureVideoPlaying(VideoStreamPlayer video, string videoPath, ref VideoStream? cachedStream)
+	{
+		if (!GodotObject.IsInstanceValid(video))
 			return;
 
-		if (_cloudVideo.IsPlaying())
-			_cloudVideo.Stop();
-		_cloudVideo.Paused = false;
-		if (releaseStream)
-			_cloudVideo.Stream = null;
+		if (cachedStream is null && ResourceLoader.Exists(videoPath))
+			cachedStream = ResourceLoader.Load<VideoStream>(videoPath);
+
+		if (cachedStream is null)
+			return;
+
+		if (!ReferenceEquals(video.Stream, cachedStream))
+			video.Stream = cachedStream;
+
+		video.Loop = true;
+		SafePlayVideo(video);
+	}
+
+	private static void SafeSetVideoPaused(VideoStreamPlayer video, bool paused)
+	{
+		// VideoStreamPlayer.Paused invokes Node::can_process() in Godot 4, which errors if the node is outside the tree.
+		if (!GodotObject.IsInstanceValid(video) || !video.IsInsideTree())
+			return;
+
+		if (paused && !video.IsPlaying())
+			return;
+
+		if (video.Paused != paused)
+			video.Paused = paused;
+	}
+
+	private static void SafePlayVideo(VideoStreamPlayer video)
+	{
+		if (!GodotObject.IsInstanceValid(video) || !video.IsInsideTree() || video.Stream is null)
+			return;
+
+		if (video.Paused)
+			video.Paused = false;
+		if (!video.IsPlaying())
+			video.Play();
+	}
+
+	private static void SafeStopVideo(VideoStreamPlayer video, bool releaseStream)
+	{
+		if (!GodotObject.IsInstanceValid(video))
+			return;
+
+		if (video.IsPlaying())
+			video.Stop();
+		if (video.IsInsideTree() && video.Paused)
+			video.Paused = false;
+		if (releaseStream && video.Stream is not null)
+			video.Stream = null;
 	}
 
 	private bool TryGetLayoutInputs(out Vector2 screenSize, out Transform2D combinedTransform)
@@ -224,8 +297,13 @@ public partial class JanusCharSelectBg : Control
 
 	private void UpdateResponsiveLayout()
 	{
-		if (!IsInsideTree() || !GodotObject.IsInstanceValid(_cloudFallback) || !GodotObject.IsInstanceValid(_defaultSprite))
+		if (!IsInsideTree() ||
+			!GodotObject.IsInstanceValid(_cloudFallback) ||
+			!GodotObject.IsInstanceValid(_oathFallback) ||
+			!GodotObject.IsInstanceValid(_defaultSprite))
+		{
 			return;
+		}
 
 		if (!TryGetLayoutInputs(out Vector2 screenSize, out Transform2D combinedTransform))
 			return;
@@ -248,22 +326,25 @@ public partial class JanusCharSelectBg : Control
 		Vector2 localSize = new(MathF.Max(1f, maxX - minX), MathF.Max(1f, maxY - minY));
 		Vector2 localCenter = new((minX + maxX) * 0.5f, (minY + maxY) * 0.5f);
 
-		// Fit 16:9 "Cloud Shimmer" media to cover the full visible viewport across 4:3, 16:10, 16:9, 21:9+.
-		float cloudCoverScale = MathF.Max(localSize.X / CloudWidth, localSize.Y / CloudHeight) * ShakeBleedFactor;
-		Vector2 cloudSize = new(CloudWidth * cloudCoverScale, CloudHeight * cloudCoverScale);
-		float excessX = MathF.Max(0f, cloudSize.X - localSize.X);
-		float excessY = MathF.Max(0f, cloudSize.Y - localSize.Y);
-		// Slight upward bias on ultrawide (21:9) keeps Janus's head & eyes cleanly framed; slight left bias on 4:3 preserves face framing.
-		float xAnchor = excessX > localSize.X * 0.08f ? 0.48f : 0.50f;
-		float yAnchor = excessY > localSize.Y * 0.08f ? 0.42f : 0.50f;
-		Vector2 cloudPos = new(minX - excessX * xAnchor, minY - excessY * yAnchor);
+		// 1. Fit 16:9 "Cloud Shimmer" media across 4:3, 16:10, 16:9, 21:9+.
+		ApplyCoverLayout(
+			_cloudFallback, _cloudVideo,
+			CloudWidth, CloudHeight,
+			minX, minY, localSize,
+			wideXAnchor: 0.48f, defaultXAnchor: 0.50f,
+			tallYAnchor: 0.42f, defaultYAnchor: 0.50f);
 
-		_cloudFallback.Position = cloudPos;
-		_cloudFallback.Size = cloudSize;
-		_cloudVideo.Position = cloudPos;
-		_cloudVideo.Size = cloudSize;
+		// 2. Fit 6:5 "Oath CG" media (1152x960) keeping Janus's rose crown, sparkling eyes, and rose bouquet cleanly framed.
+		float aspect = localSize.X / localSize.Y;
+		float oathYAnchor = aspect >= 2.0f ? 0.30f : (aspect >= 1.55f ? 0.34f : 0.38f);
+		ApplyCoverLayout(
+			_oathFallback, _oathVideo,
+			OathWidth, OathHeight,
+			minX, minY, localSize,
+			wideXAnchor: 0.50f, defaultXAnchor: 0.50f,
+			tallYAnchor: oathYAnchor, defaultYAnchor: oathYAnchor);
 
-		// Preserve default wallpaper's original 16:9 framing while eliminating any black bars on ultrawide (21:9).
+		// 3. Preserve default wallpaper's original 16:9 framing while eliminating any black bars on ultrawide (21:9).
 		if (_defaultSprite.Texture is { } defaultTex)
 		{
 			Vector2 texSize = defaultTex.GetSize();
@@ -288,6 +369,33 @@ public partial class JanusCharSelectBg : Control
 				_defaultSprite.Position = new Vector2(posX, posY);
 			}
 		}
+	}
+
+	private static void ApplyCoverLayout(
+		TextureRect fallback,
+		VideoStreamPlayer video,
+		float mediaWidth,
+		float mediaHeight,
+		float minX,
+		float minY,
+		Vector2 localSize,
+		float wideXAnchor,
+		float defaultXAnchor,
+		float tallYAnchor,
+		float defaultYAnchor)
+	{
+		float coverScale = MathF.Max(localSize.X / mediaWidth, localSize.Y / mediaHeight) * ShakeBleedFactor;
+		Vector2 mediaSize = new(mediaWidth * coverScale, mediaHeight * coverScale);
+		float excessX = MathF.Max(0f, mediaSize.X - localSize.X);
+		float excessY = MathF.Max(0f, mediaSize.Y - localSize.Y);
+		float xAnchor = excessX > localSize.X * 0.08f ? wideXAnchor : defaultXAnchor;
+		float yAnchor = excessY > localSize.Y * 0.08f ? tallYAnchor : defaultYAnchor;
+		Vector2 mediaPos = new(minX - excessX * xAnchor, minY - excessY * yAnchor);
+
+		fallback.Position = mediaPos;
+		fallback.Size = mediaSize;
+		video.Position = mediaPos;
+		video.Size = mediaSize;
 	}
 
 	private static JanusCharSelectBgStyle ReadSavedStyleSafe()

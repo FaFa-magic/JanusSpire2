@@ -25,7 +25,8 @@ public partial class JanusBgSelectPanel : Control
 	private static readonly JanusCharSelectBgStyle[] BgStyles =
 	[
 		JanusCharSelectBgStyle.Default,
-		JanusCharSelectBgStyle.CloudShimmer
+		JanusCharSelectBgStyle.CloudShimmer,
+		JanusCharSelectBgStyle.OathCg
 	];
 
 	private static readonly Color ArrowDefaultColor = new(0.92f, 0.92f, 0.92f, 1f);
