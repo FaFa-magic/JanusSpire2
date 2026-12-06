@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://c7n8bd8cxvrvw"]
+[gd_scene load_steps=4 format=3 uid="uid://c7n8bd8cxvrvw"]
 
 [ext_resource type="Texture2D" uid="uid://cf8de3kn7qikr" path="res://JanusSpire2/images/characters/char_select_bg_janus.jpg" id="1_wuglp"]
+[ext_resource type="Texture2D" uid="uid://c76rxlh1suuc0" path="res://JanusSpire2/images/characters/char_select_bg_janus_cloud.jpg" id="2_cloud"]
+[ext_resource type="Script" path="res://JanusSpire2Code/Nodes/JanusCharSelectBg.cs" id="3_script"]
 
 [node name="CharSelectBgJanus" type="Control"]
 layout_mode = 3
@@ -16,8 +18,46 @@ offset_bottom = 550.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(1280, 600)
+mouse_filter = 2
+script = ExtResource("3_script")
 
-[node name="CharSelectBgJanus" type="Sprite2D" parent="."]
+[node name="DefaultLayer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CharSelectBgJanus" type="Sprite2D" parent="DefaultLayer"]
 position = Vector2(916, 491)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("1_wuglp")
+
+[node name="CloudLayer" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FallbackTexture" type="TextureRect" parent="CloudLayer"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("2_cloud")
+expand_mode = 1
+
+[node name="Live2DVideo" type="VideoStreamPlayer" parent="CloudLayer"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+volume_db = -80.0
+expand = true
+loop = true

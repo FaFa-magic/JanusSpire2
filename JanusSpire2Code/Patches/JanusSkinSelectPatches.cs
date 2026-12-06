@@ -27,6 +27,8 @@ internal static class JanusSkinSelectPanelController
 {
 	private const string ScenePath = "res://JanusSpire2/scenes/ui/janus_skin_select_panel.tscn";
 	private const string PanelName = "JanusSkinSelectPanel";
+	private const string BgScenePath = "res://JanusSpire2/scenes/ui/janus_bg_select_panel.tscn";
+	private const string BgPanelName = "JanusBgSelectPanel";
 	private static readonly ConditionalWeakTable<Control, object> ObservedScreens = new();
 	private static Control? _audioOwnerScreen;
 
@@ -73,6 +75,7 @@ internal static class JanusSkinSelectPanelController
 		if (player.character is not JanusCharacter janusSkin)
 		{
 			panel?.Hide();
+			HideBgPanel(screen);
 			return;
 		}
 
@@ -106,13 +109,51 @@ internal static class JanusSkinSelectPanelController
 
 		panel.SetInteractable(!player.isReady);
 		panel.ShowAndSync(lobby, janusSkin);
+		RefreshBgPanel(screen, !player.isReady);
 	}
 
-	internal static void Hide(Control screen) =>
+	internal static void Hide(Control screen)
+	{
 		GetPanelParent(screen)?.GetNodeOrNull<JanusSkinSelectPanel>(PanelName)?.Hide();
+		HideBgPanel(screen);
+	}
 
-	internal static void SetInteractable(Control screen, bool interactable) =>
+	internal static void SetInteractable(Control screen, bool interactable)
+	{
 		GetPanelParent(screen)?.GetNodeOrNull<JanusSkinSelectPanel>(PanelName)?.SetInteractable(interactable);
+		screen.GetNodeOrNull<JanusBgSelectPanel>(BgPanelName)?.SetInteractable(interactable);
+	}
+
+	private static bool HasCharacterSelectBg(Control screen) =>
+		screen is NCharacterSelectScreen or NBlitzScreen or NDreadScreen;
+
+	private static void RefreshBgPanel(Control screen, bool interactable)
+	{
+		if (!HasCharacterSelectBg(screen))
+		{
+			HideBgPanel(screen);
+			return;
+		}
+
+		var bgPanel = screen.GetNodeOrNull<JanusBgSelectPanel>(BgPanelName);
+		if (bgPanel is null)
+		{
+			var scene = ResourceLoader.Load<PackedScene>(BgScenePath);
+			if (scene is null)
+				return;
+
+			bgPanel = scene.Instantiate<JanusBgSelectPanel>(PackedScene.GenEditState.Disabled);
+			screen.AddChildSafely(bgPanel);
+			if (screen.GetNodeOrNull<Control>("%CharacterUnlockAnimationBackstop") is { } backstop)
+				screen.MoveChild(bgPanel, backstop.GetIndex());
+		}
+
+		bgPanel.SetInteractable(interactable);
+		bgPanel.ShowForScreen(screen);
+	}
+
+	private static void HideBgPanel(Control screen) =>
+		screen.GetNodeOrNull<JanusBgSelectPanel>(BgPanelName)?.Hide();
 
 	private static Control? GetPanelParent(Control screen) => screen switch
 	{

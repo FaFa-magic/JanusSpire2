@@ -21,6 +21,12 @@ public enum JanusCardFrameMode
     卡框二
 }
 
+public enum JanusCharSelectBgStyle
+{
+    Default = 0,
+    CloudShimmer = 1
+}
+
 public sealed class JanusConfig
 {
     public FjordMosaicMode 多人模式使用哪种模型 { get; set; } = FjordMosaicMode.手部模型;
@@ -31,6 +37,7 @@ public sealed class JanusConfig
     public bool 会出现小猫的卡牌游戏事件 { get; set; } = true;
     public bool 随机生成仅限原版角色和雅努斯卡牌 { get; set; } = true;
     public JanusSkin LastPlayedSkin { get; set; } = JanusSkin.Default;
+    public JanusCharSelectBgStyle CharacterSelectBg { get; set; } = JanusCharSelectBgStyle.Default;
 }
 
 public sealed class JanusGenerationRunSettings
@@ -79,6 +86,10 @@ public static class JanusConfigPage
         MainFile.ModId, DataKey, SaveScope.Profile,
         static s => s.LastPlayedSkin,
         static (s, v) => s.LastPlayedSkin = v);
+    internal static readonly ModSettingsValueBinding<JanusConfig, JanusCharSelectBgStyle> CharacterSelectBgBinding = new(
+        MainFile.ModId, DataKey, SaveScope.Profile,
+        static s => s.CharacterSelectBg,
+        static (s, v) => s.CharacterSelectBg = v);
 
     public static bool RestrictRandomGeneration(IRunState runState) =>
         runState is not RunState liveRun ||
