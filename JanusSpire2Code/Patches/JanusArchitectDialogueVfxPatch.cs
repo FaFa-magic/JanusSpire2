@@ -1,3 +1,4 @@
+using Godot;
 using HarmonyLib;
 using JanusSpire2.JanusSpire2Code.Characters;
 using MegaCrit.Sts2.Core.Commands;
@@ -61,15 +62,30 @@ public sealed class JanusArchitectDialogueVfxPatch : IPatchMethod
         Creature architectCreature)
     {
         await originalTask;
-        await Cmd.Wait(0.15f);
-        await CreatureCmd.TriggerAnim(janusCreature, "Attack", 0.12f);
-        NCombatRoom.Instance?.CombatVfxContainer?.AddChildSafely(
-            NHitSparkVfx.Create(architectCreature, requireInteractable: false));
-        VfxCmd.PlayOnCreatureCenter(architectCreature, VfxCmd.starryImpactVfx);
-        VfxCmd.PlayOnCreatureCenter(architectCreature, VfxCmd.slashPath);
-        await CreatureCmd.TriggerAnim(architectCreature, "Hit", 0f);
-        NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
-        await Cmd.Wait(0.25f);
+        try
+        {
+            if (NCombatRoom.Instance is not { } combatRoom || !GodotObject.IsInstanceValid(combatRoom))
+            {
+                return;
+            }
+
+            await Cmd.Wait(0.15f);
+            await CreatureCmd.TriggerAnim(janusCreature, "Attack", 0.12f);
+            if (GodotObject.IsInstanceValid(combatRoom.CombatVfxContainer))
+            {
+                combatRoom.CombatVfxContainer.AddChildSafely(
+                    NHitSparkVfx.Create(architectCreature, requireInteractable: false));
+            }
+            VfxCmd.PlayOnCreatureCenter(architectCreature, VfxCmd.starryImpactVfx);
+            VfxCmd.PlayOnCreatureCenter(architectCreature, VfxCmd.slashPath);
+            await CreatureCmd.TriggerAnim(architectCreature, "Hit", 0f);
+            NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
+            await Cmd.Wait(0.25f);
+        }
+        catch (Exception ex)
+        {
+            MainFile.Logger.Warn($"[ArchitectDialogueVfx] Skipped Janus probe strike VFX: {ex.Message}");
+        }
     }
 
     private static async Task PlayArchitectCounterPulseAsync(
@@ -78,13 +94,28 @@ public sealed class JanusArchitectDialogueVfxPatch : IPatchMethod
         Creature architectCreature)
     {
         await originalTask;
-        await Cmd.Wait(0.15f);
-        await CreatureCmd.TriggerAnim(architectCreature, "Attack", 0.35f);
-        NCombatRoom.Instance?.CombatVfxContainer?.AddChildSafely(
-            NHitSparkVfx.Create(janusCreature, requireInteractable: false));
-        VfxCmd.PlayOnCreature(janusCreature, VfxCmd.lightningPath);
-        await CreatureCmd.TriggerAnim(janusCreature, "Hit", 0f);
-        NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
-        await Cmd.Wait(0.25f);
+        try
+        {
+            if (NCombatRoom.Instance is not { } combatRoom || !GodotObject.IsInstanceValid(combatRoom))
+            {
+                return;
+            }
+
+            await Cmd.Wait(0.15f);
+            await CreatureCmd.TriggerAnim(architectCreature, "Attack", 0.35f);
+            if (GodotObject.IsInstanceValid(combatRoom.CombatVfxContainer))
+            {
+                combatRoom.CombatVfxContainer.AddChildSafely(
+                    NHitSparkVfx.Create(janusCreature, requireInteractable: false));
+            }
+            VfxCmd.PlayOnCreature(janusCreature, VfxCmd.lightningPath);
+            await CreatureCmd.TriggerAnim(janusCreature, "Hit", 0f);
+            NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
+            await Cmd.Wait(0.25f);
+        }
+        catch (Exception ex)
+        {
+            MainFile.Logger.Warn($"[ArchitectDialogueVfx] Skipped Architect counter pulse VFX: {ex.Message}");
+        }
     }
 }

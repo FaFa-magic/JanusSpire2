@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Animation;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Nodes.Vfx;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Characters;
 using STS2RitsuLib.Scaffolding.Godot;
@@ -30,7 +31,9 @@ public class JanusCharacter : ModCharacterTemplate<JanusCardPool, JanusRelicPool
 	public override int StartingHp => 70;
 	public override int StartingGold => 99;
 	
-	public override Color DialogueColor => new("#9FDCFA");
+	public const string SpeechBubbleTexturePath = "res://JanusSpire2/images/vfx/janus_speech_bubble.png";
+	public override Color DialogueColor => new("#234B78");
+	public override VfxColor SpeechBubbleColor => VfxColor.Blue;
 	public override Color RemoteTargetingLineColor => new("#AAAAAA");
 	public override Color RemoteTargetingLineOutline => Colors.Black;
 	
@@ -118,6 +121,7 @@ public class JanusCharacter : ModCharacterTemplate<JanusCardPool, JanusRelicPool
 		 {
 			 "res://JanusSpire2/images/packed/sprite_fonts/Janus_energy_icon.png",
 			 "res://JanusSpire2/images/vfx/ianvs_white_flower.png",
+			 SpeechBubbleTexturePath,
 			 "res://JanusSpire2/images/enchantments/HallucinationEnchantment.png"
 		 }.Concat(JanusReactions.AssetPaths).Concat(JanusConfigPage.CustomBattleRewardsBinding.Read()
 			 ? JanusBattleRewardsAssets.ForSkin((int)CurrentSkin)

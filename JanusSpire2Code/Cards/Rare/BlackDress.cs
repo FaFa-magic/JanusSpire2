@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Rooms;
+using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace JanusSpire2.JanusSpire2Code.Cards.Rare;
@@ -35,6 +36,11 @@ public sealed class BlackDress() : JanusCardModel(1, CardType.Attack, CardRarity
 
     public override Task AfterCombatEnd(CombatRoom room)
     {
+        if (Owner is not { } owner || IsFinalRunBoss(room, owner.RunState))
+        {
+            return Task.CompletedTask;
+        }
+
         bool isInDiary = Pile?.Type == MainFile.Diary;
         bool isFinishingPlayIntoDiary = Pile?.Type == PileType.Play &&
             CombatManager.Instance.History.CardPlaysStarted
@@ -43,10 +49,22 @@ public sealed class BlackDress() : JanusCardModel(1, CardType.Attack, CardRarity
         if (isInDiary || isFinishingPlayIntoDiary)
         {
             RelicModel fragment = ModelDb.Relic<RelicFragment>().ToMutable();
-            room.AddExtraReward(Owner, new RelicReward(fragment, Owner));
+            room.AddExtraReward(owner, new RelicReward(fragment, owner));
         }
 
         return Task.CompletedTask;
+    }
+
+    internal static bool IsFinalRunBoss(CombatRoom room, IRunState? runState)
+    {
+        if (runState == null || room.RoomType != RoomType.Boss || runState.CurrentActIndex < runState.Acts.Count - 1)
+        {
+            return false;
+        }
+
+        bool isFirstOfDoubleBoss = runState.Map?.SecondBossMapPoint != null &&
+            runState.CurrentMapPoint == runState.Map.BossMapPoint;
+        return !isFirstOfDoubleBoss;
     }
 
     protected override void OnUpgrade() => base.EnergyCost.UpgradeBy(-1);

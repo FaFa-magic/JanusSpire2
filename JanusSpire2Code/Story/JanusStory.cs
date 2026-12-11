@@ -1,9 +1,11 @@
 using Godot;
 using HarmonyLib;
 using JanusSpire2.JanusSpire2Code.Characters;
+using JanusSpire2.JanusSpire2Code.Patches;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Localization.Fonts;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 using MegaCrit.Sts2.Core.Nodes.Screens.Timeline;
@@ -108,6 +110,8 @@ public sealed class JanusStoryProgressData
 {
     public int SeenStoryUnlockCount { get; set; }
     public List<string> RevealedEpochIds { get; set; } = [];
+    public int MaxUnlockedCount { get; set; }
+    public int? LastObservedStatsWins { get; set; }
 }
 
 public static class JanusStoryRegistration
@@ -137,6 +141,21 @@ internal static class JanusStoryProgress
         MainFile.ModId, DataKey, SaveScope.Profile,
         static s => s.RevealedEpochIds,
         static (s, v) => s.RevealedEpochIds = v);
+
+    private static readonly ModSettingsValueBinding<JanusStoryProgressData, int> SeenStoryUnlockCountBinding = new(
+        MainFile.ModId, DataKey, SaveScope.Profile,
+        static s => s.SeenStoryUnlockCount,
+        static (s, v) => s.SeenStoryUnlockCount = v);
+
+    private static readonly ModSettingsValueBinding<JanusStoryProgressData, int> MaxUnlockedCountBinding = new(
+        MainFile.ModId, DataKey, SaveScope.Profile,
+        static s => s.MaxUnlockedCount,
+        static (s, v) => s.MaxUnlockedCount = v);
+
+    private static readonly ModSettingsValueBinding<JanusStoryProgressData, int?> LastObservedStatsWinsBinding = new(
+        MainFile.ModId, DataKey, SaveScope.Profile,
+        static s => s.LastObservedStatsWins,
+        static (s, v) => s.LastObservedStatsWins = v);
 
     /// <summary>
     /// Removes any stale Janus story entries left in vanilla ProgressState._epochs from older builds.
@@ -184,10 +203,74 @@ internal static class JanusStoryProgress
 #endif
     }
 
-    /// <summary>Each victory as Janus unlocks one playable chapter (Chapters 1..5). Chapter 6 stays locked.</summary>
+    private static int GetAncientWinsLowerBound(ProgressState progress, ModelId janusId)
+    {
+        int best = 0;
+        foreach (var ancient in progress.AncientStats.Values)
+        {
+            int wins = 0;
+            foreach (var entry in ancient.CharStats)
+            {
+                if (JanusSharedProgression.GetProgressionId(entry.Character) == janusId)
+                {
+                    wins += entry.Wins;
+                }
+            }
+            if (wins > best) best = wins;
+        }
+        return best;
+    }
+
+    /// <summary>
+    /// Each victory as Janus unlocks one playable chapter (Chapters 1..5). Chapter 6 stays locked.
+    /// Official 0.115 migrated CharacterStats into per-mode records and reset existing total_wins to 0,
+    /// so we preserve unlocked chapters monotonically and accumulate subsequent win deltas cleanly.
+    /// </summary>
     public static int GetUnlockedCount()
     {
-        return Math.Clamp(GetJanusWins(), 0, JanusStoryView.PlayableEpochIds.Length);
+        RegisterStore();
+        var progress = SaveManager.Instance?.Progress;
+        int liveWins = GetJanusWins();
+        int ancientFloor = progress != null
+            ? GetAncientWinsLowerBound(progress, ModelDb.Character<JanusCharacter>().Id)
+            : 0;
+
+        var validRevealed = ReadRevealedList();
+        int storedMax = MaxUnlockedCountBinding.Read();
+        int legacySeen = SeenStoryUnlockCountBinding.Read();
+        int? lastObserved = LastObservedStatsWinsBinding.Read();
+
+        int storedFloor = Math.Max(storedMax, Math.Max(legacySeen, validRevealed.Count));
+        int delta = lastObserved.HasValue && liveWins > lastObserved.Value
+            ? liveWins - lastObserved.Value
+            : 0;
+        int unlocked = Math.Clamp(
+            Math.Max(Math.Max(storedFloor + delta, liveWins), ancientFloor),
+            0,
+            JanusStoryView.PlayableEpochIds.Length);
+
+        bool dirty = false;
+        if (unlocked != storedMax)
+        {
+            MaxUnlockedCountBinding.Write(unlocked);
+            dirty = true;
+        }
+        if (unlocked > legacySeen)
+        {
+            SeenStoryUnlockCountBinding.Write(unlocked);
+            dirty = true;
+        }
+        if (lastObserved != liveWins)
+        {
+            LastObservedStatsWinsBinding.Write(liveWins);
+            dirty = true;
+        }
+        if (dirty)
+        {
+            MaxUnlockedCountBinding.Save();
+        }
+
+        return unlocked;
     }
 
     public static bool IsEpochUnlocked(string epochId)
@@ -231,14 +314,13 @@ internal static class JanusStoryProgress
     {
         RegisterStore();
         var raw = RevealedEpochIdsBinding.Read() ?? [];
-        int unlocked = GetUnlockedCount();
-        // If profile progress was reset or wins dropped below previously revealed chapters, prune cleanly.
+        // Keep all valid playable chapter IDs without pruning when game updates reset CharacterStats wins.
         var valid = new List<string>(raw.Count);
         bool dirty = false;
         foreach (var id in raw)
         {
             int idx = Array.IndexOf(JanusStoryView.PlayableEpochIds, id);
-            if (idx >= 0 && idx < unlocked && !valid.Contains(id))
+            if (idx >= 0 && !valid.Contains(id))
             {
                 valid.Add(id);
             }
@@ -582,20 +664,25 @@ internal static class JanusStoryView
             label.AddThemeColorOverride("font_color", Colors.White);
             label.AddThemeColorOverride("font_outline_color", new Color(.02f, .04f, .08f));
             label.AddThemeConstantOverride("outline_size", 4);
-            var font = ResourceLoader.Load<Font>("res://fonts/jpn/NotoSansCJKjp-Bold.otf");
-            if (font != null) label.AddThemeFontOverride("font", font);
             button.AddChild(label);
             inspector.AddChild(button);
             button.Pressed += () => Open(inspector);
         }
         button.SetMeta("chapter_id", chapterId!);
-        button.GetNode<Label>("ReadLabel").Text = LocManager.Instance.Language switch
+        string language = LocManager.Instance.Language;
+        var readLabel = button.GetNode<Label>("ReadLabel");
+        readLabel.Text = language switch
         {
             "jpn" => "物語を読む",
             "eng" => "Read Story",
             "kor" => "스토리 읽기",
             _ => "阅读剧情"
         };
+        var labelFont = FontManager.GetSubstituteFont(language, FontType.Bold)
+            ?? (ResourceLoader.Exists("res://fonts/kreon_bold.ttf")
+                ? ResourceLoader.Load<Font>("res://fonts/kreon_bold.ttf")
+                : ResourceLoader.Load<Font>("res://JanusSpire2/fonts/kreon_bold.ttf"));
+        if (labelFont != null) readLabel.AddThemeFontOverride("font", labelFont);
         if (playRevealFade)
         {
             button.Disabled = true;

@@ -2,6 +2,7 @@ using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Rooms;
+using JanusSpire2.JanusSpire2Code.Cards.Rare;
 using JanusSpire2.JanusSpire2Code.Rewards;
 
 namespace JanusSpire2.JanusSpire2Code.Relics;
@@ -22,7 +23,12 @@ public sealed class MagicGloves : JanusRelicModel
 
     public override Task AfterCombatVictory(CombatRoom room)
     {
-        room.AddExtraReward(Owner, new MagicGlovesTransformReward(Owner));
+        if (Owner is not { } owner || BlackDress.IsFinalRunBoss(room, owner.RunState))
+        {
+            return Task.CompletedTask;
+        }
+
+        room.AddExtraReward(owner, new MagicGlovesTransformReward(owner));
         return Task.CompletedTask;
     }
 }

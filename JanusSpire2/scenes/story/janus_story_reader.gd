@@ -11,8 +11,24 @@ const PORTRAIT = "res://JanusSpire2/images/ui/battle_rewards/yanusi_painting.png
 const DESIGN = Vector2(1920, 1080)
 const LANGUAGES = ["zhs", "eng", "jpn", "kor"]
 const LANGUAGE_NAMES = ["简体中文", "English", "日本語", "한국어"]
-const BODY_FONT = "res://fonts/jpn/NotoSansCJKjp-Medium.otf"
-const SPEAKER_FONT = "res://fonts/jpn/NotoSansCJKjp-Bold.otf"
+const LANGUAGE_FONTS = {
+ "zhs": {
+  "body": ["res://fonts/zhs/SourceHanSerifSC-Medium.otf", "res://JanusSpire2/fonts/diary/SourceHanSerifSC-Medium.otf"],
+  "speaker": ["res://fonts/zhs/SourceHanSerifSC-Bold.otf", "res://fonts/zhs/SourceHanSerifSC-Medium.otf", "res://JanusSpire2/fonts/diary/SourceHanSerifSC-Medium.otf"]
+ },
+ "jpn": {
+  "body": ["res://fonts/jpn/NotoSansCJKjp-Medium.otf"],
+  "speaker": ["res://fonts/jpn/NotoSansCJKjp-Bold.otf", "res://fonts/jpn/NotoSansCJKjp-Medium.otf"]
+ },
+ "kor": {
+  "body": ["res://fonts/kor/GyeonggiCheonnyeonBatangBold.ttf"],
+  "speaker": ["res://fonts/kor/GyeonggiCheonnyeonBatangBold.ttf"]
+ },
+ "eng": {
+  "body": ["res://fonts/kreon_regular.ttf", "res://JanusSpire2/fonts/kreon_bold.ttf"],
+  "speaker": ["res://fonts/kreon_bold.ttf", "res://JanusSpire2/fonts/kreon_bold.ttf"]
+ }
+}
 const COPY = {
  "zhs": {"hide":"隐藏", "auto":"自动", "history":"历史", "mute":"静音", "exit":"退出", "skip":"快进", "next":"点击继续 / Space", "narrator":"", "janus":"雅努斯", "commander":"指挥官", "architect":"建筑师", "back":"返回剧情", "replay":"重听", "history_title":"对话回顾", "exit_title":"退出剧情？", "exit_hint":"本章可随时从时间线重新阅读。", "cancel":"继续阅读", "return":"返回章节", "choice":"请选择你的回应", "wear_ring":"按住戒指向上拖动，为雅努斯戴上誓约之戒（或按 Space）", "wear_ring_short":"向上拖动戴上戒指"},
  "eng": {"hide":"Hide", "auto":"Auto", "history":"History", "mute":"Mute", "exit":"Exit", "skip":"Skip", "next":"Click / Space to continue", "narrator":"", "janus":"Janus", "commander":"Commander", "architect":"The Architect", "back":"Back to Story", "replay":"Replay", "history_title":"Dialogue History", "exit_title":"Leave the story?", "exit_hint":"You can read this chapter again from the timeline.", "cancel":"Keep Reading", "return":"Back to Chapter", "choice":"Choose your reply", "wear_ring":"Hold and drag the ring upward onto Janus's finger (or press Space)", "wear_ring_short":"Drag ring onto finger"},
@@ -190,15 +206,7 @@ func configure(language: String, chapter_id: String = "chapter01") -> void:
  _body.size = Vector2(1312,1440)
  _face.position = Vector2(530,312)
  _face.size = Vector2(150,146)
- if ResourceLoader.exists(BODY_FONT): _font = load(BODY_FONT)
- if ResourceLoader.exists(SPEAKER_FONT): _speaker_font = load(SPEAKER_FONT)
- if _font != null: _apply_font(self)
- if _speaker_font != null: _name.add_theme_font_override("font",_speaker_font)
- if _font != null:
-  var popup_theme = Theme.new()
-  popup_theme.set_font("font","PopupMenu",_font)
-  popup_theme.set_font_size("font_size","PopupMenu",24)
-  _language_selector.get_popup().theme = popup_theme
+ _refresh_fonts()
  var chapter_path = "res://JanusSpire2/story/"+_chapter_id+".json"
  var parsed = JSON.parse_string(FileAccess.get_file_as_string(chapter_path))
  if not parsed is Dictionary or not parsed.get("lines") is Array or parsed.lines.is_empty():
@@ -214,11 +222,55 @@ func configure(language: String, chapter_id: String = "chapter01") -> void:
  _show_line(0)
  _refresh_buttons()
 
+func _load_first_font(paths: Array) -> Font:
+ for path in paths:
+  if ResourceLoader.exists(str(path)):
+   var loaded = load(str(path))
+   if loaded is Font: return loaded
+ return null
+
+func _build_multilingual_font(primary: Font) -> Font:
+ if primary == null: return null
+ var variation = FontVariation.new()
+ variation.base_font = primary
+ var fallbacks: Array[Font] = []
+ for lang in ["zhs", "jpn", "kor"]:
+  var candidate = _load_first_font(LANGUAGE_FONTS[lang]["body"])
+  if candidate != null and candidate != primary and not fallbacks.has(candidate):
+   fallbacks.append(candidate)
+ if not fallbacks.is_empty():
+  variation.fallbacks = fallbacks
+ return variation
+
+func _refresh_fonts() -> void:
+ var spec: Dictionary = LANGUAGE_FONTS.get(_language, LANGUAGE_FONTS["zhs"])
+ var body_base = _load_first_font(spec["body"])
+ var speaker_base = _load_first_font(spec["speaker"])
+ if body_base == null: body_base = _load_first_font(LANGUAGE_FONTS["zhs"]["body"])
+ if speaker_base == null: speaker_base = body_base
+ _font = _build_multilingual_font(body_base) if _language == "eng" else body_base
+ _speaker_font = _build_multilingual_font(speaker_base) if _language == "eng" else speaker_base
+ if _font != null: _apply_font(self)
+ if _speaker_font != null:
+  _name.add_theme_font_override("font", _speaker_font)
+  var history_title = _history_panel.get_node_or_null("Title")
+  if history_title is Control: history_title.add_theme_font_override("font", _speaker_font)
+ var selector_font = _build_multilingual_font(body_base)
+ if selector_font != null:
+  _language_selector.add_theme_font_override("font", selector_font)
+  var popup_theme = Theme.new()
+  popup_theme.set_font("font", "PopupMenu", selector_font)
+  popup_theme.set_font_size("font_size", "PopupMenu", 24)
+  _language_selector.get_popup().theme = popup_theme
+
 func _apply_font(node: Node) -> void:
  if node is Control:
+  var bold = _speaker_font if _speaker_font != null else _font
   node.add_theme_font_override("font", _font)
   node.add_theme_font_override("normal_font", _font)
-  node.add_theme_font_override("bold_font", _font)
+  node.add_theme_font_override("italics_font", _font)
+  node.add_theme_font_override("bold_font", bold)
+  node.add_theme_font_override("bold_italics_font", bold)
  for child in node.get_children(): _apply_font(child)
 
 func _copy(key: String) -> String:
@@ -275,6 +327,7 @@ func _button(parent: Node, value: String, action: Callable, minimum: Vector2 = V
  node.text = value
  node.custom_minimum_size = minimum
  node.add_theme_font_size_override("font_size", 25)
+ if _font != null: node.add_theme_font_override("font", _font)
  node.add_theme_color_override("font_color", Color.WHITE)
  node.add_theme_stylebox_override("normal", _style(Color(.035,.08,.14,.8), Color(.65,.86,.96,.45)))
  node.add_theme_stylebox_override("hover", _style(Color(.10,.35,.51,.95), Color(.72,.94,1)))
@@ -369,6 +422,9 @@ func _build() -> void:
  _text.bbcode_enabled = true
  _text.scroll_active = false
  _text.add_theme_font_size_override("normal_font_size",32)
+ _text.add_theme_font_size_override("bold_font_size",32)
+ _text.add_theme_font_size_override("italics_font_size",32)
+ _text.add_theme_font_size_override("bold_italics_font_size",32)
  _text.add_theme_constant_override("line_separation",8)
  _text.add_theme_color_override("default_color",Color.WHITE)
  _text.add_theme_color_override("font_shadow_color",Color(.01,.02,.04,.95))
@@ -936,6 +992,7 @@ func _toggle_mute() -> void:
 func _set_language(language: String) -> void:
  if not COPY.has(language) or _closing: return
  _language = language
+ _refresh_fonts()
  _title.text = _localized(_chapter.title)
  var cur_line: Dictionary = _lines[_index] if _index >= 0 and _index < _lines.size() else {}
  _text.text = _format_story_bbcode(_localized(cur_line.get("text", "")))
@@ -985,9 +1042,12 @@ func _open_history() -> void:
   body.text = _format_story_bbcode(_localized(line.text))
   body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
   body.add_theme_font_size_override("normal_font_size",28)
+  body.add_theme_font_size_override("bold_font_size",28)
+  body.add_theme_font_size_override("italics_font_size",28)
+  body.add_theme_font_size_override("bold_italics_font_size",28)
   body.add_theme_color_override("default_color",Color.WHITE)
   column.add_child(body)
- if _font != null: _apply_font(_history_panel)
+ if _font != null: _apply_font(_history_rows)
  _history_panel.show()
  _history_panel.get_node("Back").grab_focus()
  call_deferred("_scroll_history_bottom")

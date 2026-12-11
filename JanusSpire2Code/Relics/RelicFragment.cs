@@ -23,7 +23,7 @@ public sealed class RelicFragment : JanusRelicModel
             return;
         }
 
-        foreach (RelicFragment fragment in fragments)
+        foreach (RelicFragment fragment in fragments.Take(RequiredFragments))
         {
             await RelicCmd.Remove(fragment);
         }
