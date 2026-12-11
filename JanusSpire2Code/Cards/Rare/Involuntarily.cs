@@ -1,5 +1,4 @@
 using JanusSpire2.JanusSpire2Code.Keywords;
-using JanusSpire2.JanusSpire2Code.Patches;
 using JanusSpire2.JanusSpire2Code.Powers;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -43,7 +42,8 @@ public sealed class Involuntarily() : JanusCardModel(1, CardType.Power, CardRari
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource)
+        CardModel? cardSource,
+        DamagePreviewTiming timing)
     {
         if (Pile?.Type != MainFile.Diary ||
             dealer != Owner.Creature ||
@@ -66,9 +66,7 @@ public sealed class Involuntarily() : JanusCardModel(1, CardType.Power, CardRari
 
         decimal totalPercentage = activeCopies.Sum(
             card => card.DynamicVars["Involuntarily"].BaseValue);
-        // The same modifier also runs during 0.114 damage previews. Only an
-        // actual damage calculation may prepare the subsequent application hook.
-        if (!InvoluntarilyDamagePreviewPatch.IsPreview)
+        if (timing == DamagePreviewTiming.None)
         {
             _pendingTarget = target;
             _pendingSealAmount = Math.Floor(amount * totalPercentage / 100M);

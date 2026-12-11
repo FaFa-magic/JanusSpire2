@@ -1,12 +1,20 @@
 param(
     [Parameter(Mandatory)] [string] $BundlePath,
     [Parameter(Mandatory)] [string] $ModsPath,
-    [Parameter(Mandatory)] [version] $StableGameVersion,
-    [Parameter(Mandatory)] [version] $CurrentGameVersion
+    [Parameter(Mandatory)] [string] $GameRoot
 )
 
 $ErrorActionPreference = 'Stop'
 $modId = 'JanusSpire2'
+$releasePath = Join-Path $GameRoot 'release_info.json'
+if (!(Test-Path -LiteralPath $releasePath)) {
+    $releasePath = Join-Path $GameRoot 'SlayTheSpire2.app/Contents/Resources/release_info.json'
+}
+$release = Get-Content -LiteralPath $releasePath -Raw -Encoding UTF8 | ConvertFrom-Json
+$gameVersion = [version]$release.version.TrimStart('v', 'V')
+if ($gameVersion.ToString(2) -notin '0.111','0.115') {
+    throw "No Janus implementation for installed game $gameVersion."
+}
 $bundle = (Resolve-Path -LiteralPath $BundlePath).ProviderPath
 $mods = [IO.Path]::GetFullPath($ModsPath)
 $destination = Join-Path $mods $modId
@@ -14,12 +22,21 @@ $gameDirectory = Split-Path -Parent $mods
 $gameExecutables = @('SlayTheSpire2.exe', 'SlayTheSpire2', 'SlayTheSpire2.x86_64') |
     ForEach-Object { Join-Path $gameDirectory $_ }
 
-$stable = "bin/g$StableGameVersion"
-$current = "bin/g$CurrentGameVersion"
-$files = @("$modId.dll", "$stable/$modId.Impl.dll", "$stable/$modId.pck",
-    "$current/$modId.Impl.dll", "$current/$modId.patch.pck", 'mod_manifest.json')
-# Retire the old flat layout and any full pack superseded by the current patch.
-$retiredFiles = @("$modId.json", "$modId.pck", "$current/$modId.pck")
+$patchName = "$modId.115.pck"
+$currentDll = "$modId.Impl.dll"
+$files = @("$modId.dll", "$modId.111.dll", $currentDll, "$modId.pck", $patchName, 'mod_manifest.json')
+$retiredFiles = @("$modId.json", "$modId-0.111.0.dll", "$modId-0.115.0.dll", "$modId-0.115.0.pck")
+# Remove only known payloads of the previous launcher layout during migration.
+$directories = @($mods, $destination, (Join-Path $destination 'bin'))
+foreach ($legacy in @('g0.111.0', 'g0.113.1', 'g0.114.0')) {
+    $directories += Join-Path $destination "bin/$legacy"
+    $retiredFiles += @("bin/$legacy/$modId.Impl.dll", "bin/$legacy/$modId.pck", "bin/$legacy/$modId.patch.pck")
+}
+$manifest = Get-Content -LiteralPath (Join-Path $bundle 'mod_manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+if ($manifest.id -cne $modId -or $manifest.min_game_version -ne '0.111.0' -or !$manifest.has_dll -or !$manifest.has_pck -or
+    ($manifest.extra_dlls -join ',') -cne $currentDll -or ($manifest.extra_pcks -join ',') -cne $patchName) {
+    throw "Invalid dual-version package at '$bundle'."
+}
 
 foreach ($relative in $files) {
     $source = Join-Path $bundle $relative
@@ -27,8 +44,7 @@ foreach ($relative in $files) {
         throw "Missing bundle file '$source'."
     }
 }
-foreach ($directory in @($mods, $destination, (Join-Path $destination 'bin'),
-        (Join-Path $destination $stable), (Join-Path $destination $current))) {
+foreach ($directory in $directories) {
     if (Test-Path -LiteralPath $directory) {
         $item = Get-Item -LiteralPath $directory -Force
         if (!$item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
@@ -120,4 +136,4 @@ try {
         }
     }
 }
-Write-Host "Installed mod bundle: $destination"
+Write-Host "Installed dual-version package for game $gameVersion at $destination"

@@ -98,7 +98,7 @@ public sealed class BlackCatSealPower : JanusPowerModel, IHealthBarForecastSourc
         // Bloom is power damage, so it has no card source. Use the same dry-run
         // pipeline as vanilla card previews, including block and redirections.
         int hpLoss = CreatureCmd.GetDamageResultsPreview(
-                combatState.RunState, combatState, Owner, damage, props, Owner, null!)
+                combatState.RunState, combatState, Owner, damage, props, Owner, null, DamagePreviewTiming.Immediate)
             .Where(result => ReferenceEquals(result.Receiver, Owner))
             .Sum(result => result.UnblockedDamage);
 

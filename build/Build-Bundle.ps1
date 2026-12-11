@@ -2,14 +2,18 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $modId = 'JanusSpire2'
 $stableVersion = '0.111.0'
-$currentVersion = '0.114.0'
+$currentVersion = '0.115.0'
 $implProject = "$modId.Impl.csproj"
 $manifestPath = Join-Path $root 'mod_manifest.json'
 $manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($manifest.id -ne $modId -or $manifest.min_game_version -ne $stableVersion -or $manifest.has_pck -or !$manifest.has_dll) {
-    throw "The manifest must declare $modId, min_game_version $stableVersion, has_dll true and has_pck false."
+$patchName = "$modId.115.pck"
+$currentImplName = "$modId.Impl.dll"
+if ($manifest.id -ne $modId -or $manifest.min_game_version -ne $stableVersion -or !$manifest.has_pck -or !$manifest.has_dll -or
+    @($manifest.extra_dlls).Count -ne 1 -or $manifest.extra_dlls[0] -cne $currentImplName -or
+    @($manifest.extra_pcks).Count -ne 1 -or $manifest.extra_pcks[0] -cne $patchName) {
+    throw "Check '$manifestPath': min_game_version must be '$stableVersion', has_dll and has_pck must be true, extra_dlls must list '$currentImplName' and extra_pcks must list '$patchName'."
 }
-$version = ([version]$manifest.version.TrimStart('v', 'V')).ToString()
+$version = [version]$manifest.version.TrimStart('v', 'V')
 $configuration = $env:JANUS_CONFIGURATION
 if ($configuration -notmatch '^[A-Za-z0-9][A-Za-z0-9_.-]*$') {
     throw "Invalid MSBuild configuration '$configuration'."
@@ -19,14 +23,6 @@ $stableData = (Resolve-Path -LiteralPath $env:JANUS_STABLE_DATA).ProviderPath
 $currentData = (Resolve-Path -LiteralPath $env:JANUS_CURRENT_DATA).ProviderPath
 $currentDll = $env:JANUS_CURRENT_DLL
 $gameRoot = $env:JANUS_CURRENT_GAME
-$releasePath = Join-Path $gameRoot 'release_info.json'
-if (!(Test-Path -LiteralPath $releasePath)) {
-    $releasePath = Join-Path $gameRoot 'SlayTheSpire2.app/Contents/Resources/release_info.json'
-}
-$release = Get-Content -LiteralPath $releasePath -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($release.version.TrimStart('v', 'V') -ne $currentVersion) {
-    throw "Expected game $currentVersion at '$gameRoot', found '$($release.version)'."
-}
 foreach ($file in @('sts2.dll', 'GodotSharp.dll', '0Harmony.dll')) {
     if (!(Test-Path -LiteralPath (Join-Path $stableData $file) -PathType Leaf)) {
         throw "Missing $stableVersion reference '$file' in '$stableData'."
@@ -45,7 +41,7 @@ $work = Join-Path $root "temp/bundle/$configuration"
 $gitArgs = @('-c', "safe.directory=$root", '-C', $root)
 $stableRef = $env:JANUS_STABLE_REF
 if (!$stableRef) {
-    $stableRef = '373fa9dce7e38d042e5fd60e4e53c5a5991473cd'
+    $stableRef = '2a35d244cd069c9916a24c2b8a1b1db62e43c0aa'
     foreach ($branch in @("refs/heads/$stableVersion", "refs/remotes/origin/$stableVersion")) {
         & git @gitArgs show-ref --verify --quiet $branch
         if ($LASTEXITCODE -eq 0) {
@@ -71,6 +67,8 @@ if (!(Test-Path -LiteralPath $ready)) {
     New-Item -ItemType File -Path $ready | Out-Null
 }
 Copy-Item -LiteralPath (Join-Path $root $implProject), (Join-Path $root "$modId.Impl.sln"), $manifestPath -Destination $snapshot -Force
+$snapshotBuild = New-Item -ItemType Directory -Force -Path (Join-Path $snapshot 'build')
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ModEntry.cs'), (Join-Path $PSScriptRoot '.gdignore') -Destination $snapshotBuild.FullName -Force
 & (Join-Path $PSScriptRoot 'Stage-StoryContent.ps1') -SourceRoot $root -SnapshotRoot $snapshot
 $entry = Join-Path $snapshot 'JanusSpire2Code/MainFile.cs'
 $entrySource = [IO.File]::ReadAllText($entry)
@@ -90,10 +88,8 @@ if (!$presetText.Contains('exclude_filter="mod_manifest.json,')) {
 }
 
 $staging = Join-Path $work ("staging-" + [guid]::NewGuid().ToString('N'))
-$stableOut = Join-Path $staging "bin/g$stableVersion"
-$currentOut = Join-Path $staging "bin/g$currentVersion"
-$launcherBuild = Join-Path $work 'launcher-dll'
-New-Item -ItemType Directory -Force -Path $stableOut, $currentOut | Out-Null
+$content = Join-Path $staging 'content'
+New-Item -ItemType Directory -Path $content -Force | Out-Null
 
 function Export-Pack([string] $Project, [string] $DataDir, [string] $RitsuVersion, [string] $Destination, [string] $Label, [string] $BasePack) {
     $env:Sts2DataDir = $DataDir
@@ -123,31 +119,40 @@ $replaced = $false
 try {
     $stableProject = Join-Path $snapshot $implProject
     $stableBuildArgs = @('build', $stableProject, '-v:q', '-p:NuGetAudit=false',
-        "-p:Sts2DataDir=$stableData", '-p:RitsuLibVersion=0.6.10')
+        "-p:Sts2DataDir=$stableData", '-p:RitsuLibVersion=0.6.10', '-p:JanusStableBuild=true')
     # Godot always reads the project's Debug output, even for a Release bundle.
     Invoke-Tool dotnet ($stableBuildArgs + @('-c', 'Debug'))
     if ($configuration -ne 'Debug') {
         Invoke-Tool dotnet ($stableBuildArgs + @('-c', $configuration))
         Invoke-Tool dotnet @('build', (Join-Path $root $implProject), '-c', 'Debug', '-v:q', '-p:NuGetAudit=false',
-            "-p:Sts2DataDir=$currentData", '-p:RitsuLibVersion=0.6.16')
+            "-p:Sts2DataDir=$currentData", "-p:RitsuLibVersion=$env:JANUS_CURRENT_RITSU")
     }
-    Invoke-Tool dotnet @('build', (Join-Path $PSScriptRoot 'Launcher/JanusSpire2.Launcher.csproj'), '-c', $configuration, '-v:q',
-        "-p:Sts2DataDir=$stableData", "-p:Version=$version", '-o', $launcherBuild)
-    $launcherDll = Join-Path $launcherBuild "$modId.dll"
     $stableDll = Join-Path $snapshot ".godot/mono/temp/bin/$configuration/$modId.Impl.dll"
-    $launcherAssembly = [Reflection.AssemblyName]::GetAssemblyName($launcherDll)
     foreach ($path in @($stableDll, $currentDll)) {
         $identity = [Reflection.AssemblyName]::GetAssemblyName($path)
-        if ($identity.Name -ne "$modId.Impl" -or $identity.Version -ne $launcherAssembly.Version) {
+        if ($identity.Name -ne "$modId.Impl" -or $identity.Version -ne [version]::new($version.Major, $version.Minor, $version.Build, [Math]::Max(0, $version.Revision))) {
             throw "Implementation '$path' does not match the manifest version and assembly identity."
         }
     }
-    Copy-Item -LiteralPath $stableDll -Destination $stableOut
-    Copy-Item -LiteralPath $currentDll -Destination $currentOut
-    Copy-Item -LiteralPath $launcherDll, $manifestPath -Destination $staging
-    $basePack = Join-Path $stableOut "$modId.pck"
+    $launcherBuild = Join-Path $work 'launcher-dll'
+    Invoke-Tool dotnet @('build', (Join-Path $PSScriptRoot "Launcher/$modId.Launcher.csproj"),
+        '-c', $configuration, '-o', $launcherBuild, '-v:q', '-p:NuGetAudit=false',
+        "-p:Sts2DataDir=$stableData", "-p:Version=$version")
+    $launcher = Join-Path $launcherBuild "$modId.dll"
+    $launcherIdentity = [Reflection.AssemblyName]::GetAssemblyName($launcher)
+    if ($launcherIdentity.Name -ne $modId -or $launcherIdentity.Version -ne $identity.Version) {
+        throw "Launcher and implementations have different assembly identities or versions."
+    }
+    Copy-Item -LiteralPath $launcher, $manifestPath -Destination $content
+    Copy-Item -LiteralPath $stableDll -Destination (Join-Path $content "$modId.111.dll")
+    Copy-Item -LiteralPath $currentDll -Destination (Join-Path $content $currentImplName)
+    $basePack = Join-Path $content "$modId.pck"
+    $env:JanusStableBuild = 'true'
     Export-Pack $snapshot $stableData '0.6.10' $basePack "g$stableVersion"
-    Export-Pack $root $currentData '0.6.16' (Join-Path $currentOut "$modId.patch.pck") "g$currentVersion" $basePack
+    $env:JanusStableBuild = 'false'
+    Export-Pack $root $currentData $env:JANUS_CURRENT_RITSU (Join-Path $content $patchName) "g$currentVersion" $basePack
+    # The uploader's content-only command sends this directory as-is to the selected item.
+    [IO.File]::WriteAllText((Join-Path $staging 'workshop.json'), '{}')
 
     $bundle = Join-Path $work $modId
     $previous = Join-Path $work ("previous-" + [guid]::NewGuid().ToString('N'))
@@ -161,10 +166,10 @@ try {
         if (Test-Path -LiteralPath $previous) { [IO.Directory]::Move($previous, $bundle) }
         throw
     }
-    Write-Host "Mod bundle: $bundle"
+    $bundleContent = Join-Path $bundle 'content'
+    Write-Host "Workshop content directory ($stableVersion and $currentVersion): $bundleContent"
     if ($env:JANUS_BUNDLE_MODS_PATH) {
-        & (Join-Path $PSScriptRoot 'Install-Bundle.ps1') -BundlePath $bundle -ModsPath $env:JANUS_BUNDLE_MODS_PATH `
-            -StableGameVersion $stableVersion -CurrentGameVersion $currentVersion
+        & (Join-Path $PSScriptRoot 'Install-Bundle.ps1') -BundlePath $bundleContent -ModsPath $env:JANUS_BUNDLE_MODS_PATH -GameRoot $gameRoot
     }
 } finally {
     $cleanup = @($staging)

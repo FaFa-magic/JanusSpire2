@@ -3,12 +3,14 @@
   "name": "JanusSpire2",
   "author": "HCP_A3",
   "description": "Adds 'Janus' from AzurLane as a playable character for Slay the Spire 2.",
-  "version": "v0.2.7",
+  "version": "v0.3.0",
   "min_game_version": "0.111.0",
-  "has_pck": false,
+  "has_pck": true,
+  "extra_pcks": ["JanusSpire2.115.pck"],
   "has_dll": true,
+  "extra_dlls": ["JanusSpire2.Impl.dll"],
   "dependencies": [
-    { "id": "STS2-RitsuLib", "min_version": "0.6.16" }
+    { "id": "STS2-RitsuLib", "min_version": "0.6.18" }
   ],
   "affects_gameplay": true
 }

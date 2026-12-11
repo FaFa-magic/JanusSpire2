@@ -17,8 +17,13 @@
         <Error Text="Set StableSts2DataDir to the game 0.111.0 assembly directory."
                Condition="!Exists('$(StableSts2DataDir)/sts2.dll')" />
         <Error Text="Godot 4.5.1 Mono not found at '$(GodotPath)'." Condition="!Exists('$(GodotPath)')" />
+        <!-- Keep a local compiler reference set for builds after Steam switches back to 0.111. -->
+        <ItemGroup Condition="'$(Sts2DataDir)' == '$(InstalledSts2DataDir)' and $(InstalledGameVersion.StartsWith('0.115.'))">
+            <_GameReference Include="$(Sts2DataDir)/sts2.dll;$(Sts2DataDir)/0Harmony.dll;$(Sts2DataDir)/GodotSharp.dll;$(Sts2DataDir)/Steamworks*.dll;$(Sts2DataDir)/Sentry*.dll;$(Sts2DataDir)/SharpGen*.dll;$(Sts2DataDir)/SmartFormat*.dll;$(Sts2DataDir)/Vortice*.dll;$(Sts2DataDir)/System.IO.Hashing*.dll;$(Sts2DataDir)/MonoMod*.dll" />
+        </ItemGroup>
+        <Copy SourceFiles="@(_GameReference)" DestinationFolder="$(CurrentReferenceCache)" SkipUnchangedFiles="true" Condition="'@(_GameReference)' != ''" />
         <Exec Command="&quot;$(PowerShellPath)&quot; -NoProfile -NonInteractive $(BundlePowerShellPolicy) -File &quot;$(MSBuildProjectDirectory)/build/Build-Bundle.ps1&quot;"
-              EnvironmentVariables="JANUS_CONFIGURATION=$(Configuration);JANUS_GODOT=$(GodotPath);JANUS_STABLE_DATA=$(StableSts2DataDir);JANUS_CURRENT_DATA=$(Sts2DataDir);JANUS_CURRENT_GAME=$(Sts2Path);JANUS_STABLE_REF=$(StableSourceRef);JANUS_CURRENT_DLL=$(TargetPath);JANUS_BUNDLE_MODS_PATH=$(_BundleModsPath)"
+              EnvironmentVariables="JANUS_CONFIGURATION=$(Configuration);JANUS_GODOT=$(GodotPath);JANUS_STABLE_DATA=$(StableSts2DataDir);JANUS_CURRENT_DATA=$(Sts2DataDir);JANUS_CURRENT_GAME=$(Sts2Path);JANUS_CURRENT_RITSU=$(RitsuLibVersion);JANUS_STABLE_REF=$(StableSourceRef);JANUS_CURRENT_DLL=$(TargetPath);JANUS_BUNDLE_MODS_PATH=$(_BundleModsPath)"
               WorkingDirectory="$(MSBuildProjectDirectory)" UseUtf8Encoding="Always" />
     </Target>
 </Project>

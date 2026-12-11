@@ -173,7 +173,15 @@ internal static class JanusStoryProgress
         var progress = SaveManager.Instance?.Progress;
         if (progress == null) return 0;
         var janusId = ModelDb.Character<JanusCharacter>().Id;
-        return progress.GetStatsForCharacter(janusId)?.TotalWins ?? 0;
+        var stats = progress.GetStatsForCharacter(janusId);
+#if JANUS_GAME_0111
+        return stats?.TotalWins ?? 0;
+#else
+        if (stats == null) return 0;
+        return stats.StandardStats.TotalWins + stats.StandardStatsMultiplayer.TotalWins
+             + stats.BlitzStats.TotalWins + stats.BlitzStatsMultiplayer.TotalWins
+             + stats.DreadStats.TotalWins + stats.DreadStatsMultiplayer.TotalWins;
+#endif
     }
 
     /// <summary>Each victory as Janus unlocks one playable chapter (Chapters 1..5). Chapter 6 stays locked.</summary>
