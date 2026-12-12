@@ -38,7 +38,7 @@ $env:IsInnerGodotExport = 'true'
 $env:BuildBundle = 'false'
 $env:MSBUILDDISABLENODEREUSE = '1'
 $work = Join-Path $root "temp/bundle/$configuration"
-$gitArgs = @('-c', "safe.directory=$root", '-C', $root)
+$gitArgs = @('-c', "safe.directory=$root", '-c', 'core.autocrlf=false', '-C', $root)
 $stableRef = $env:JANUS_STABLE_REF
 if (!$stableRef) {
     $stableRef = '2a35d244cd069c9916a24c2b8a1b1db62e43c0aa'
@@ -67,6 +67,15 @@ if (!(Test-Path -LiteralPath $ready)) {
     New-Item -ItemType File -Path $ready | Out-Null
 }
 Copy-Item -LiteralPath (Join-Path $root $implProject), (Join-Path $root "$modId.Impl.sln"), $manifestPath -Destination $snapshot -Force
+# Normalize text resource line endings in the stable snapshot to LF so unchanged .tscn/.tres
+# files match the current workspace byte-for-byte and do not bloat the differential patch PCK.
+foreach ($textRes in (Get-ChildItem -LiteralPath (Join-Path $snapshot $modId) -Recurse -File -ErrorAction SilentlyContinue |
+        Where-Object { $_.Extension -in '.tscn', '.tres' })) {
+    $rawText = [IO.File]::ReadAllText($textRes.FullName)
+    if ($rawText.Contains("`r`n")) {
+        [IO.File]::WriteAllText($textRes.FullName, $rawText.Replace("`r`n", "`n"), [Text.UTF8Encoding]::new($false))
+    }
+}
 $snapshotBuild = New-Item -ItemType Directory -Force -Path (Join-Path $snapshot 'build')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ModEntry.cs'), (Join-Path $PSScriptRoot '.gdignore') -Destination $snapshotBuild.FullName -Force
 & (Join-Path $PSScriptRoot 'Stage-StoryContent.ps1') -SourceRoot $root -SnapshotRoot $snapshot
@@ -150,7 +159,27 @@ try {
     $env:JanusStableBuild = 'true'
     Export-Pack $snapshot $stableData '0.6.10' $basePack "g$stableVersion"
     $env:JanusStableBuild = 'false'
-    Export-Pack $root $currentData $env:JANUS_CURRENT_RITSU (Join-Path $content $patchName) "g$currentVersion" $basePack
+    $patchPack = Join-Path $content $patchName
+    Export-Pack $root $currentData $env:JANUS_CURRENT_RITSU $patchPack "g$currentVersion" $basePack
+    # Build a small, content-hashed metadata/scene overlay PCK so Steam downloads it as a fresh
+    # atomic file instead of binary-delta-patching over older PCKs, repairing any broken .tscn/.import.
+    $metaPackName = & (Join-Path $root 'tools/Build-MetaOverlayPack.ps1') `
+        -BasePackPath $basePack -PatchPackPath $patchPack -OutputDirectory $content -PackPrefix "$modId.meta"
+    $stagedManifestPath = Join-Path $content 'mod_manifest.json'
+    $stagedManifestText = [IO.File]::ReadAllText($manifestPath, [Text.Encoding]::UTF8)
+    $updatedManifestText = [Text.RegularExpressions.Regex]::Replace(
+        $stagedManifestText,
+        '("extra_pcks"\s*:\s*\[\s*"' + [Text.RegularExpressions.Regex]::Escape($patchName) + '")(\s*\])',
+        ('$1, "' + $metaPackName + '"$2'),
+        1)
+    if ($updatedManifestText -eq $stagedManifestText) {
+        throw "Failed to append '$metaPackName' to extra_pcks in staged '$stagedManifestPath'."
+    }
+    [IO.File]::WriteAllText($stagedManifestPath, $updatedManifestText, [Text.UTF8Encoding]::new($false))
+    $stagedManifestCheck = $updatedManifestText | ConvertFrom-Json
+    if (@($stagedManifestCheck.extra_pcks).Count -ne 2 -or $stagedManifestCheck.extra_pcks[1] -cne $metaPackName) {
+        throw "Staged manifest extra_pcks validation failed for '$metaPackName'."
+    }
     # The uploader's content-only command sends this directory as-is to the selected item.
     [IO.File]::WriteAllText((Join-Path $staging 'workshop.json'), '{}')
 

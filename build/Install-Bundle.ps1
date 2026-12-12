@@ -24,18 +24,29 @@ $gameExecutables = @('SlayTheSpire2.exe', 'SlayTheSpire2', 'SlayTheSpire2.x86_64
 
 $patchName = "$modId.115.pck"
 $currentDll = "$modId.Impl.dll"
-$files = @("$modId.dll", "$modId.111.dll", $currentDll, "$modId.pck", $patchName, 'mod_manifest.json')
+$manifest = Get-Content -LiteralPath (Join-Path $bundle 'mod_manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$extraPcks = @($manifest.extra_pcks)
+$metaPattern = '^' + [Text.RegularExpressions.Regex]::Escape("$modId.meta.") + '[0-9a-f]{8}\.pck$'
+$validExtraPcks = ($extraPcks.Count -eq 1 -and $extraPcks[0] -ceq $patchName) -or
+    ($extraPcks.Count -eq 2 -and $extraPcks[0] -ceq $patchName -and $extraPcks[1] -cmatch $metaPattern)
+if ($manifest.id -cne $modId -or $manifest.min_game_version -ne '0.111.0' -or !$manifest.has_dll -or !$manifest.has_pck -or
+    ($manifest.extra_dlls -join ',') -cne $currentDll -or !$validExtraPcks) {
+    throw "Invalid dual-version package at '$bundle'."
+}
+$files = @("$modId.dll", "$modId.111.dll", $currentDll, "$modId.pck") + $extraPcks + @('mod_manifest.json')
 $retiredFiles = @("$modId.json", "$modId-0.111.0.dll", "$modId-0.115.0.dll", "$modId-0.115.0.pck")
+if (Test-Path -LiteralPath $destination -PathType Container) {
+    foreach ($oldMeta in (Get-ChildItem -LiteralPath $destination -File -Filter "$modId.meta.*.pck" -ErrorAction SilentlyContinue)) {
+        if ($oldMeta.Name -notin $extraPcks) {
+            $retiredFiles += $oldMeta.Name
+        }
+    }
+}
 # Remove only known payloads of the previous launcher layout during migration.
 $directories = @($mods, $destination, (Join-Path $destination 'bin'))
 foreach ($legacy in @('g0.111.0', 'g0.113.1', 'g0.114.0')) {
     $directories += Join-Path $destination "bin/$legacy"
     $retiredFiles += @("bin/$legacy/$modId.Impl.dll", "bin/$legacy/$modId.pck", "bin/$legacy/$modId.patch.pck")
-}
-$manifest = Get-Content -LiteralPath (Join-Path $bundle 'mod_manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($manifest.id -cne $modId -or $manifest.min_game_version -ne '0.111.0' -or !$manifest.has_dll -or !$manifest.has_pck -or
-    ($manifest.extra_dlls -join ',') -cne $currentDll -or ($manifest.extra_pcks -join ',') -cne $patchName) {
-    throw "Invalid dual-version package at '$bundle'."
 }
 
 foreach ($relative in $files) {

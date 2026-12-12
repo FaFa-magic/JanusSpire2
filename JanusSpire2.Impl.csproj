@@ -113,6 +113,10 @@
         <EmbeddedResource Include="JanusSpire2/localization/zhs/setting.json" LogicalName="JanusSpire2.Settings.zhs.json" />
         <EmbeddedResource Include="JanusSpire2/localization/jpn/setting.json" LogicalName="JanusSpire2.Settings.jpn.json" />
         <EmbeddedResource Include="JanusSpire2/localization/kor/setting.json" LogicalName="JanusSpire2.Settings.kor.json" />
+        <!-- Embed canonical .tscn/.tres text resources (~60 KB total) so ModEntry can self-heal
+             any truncated or corrupted scene/resource in-place before PreloadManager runs. -->
+        <EmbeddedResource Include="JanusSpire2/**/*.tscn;JanusSpire2/**/*.tres"
+                          LogicalName="JanusSpire2.Canonical/%(RecursiveDir)%(Filename)%(Extension)" />
     </ItemGroup>
 
     <ItemGroup>

@@ -40,6 +40,7 @@ public static class MainFile
 		var assembly = Assembly.GetExecutingAssembly();
 		
 		Logger = RitsuLibFramework.CreateLogger(ModId);
+		JanusPackIntegrity.VerifyAtStartup();
 		ModTypeDiscoveryHub.RegisterModAssembly(ModId, assembly);
 		RitsuLibFramework.EnsureGodotScriptsRegistered(assembly, Logger);
 		JanusAudio.Register();
@@ -177,6 +178,7 @@ public static class MainFile
 		patcher.RegisterPatch<JanusArchitectDialogueVfxPatch>();
 		patcher.RegisterPatch<JanusSpeechBubbleCreatePatch>();
 		patcher.RegisterPatch<JanusSpeechBubbleStylePatch>();
+		patcher.RegisterPatch<QueenElizabethBackgroundSceneFallbackPatch>();
 
 		JanusWorkshopVoteUi.Register(patcher);
 		Story.JanusStoryRegistration.Register(patcher);
